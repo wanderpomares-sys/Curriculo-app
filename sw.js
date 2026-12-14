@@ -1,4 +1,4 @@
-const CACHE = "curriculo-app-v4";
+const CACHE = "curriculo-app-v5";
 const ARQUIVOS = ["./", "index.html", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {

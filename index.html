@@ -342,6 +342,67 @@ label.fx:focus-within .lic{color:var(--action)}
 .sb.done::after{content:"";position:absolute;left:50%;top:-1px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--ok)}
 .sb.pop i{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{0%{transform:scaleY(1)}40%{transform:scaleY(2.4)}100%{transform:scaleY(1)}}
+
+/* ===== psicologia das cores: uma cor por função ===== */
+:root{
+  --cta:#F5B82E;--cta2:#E39A0E;--cta-ink:#2A1C00;            /* ação principal: dourado = conquista, avançar */
+  --a-edit:#A9C8F5;--a-edit-d:#1D4FA8;                       /* Editar: azul = confiança, organização */
+  --a-view:#F5BFA3;--a-view-d:#A4441C;                       /* Ver: pêssego = visual, estética */
+  --a-carta:#9ED9D1;--a-carta-d:#0F6F66;                     /* Carta: água = comunicação */
+  --a-baixar:#A8D8B0;--a-baixar-d:#1F6E3E;                   /* Baixar: verde = concluído, sucesso */
+  --danger:#D9483B;--danger-bg:#FDE9E6;
+  --c-edu:#F5BFA3;--c-extra:#C6D3E8;
+}
+/* ação principal sempre dourada */
+.btn.pri,.hero2 .btn.pri,.act.main{background:linear-gradient(180deg,#FFD15C,var(--cta) 55%,var(--cta2));color:var(--cta-ink);border-color:#E9A514;box-shadow:inset 0 1px 0 #fff8,0 3px 0 #C9860A,0 16px 26px -12px #E39A0Ecc;font-weight:800}
+.btn.pri:active,.act.main:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fff8,0 1px 0 #C9860A,0 8px 16px -10px #E39A0Ecc}
+.act.main .ai{background:#ffffff70;color:var(--cta-ink)}
+.act.main .s,.act.main .go{color:#5A4100}
+.hero2 .btn.pri{box-shadow:inset 0 1px 0 #fff8,0 3px 0 #C9860A,0 20px 40px -14px #F5B82Eaa}
+/* secundário: branco com borda, ícone na cor da área */
+.btn{border-color:#DCE2EC}
+.btn:not(.pri):not(.danger) svg{color:var(--cc,var(--a-edit-d))}
+/* adicionar: cor da etapa */
+.btn.block[data-act=add]{border:2px dashed color-mix(in srgb,var(--cc) 100%,#0E1A33 25%);background:color-mix(in srgb,var(--cc) 22%,#fff);box-shadow:none;color:var(--ink)}
+.btn.block[data-act=add] svg{width:26px;height:26px;padding:4px;border-radius:50%;background:var(--cc);color:var(--ink)}
+.addgo{background:var(--cc);color:var(--ink);box-shadow:0 8px 16px -8px #0E1A3366}
+/* destrutivo: só vermelho */
+.btn.danger{color:var(--danger);border-color:#F3C4BE;background:var(--danger-bg)}
+.mini.del{color:var(--danger);background:var(--danger-bg);border-color:#F3C4BE}
+/* alerta e correção */
+.chk-item .fix{background:var(--warn-bg);color:var(--warn);border-radius:999px;padding:7px 13px;font-size:13.5px}
+/* seleção: tinta escura, nunca confunde com ação */
+.mgrid button.on{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:none}
+.mgrid button.now{border-color:var(--cta2);color:#8A5A00}
+.seg button.on{background:var(--ink);color:#fff}
+.tpl.on{border-color:var(--ink)}.tpl .ck{background:var(--ink)}
+.tog input[type=checkbox]:checked{background:var(--a-baixar-d)}
+input[type=checkbox]:checked{background:var(--a-baixar-d);border-color:var(--a-baixar-d)}
+/* menu: cada aba com sua cor */
+.nav button[data-v=edit]{--ac:var(--a-edit);--ad:var(--a-edit-d)}
+.nav button[data-v=view]{--ac:var(--a-view);--ad:var(--a-view-d)}
+.nav button[data-v=carta]{--ac:var(--a-carta);--ad:var(--a-carta-d)}
+.nav button[data-v=baixar]{--ac:var(--a-baixar);--ad:var(--a-baixar-d)}
+.nav button svg{color:var(--ad);opacity:.75}
+.nav button.on{background:var(--ac);color:var(--ink)}
+.nav button.on svg{color:var(--ink);opacity:1}
+/* topo de cada tela na cor da área */
+body[data-v=view]{background:radial-gradient(130% 50% at 50% -10%,#FBD9C6 0,transparent 62%),var(--bg)}
+body[data-v=carta]{background:radial-gradient(130% 50% at 50% -10%,#C6ECE6 0,transparent 62%),var(--bg)}
+body[data-v=baixar]{background:radial-gradient(130% 50% at 50% -10%,#CDEBD3 0,transparent 62%),var(--bg)}
+#s-view{--cc:var(--a-view)}#s-carta{--cc:var(--a-carta)}#s-baixar{--cc:var(--a-baixar)}#s-home{--cc:var(--a-edit)}
+/* ícones dos cartões de exportação, cada um pela função */
+.act[data-act=word] .ai{background:#DCE8FB;color:var(--a-edit-d)}
+.act[data-act=share] .ai{background:#D6F1EC;color:var(--a-carta-d)}
+.act[data-act=printCarta] .ai{background:#D6F1EC;color:var(--a-carta-d)}
+.act .go{color:#9AA5BA}
+.opt[data-m=normal] .oi{background:#DCE8FB;color:var(--a-edit-d)}
+.opt[data-m=primeiro] .oi{background:#FBEFD2;color:#8A5A00}
+.trust svg{color:#FFD15C}
+.chip.sug{border-color:color-mix(in srgb,var(--cc) 100%,#0E1A33 20%);background:#fff}
+.chip.sug:active{background:color-mix(in srgb,var(--cc) 30%,#fff)}
+.live{border-color:var(--a-edit)}
+.sugcard .btn.pri{min-height:44px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -688,7 +749,7 @@ function mount(wrap, html, fit){
 /* ============ telas ============ */
 function show(v){
   $$("#nav button").forEach(b=>{ const sp=b.firstElementChild; if(sp && !sp.innerHTML) sp.outerHTML=ic(b.dataset.ic,22); });
-  view=v;
+  view=v; document.body.dataset.v=v;
   ["home","edit","view","carta","baixar"].forEach(n=>$("#s-"+n).classList.toggle("hide", n!==v));
   $("#nav").classList.toggle("hide", v==="home");
   $$("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
@@ -723,7 +784,7 @@ function renderHome(){
   <div class="card datacard stack" style="margin-top:14px">
     <h3>Seus dados</h3>
     <p class="sub">Tudo fica só neste aparelho. Esta versão não usa anúncios.${memOnly?" O armazenamento está bloqueado: baixe um backup antes de sair.":""}</p>
-    <div class="row wrap"><button class="btn sm" data-act="backup">${ic("download",16)}Salvar backup</button><button class="btn sm" data-act="import">Importar backup</button><button class="btn sm hide" id="btnInstall" data-act="install">Instalar app</button><button class="btn sm danger" data-act="wipe">Apagar meus dados</button></div>
+    <div class="row wrap"><button class="btn sm" data-act="backup" style="--cc:var(--a-baixar-d)">${ic("download",16)}Salvar backup</button><button class="btn sm" data-act="import">Importar backup</button><button class="btn sm hide" id="btnInstall" data-act="install">Instalar app</button><button class="btn sm danger" data-act="wipe">Apagar meus dados</button></div>
   </div>`;
   $$("[data-fan]",el).forEach(n=>mount(n, sheetHTML(demo(n.dataset.fan,n.dataset.c)), false));
   $$("[data-demo]",el).forEach(n=>mount(n, sheetHTML(demo(n.dataset.demo,n.dataset.c)), false));
@@ -906,7 +967,7 @@ function renderBaixar(){
   el.innerHTML=`
   <div class="top"><button class="iconbtn" data-act="go" data-v="edit" aria-label="Voltar para editar">${ic("back")}</button><h2 class="grow">Baixar e enviar</h2><span class="saved" id="savedTag">Salvo</span></div>
   <div class="card score ${falta?"":"done"}">
-    <svg width="84" height="84" viewBox="0 0 84 84" role="img" aria-label="${pct}% pronto"><circle cx="42" cy="42" r="34" fill="none" stroke="#E3E8F1" stroke-width="9"/><circle cx="42" cy="42" r="34" fill="none" stroke="${falta?"#2450D8":"#16704F"}" stroke-width="9" stroke-linecap="round" class="ring" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="#0E1A33">${pct}%</text></svg>
+    <svg width="84" height="84" viewBox="0 0 84 84" role="img" aria-label="${pct}% pronto"><circle cx="42" cy="42" r="34" fill="none" stroke="#E3E8F1" stroke-width="9"/><circle cx="42" cy="42" r="34" fill="none" stroke="${falta?"#2E9E6E":"#1F6E3E"}" stroke-width="9" stroke-linecap="round" class="ring" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="#0E1A33">${pct}%</text></svg>
     <div><h2>${falta?"Quase lá":"Pronto para enviar"}</h2><p>${falta?`${falta} ${falta===1?"ponto para ajustar":"pontos para ajustar"}`:"Nenhum ponto pendente."}</p></div>
   </div>
   <div class="card" style="margin-top:14px">${ord.map(x=>`<div class="chk-item"><i class="${x.ok?"y":"n"}">${x.ok?ic("check",15):"!"}</i><span>${esc(x.m)}</span>${x.ok?"":`<button class="fix" data-act="fix" data-s="${x.s}">Corrigir</button>`}</div>`).join("")}</div>
