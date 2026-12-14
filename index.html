@@ -304,6 +304,44 @@ section[id^=s-]:not(.hide){animation:fadein .22s ease-out}
 .opt{box-shadow:0 8px 18px -14px #0E1A3344}
 .opt:nth-of-type(2) .oi{background:#FBEFD2;color:#7A4F00}
 .desk{background:linear-gradient(180deg,#DFE5EF,#E9EDF4)}
+
+/* ===== formulários premium ===== */
+div.f{display:block;font-size:13px;font-weight:650;color:#2A3752;margin-bottom:14px}
+label.fx{position:relative}
+label.fx .in{padding-left:46px}
+.lic{position:absolute;left:15px;bottom:15px;color:#8792A8;pointer-events:none;transition:color .15s}
+label.fx:focus-within .lic{color:var(--action)}
+.sec-title{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:800;letter-spacing:-.01em;margin:26px 0 12px}
+.sec-title::before{content:"";width:10px;height:10px;border-radius:4px;background:var(--cc,var(--action))}
+.mbtn{display:flex;align-items:center;gap:10px;white-space:nowrap;overflow:hidden;text-align:left;cursor:pointer;font-weight:550}
+.mbtn svg{color:#8792A8}.mbtn .ph{color:#8A94A8;font-weight:450}
+.mbtn:disabled{opacity:.6;cursor:default}
+.yrow{display:flex;align-items:center;justify-content:space-between;margin:10px 0 16px}
+.yrow b{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mgrid button{min-height:52px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.mgrid button.on{background:var(--action);border-color:var(--action);color:#fff;box-shadow:0 10px 20px -10px #2450D8}
+.mgrid button.now{border-color:var(--action);color:var(--action)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pill{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:650;font-size:14.5px;cursor:pointer;color:#2A3752}
+.pill.on{background:color-mix(in srgb,var(--cc,#A9C8F5) 55%,#fff);border-color:color-mix(in srgb,var(--cc,#A9C8F5) 100%,#0E1A33 18%);color:var(--ink)}
+.addbar{position:relative;margin-top:8px}
+.addbar .in{margin:0;padding-right:64px;min-height:56px;border-radius:18px}
+.addgo{position:absolute;right:6px;top:6px;width:44px;height:44px;border-radius:14px;border:0;background:var(--action);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 16px -8px #2450D8}
+#s-edit .chip:not(.sug){background:color-mix(in srgb,var(--cc) 42%,#fff);border-color:color-mix(in srgb,var(--cc) 90%,#0E1A33 8%);color:var(--ink);padding:10px 12px 10px 15px;font-size:14.5px}
+#s-edit .chip .x{width:22px;height:22px;border-radius:50%;background:#ffffffaa;display:grid;place-items:center}
+.chip.sug{font-weight:600}
+.sugcard{position:relative;border-radius:20px;padding:18px 18px 16px;margin-bottom:16px;background:linear-gradient(140deg,color-mix(in srgb,var(--cc) 45%,#fff),#fff 75%);border:1px solid color-mix(in srgb,var(--cc) 70%,#fff)}
+.sugcard .sk{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:750;color:#2A3752}
+.sugcard p{font-family:var(--serif);font-size:16px;line-height:1.5;margin:10px 0 14px;color:#1d2a45}
+.meter{height:6px;border-radius:6px;background:#E3E8F1;overflow:hidden;margin:-4px 0 8px}
+.meter i{display:block;height:100%;border-radius:6px;background:#E0A93B;transition:width .2s,background .2s}
+.meter i.ok{background:#2E9E6E}
+.photo{display:block;padding:14px;border-radius:20px;background:#F7F9FC;border:1.5px dashed #C9D2E3;margin-top:6px}
+.badge{margin-left:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;background:#fff;font-size:12.5px;font-weight:750;color:var(--ok);box-shadow:var(--sh1)}
+.sb.done::after{content:"";position:absolute;left:50%;top:-1px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--ok)}
+.sb.pop i{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scaleY(1)}40%{transform:scaleY(2.4)}100%{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -512,7 +550,13 @@ const ICO={
  grad:'<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
  star:'<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
  layers:'<path d="M12 2l10 5-10 5L2 7l10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>',
- chev:'<path d="M9 6l6 6-6 6"/>'
+ chev:'<path d="M9 6l6 6-6 6"/>',
+ phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+ pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+ link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+ cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ building:'<path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/>',
+ spark:'<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/>'
 };
 const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]}</svg>`;
 const LOGO=`<svg width="36" height="36" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#2450D8"/><g transform="translate(96 64)"><rect width="320" height="384" rx="22" fill="#fff"/><circle cx="96" cy="92" r="40" fill="#A9C8F5"/><rect x="156" y="68" width="116" height="16" rx="8" fill="#0E1A33"/><rect x="156" y="100" width="80" height="12" rx="6" fill="#B8C4D9"/><rect x="40" y="168" width="240" height="12" rx="6" fill="#0E1A33" opacity=".85"/><rect x="40" y="200" width="240" height="10" rx="5" fill="#B8C4D9"/><rect x="40" y="224" width="200" height="10" rx="5" fill="#B8C4D9"/><rect x="40" y="264" width="140" height="12" rx="6" fill="#0E1A33" opacity=".85"/><rect x="40" y="296" width="240" height="10" rx="5" fill="#B8C4D9"/><rect x="40" y="320" width="170" height="10" rx="5" fill="#B8C4D9"/></g></svg>`;
@@ -558,7 +602,7 @@ function novo(modo, cargo){
 const get = id => db.items.find(i=>i.id===id);
 
 /* ============ estado de tela ============ */
-let cur=null, step=0, view="home", pendingTpl=null;
+let cur=null, step=0, view="home", pendingTpl=null, justDone=-1;
 const touch = () => { cur.atual=Date.now(); persist(); refreshThumb(); };
 
 /* ============ montagem do currículo ============ */
@@ -698,12 +742,13 @@ function renderEdit(){
   el.innerHTML=`
   <div class="wash"></div>
   <div class="top"><button class="iconbtn" data-act="go" data-v="home" aria-label="Voltar para a lista">${ic("back")}</button><input class="titlein" data-k="nome" aria-label="Nome do currículo" value="${esc(cur.nome)}"><span class="saved" id="savedTag">Salvo</span><button class="live" data-act="livePrev" aria-label="Ver o currículo ao vivo"><span class="livew" id="livew"></span></button></div>
-  <div class="stepper" role="tablist" aria-label="Etapas">${STEPS.map((s,i)=>`<button class="sb ${i===step?"on":""} ${stepDone(s.id)?"done":""}" style="--cc:${s.cor}" data-act="step" data-n="${i}" role="tab" aria-selected="${i===step}" aria-label="${s.nome}${stepDone(s.id)?", preenchida":""}"><i></i></button>`).join("")}</div>
-  <div class="stephead" style="--cc:${S.cor}"><span class="sicon">${ic(STEP_ICO[step],26)}</span><div><div class="kick">Etapa ${step+1} de ${STEPS.length}</div><h2>${stepTitle(S.id)}</h2></div></div>
+  <div class="stepper" role="tablist" aria-label="Etapas">${STEPS.map((s,i)=>`<button class="sb ${i===step?"on":""} ${stepDone(s.id)?"done":""} ${i===justDone?"pop":""}" style="--cc:${s.cor}" data-act="step" data-n="${i}" role="tab" aria-selected="${i===step}" aria-label="${s.nome}${stepDone(s.id)?", preenchida":""}"><i></i></button>`).join("")}</div>
+  <div class="stephead" style="--cc:${S.cor}"><span class="sicon">${ic(STEP_ICO[step],26)}</span><div><div class="kick">Etapa ${step+1} de ${STEPS.length}</div><h2>${stepTitle(S.id)}</h2></div>${stepDone(S.id)?`<span class="badge">${ic("check",14)}Pronta</span>`:""}</div>
   <p class="shelp">${STEP_HELP[step]}</p>
   <div id="panel" class="card" style="--cc:${S.cor}">${panel(S.id)}</div>
   <div class="foot">${step>0?`<button class="btn" data-act="prev">${ic("back",18)}Voltar</button>`:""}<button class="btn pri" data-act="next">${step<STEPS.length-1?"Próximo":"Ver meu currículo"}${ic("arrow",18)}</button></div>`;
   if(S.id==="dados") drawCrop();
+  justDone=-1;
   paintLive();
 }
 let liveT; function paintLive(){ const w=$("#livew"); if(w) mount(w, sheetHTML(cur), false); }
@@ -711,7 +756,13 @@ function paintLiveSoon(){ clearTimeout(liveT); liveT=setTimeout(paintLive,220); 
 function stepTitle(id){
   return ({dados:"Seus dados",resumo:cur.modo==="primeiro"?"Seu objetivo":"Resumo profissional",exp:"Experiência",edu:"Formação",hab:"Habilidades e idiomas",extra:"Cursos e extras"})[id];
 }
-const fIn=(lab,k,v,o={})=>`<label class="f">${lab}${o.hint?` <span class="hint">${o.hint}</span>`:""}<input class="in" data-k="${k}" type="${o.type||"text"}" value="${esc(v)}" ${o.ph?`placeholder="${esc(o.ph)}"`:""} ${o.list?`list="${o.list}"`:""} ${o.ac?`autocomplete="${o.ac}"`:""} ${o.im?`inputmode="${o.im}"`:""}></label>`;
+const fIn=(lab,k,v,o={})=>`<label class="f${o.ic?" fx":""}">${lab}${o.hint?` <span class="hint">${o.hint}</span>`:""}<input class="in" data-k="${k}" type="${o.type||"text"}" value="${esc(v)}" ${o.ph?`placeholder="${esc(o.ph)}"`:""} ${o.list?`list="${o.list}"`:""} ${o.ac?`autocomplete="${o.ac}"`:""} ${o.im?`inputmode="${o.im}"`:""}>${o.ic?`<span class="lic">${ic(o.ic,19)}</span>`:""}</label>`;
+const MES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+const mPick=(lab,k,v,dis)=>`<div class="f">${lab}<button type="button" class="in mbtn" data-act="mpick" data-k="${k}" data-t="${lab}" ${dis?"disabled":""}>${ic("cal",19)}${v?`<span>${MES[+v.slice(5,7)-1]} ${v.slice(0,4)}</span>`:`<span class="ph">${dis?"Atual":"Escolher"}</span>`}</button></div>`;
+const pills=(k,opts,v)=>`<div class="pills">${opts.map(o=>`<button type="button" class="pill ${v===o?"on":""}" data-act="setv" data-k="${k}" data-v="${o}">${o}</button>`).join("")}</div>`;
+let mp=null;
+function mpModal(){ const v=deepGet(cur,mp.k)||"", now=new Date(), nowY=now.getFullYear(), nowM=now.getMonth()+1;
+  openModal(`<h3>${mp.t}</h3><div class="yrow"><button class="iconbtn" data-act="my" data-d="-1" aria-label="Ano anterior">${ic("back")}</button><b>${mp.y}</b><button class="iconbtn" data-act="my" data-d="1" aria-label="Próximo ano">${ic("arrow")}</button></div><div class="mgrid">${MES.map((m,i)=>{const mm=String(i+1).padStart(2,"0");return `<button class="${v===mp.y+"-"+mm?"on":""} ${mp.y===nowY&&i+1===nowM?"now":""}" data-act="mset" data-m="${mm}">${m}</button>`}).join("")}</div><div class="foot">${v?`<button class="btn" data-act="mclr">Limpar</button>`:""}<button class="btn" data-act="mclose">Cancelar</button></div>`); }
 function cardTools(lista,i,n,label){
   return `<div class="tools"><small>${label} ${i+1}</small><div class="row"><button class="mini" data-act="up" data-l="${lista}" data-i="${i}" aria-label="Subir" ${i===0?"disabled":""}>${ic("up",18)}</button><button class="mini" data-act="dn" data-l="${lista}" data-i="${i}" aria-label="Descer" ${i===n-1?"disabled":""}>${ic("down",18)}</button><button class="mini del" data-act="rm" data-l="${lista}" data-i="${i}" aria-label="Remover">${ic("trash",18)}</button></div></div>`;
 }
@@ -727,28 +778,28 @@ function langSeg(){
 function panel(id){
   const d=cur.data;
   if(id==="dados") return langSeg()+`
-    ${fIn("Nome completo","data.nome",d.nome,{ac:"name",ph:"Como aparece nos seus documentos"})}
-    <label class="f">Cargo ou vaga que você procura<input class="in" data-k="data.cargo" data-cargo list="listaProf" value="${esc(d.cargo)}" placeholder="Ex.: Atendente"><datalist id="listaProf">${PROF_NOMES.map(p=>`<option value="${esc(p)}">`).join("")}</datalist></label>
-    <div class="two">${fIn("Telefone com DDD","data.tel",d.tel,{type:"tel",ac:"tel",im:"tel"})}${fIn("E-mail","data.email",d.email,{type:"email",ac:"email"})}</div>
-    ${fIn("Cidade e estado","data.cidade",d.cidade,{ph:"Ex.: Mogi das Cruzes, SP"})}
-    ${fIn("LinkedIn ou site","data.link",d.link,{hint:"(opcional)"})}
-    <div class="card" style="margin-top:6px"><div class="row"><canvas class="crop" id="cropCv" width="360" height="360" aria-label="Prévia da foto"></canvas><div class="grow"><b>Foto</b> <span class="hint" style="color:var(--muted)">(opcional)</span><div class="row wrap" style="margin-top:8px"><button class="btn sm" data-act="foto">${d.foto?"Trocar foto":"Escolher foto"}</button>${d.foto?`<button class="btn sm danger" data-act="fotoRm">Remover</button>`:""}</div></div></div>
+    ${fIn("Nome completo","data.nome",d.nome,{ac:"name",ph:"Como aparece nos seus documentos",ic:"user"})}
+    <label class="f fx">Cargo ou vaga que você procura<input class="in" data-k="data.cargo" data-cargo list="listaProf" value="${esc(d.cargo)}" placeholder="Ex.: Atendente"><span class="lic">${ic("briefcase",19)}</span><datalist id="listaProf">${PROF_NOMES.map(p=>`<option value="${esc(p)}">`).join("")}</datalist></label>
+    <div>${fIn("Telefone com DDD","data.tel",d.tel,{type:"tel",ac:"tel",im:"tel",ic:"phone"})}${fIn("E-mail","data.email",d.email,{type:"email",ac:"email",ic:"mail"})}</div>
+    ${fIn("Cidade e estado","data.cidade",d.cidade,{ph:"Ex.: Mogi das Cruzes, SP",ic:"pin"})}
+    ${fIn("LinkedIn ou site","data.link",d.link,{hint:"(opcional)",ic:"link"})}
+    <div class="photo"><div class="row"><canvas class="crop" id="cropCv" width="360" height="360" aria-label="Prévia da foto"></canvas><div class="grow"><b>Foto</b> <span class="hint" style="color:var(--muted)">(opcional)</span><div class="row wrap" style="margin-top:8px"><button class="btn sm" data-act="foto">${d.foto?"Trocar foto":"Escolher foto"}</button>${d.foto?`<button class="btn sm danger" data-act="fotoRm">Remover</button>`:""}</div></div></div>
     ${d.fotoSrc?`<label class="f" style="margin-top:12px">Zoom<input type="range" min="1" max="3" step="0.05" data-k="data.fz" data-crop value="${d.fz}"></label><label class="f">Mover para os lados<input type="range" min="-1" max="1" step="0.05" data-k="data.fx" data-crop value="${d.fx}"></label><label class="f">Mover para cima ou para baixo<input type="range" min="-1" max="1" step="0.05" data-k="data.fy" data-crop value="${d.fy}"></label>`:""}
     <p class="sub" style="font-size:13px">Foto é opcional. Muitas vagas preferem currículo sem foto.</p></div>`;
   if(id==="resumo"){
     const P=cur.lang==="en"?null:PROF[cur.prof];
     return `${cur.modo==="primeiro"?`<div class="tip" style="margin-bottom:12px">Primeiro emprego? Tudo bem. Diga o que você quer fazer e o que já sabe fazer de bom.</div>`:""}
     ${profBox()}
-    ${P?`<div class="card" style="margin-bottom:12px"><b style="font-size:14px">Texto sugerido</b><p style="margin:6px 0 10px;font-size:14px;color:var(--muted)">${esc(P.r)}</p><button class="btn sm" data-act="useResumo">Usar este texto</button></div>`:""}
+    ${P?`<div class="sugcard"><div class="sk">${ic("spark",16)}Texto sugerido para ${esc(cur.prof)}</div><p>${esc(P.r)}</p><button class="btn sm pri" data-act="useResumo">Usar este texto</button></div>`:""}
     <label class="f">${cur.modo==="primeiro"?"Seu objetivo":"Fale de você em 2 ou 3 frases"}<textarea class="ta" data-k="data.resumo" data-count rows="5" placeholder="Quem você é, o que sabe fazer e o que busca.">${esc(d.resumo)}</textarea></label>
-    <div class="sub" id="cnt" style="font-size:13px;margin-top:-6px">${d.resumo.length} caracteres. O ideal fica entre 150 e 400.</div>`;
+    <div class="meter"><i id="cntBar" class="${d.resumo.length>=150&&d.resumo.length<=400?"ok":""}" style="width:${Math.min(100,d.resumo.length/4)}%"></i></div><div class="sub" id="cnt" style="font-size:13px">${d.resumo.length} caracteres. O ideal fica entre 150 e 400.</div>`;
   }
   if(id==="exp"){
     const P=cur.lang==="en"?null:PROF[cur.prof];
     return `${cur.modo==="primeiro"&&!d.exp.length?`<div class="tip" style="margin-bottom:12px">Sem experiência? Pode pular esta etapa. Use trabalhos voluntários, estágios, bicos ou projetos da escola, se tiver.</div>`:""}
     ${d.exp.map((x,i)=>`<div class="item">${cardTools("exp",i,d.exp.length,"Experiência")}
-      ${fIn("Cargo",`data.exp.${i}.cargo`,x.cargo)}${fIn("Empresa",`data.exp.${i}.empresa`,x.empresa)}
-      <div class="two dates">${fIn("Início",`data.exp.${i}.ini`,x.ini,{type:"month"})}<label class="f">Fim<input class="in" type="month" data-k="data.exp.${i}.fim" value="${esc(x.fim)}" ${x.atual?"disabled":""}></label></div>
+      ${fIn("Cargo",`data.exp.${i}.cargo`,x.cargo,{ic:"briefcase"})}${fIn("Empresa",`data.exp.${i}.empresa`,x.empresa,{ic:"building"})}
+      <div class="two">${mPick("Início",`data.exp.${i}.ini`,x.ini)}${mPick("Fim",`data.exp.${i}.fim`,x.atual?"":x.fim,x.atual)}</div>
       <label class="chk"><input type="checkbox" data-k="data.exp.${i}.atual" data-rerender ${x.atual?"checked":""}>Trabalho aqui atualmente</label>
       <label class="f">O que você fazia <span class="hint">(uma linha por atividade)</span><textarea class="ta" data-k="data.exp.${i}.desc" rows="4" style="min-height:96px">${esc(x.desc)}</textarea></label>
       ${P?`<div class="chips">${P.a.map(a=>`<button class="chip sug" data-act="sugAct" data-i="${i}" data-t="${esc(a)}">+ ${esc(a)}</button>`).join("")}</div>`:""}
@@ -758,26 +809,26 @@ function panel(id){
   }
   if(id==="edu") return `
     ${d.edu.map((x,i)=>`<div class="item">${cardTools("edu",i,d.edu.length,"Formação")}
-      ${fIn("Curso ou série",`data.edu.${i}.curso`,x.curso,{ph:"Ex.: Ensino médio"})}${fIn("Escola ou instituição",`data.edu.${i}.inst`,x.inst)}
-      <div class="two dates">${fIn("Início",`data.edu.${i}.ini`,x.ini,{type:"month"})}${fIn("Fim ou previsão",`data.edu.${i}.fim`,x.fim,{type:"month"})}</div>
-      <label class="f">Situação<select class="sel" data-k="data.edu.${i}.sit">${["Concluído","Cursando","Incompleto"].map(o=>`<option ${x.sit===o?"selected":""}>${o}</option>`).join("")}</select></label>
+      ${fIn("Curso ou série",`data.edu.${i}.curso`,x.curso,{ph:"Ex.: Ensino médio",ic:"grad"})}${fIn("Escola ou instituição",`data.edu.${i}.inst`,x.inst,{ic:"building"})}
+      <div class="two">${mPick("Início",`data.edu.${i}.ini`,x.ini)}${mPick("Fim ou previsão",`data.edu.${i}.fim`,x.fim)}</div>
+      <div class="f">Situação${pills(`data.edu.${i}.sit`,["Concluído","Cursando","Incompleto"],x.sit)}</div>
     </div>`).join("")}
     <button class="btn block" data-act="add" data-l="edu">${ic("plus",18)}Adicionar formação</button>`;
   if(id==="hab"){
     const P=cur.lang==="en"?null:PROF[cur.prof], faltam=P?P.s.filter(s=>!d.skills.includes(s)):[];
-    return `<label class="f">Adicione suas habilidades<div class="row" style="margin-top:6px"><input class="in" id="skillIn" style="margin:0" placeholder="Ex.: Atendimento ao cliente" enterkeyhint="done"><button class="btn pri" data-act="skillAdd">Adicionar</button></div></label>
+    return `<div class="f">Adicione suas habilidades<div class="addbar"><input class="in" id="skillIn" placeholder="Ex.: Atendimento ao cliente" enterkeyhint="done" aria-label="Nova habilidade"><button class="addgo" data-act="skillAdd" aria-label="Adicionar habilidade">${ic("plus",22)}</button></div></div>
     <div class="chips" id="skillChips">${d.skills.map((s,i)=>`<button class="chip" data-act="skillRm" data-i="${i}" aria-label="Remover ${esc(s)}"><b>${esc(s)}</b><span class="x">${ic("x",14)}</span></button>`).join("")||`<span class="sub">Nenhuma habilidade ainda.</span>`}</div>
     ${faltam.length?`<div class="sec-title">Sugestões para ${esc(cur.prof)}</div><div class="chips">${faltam.map(s=>`<button class="chip sug" data-act="skillSug" data-t="${esc(s)}">+ ${esc(s)}</button>`).join("")}</div>`:""}
     <div class="sec-title">Idiomas</div>
-    ${d.langs.map((x,i)=>`<div class="item">${cardTools("langs",i,d.langs.length,"Idioma")}<div class="two">${fIn("Idioma",`data.langs.${i}.idioma`,x.idioma,{ph:"Ex.: Inglês"})}<label class="f">Nível<select class="sel" data-k="data.langs.${i}.nivel">${NIVEIS.map(o=>`<option ${x.nivel===o?"selected":""}>${o}</option>`).join("")}</select></label></div></div>`).join("")}
+    ${d.langs.map((x,i)=>`<div class="item">${cardTools("langs",i,d.langs.length,"Idioma")}${fIn("Idioma",`data.langs.${i}.idioma`,x.idioma,{ph:"Ex.: Inglês"})}<div class="f" style="margin-bottom:4px">Nível${pills(`data.langs.${i}.nivel`,NIVEIS,x.nivel)}</div></div>`).join("")}
     <button class="btn block" data-act="add" data-l="langs">${ic("plus",18)}Adicionar idioma</button>`;
   }
   if(id==="extra") return `
     <div class="sec-title" style="margin-top:0">Cursos e certificados</div>
-    ${d.cursos.map((x,i)=>`<div class="item">${cardTools("cursos",i,d.cursos.length,"Curso")}${fIn("Nome do curso",`data.cursos.${i}.nome`,x.nome)}<div class="two">${fIn("Instituição",`data.cursos.${i}.inst`,x.inst)}${fIn("Ano",`data.cursos.${i}.ano`,x.ano,{im:"numeric"})}</div></div>`).join("")}
+    ${d.cursos.map((x,i)=>`<div class="item">${cardTools("cursos",i,d.cursos.length,"Curso")}${fIn("Nome do curso",`data.cursos.${i}.nome`,x.nome,{ic:"grad"})}<div class="two">${fIn("Instituição",`data.cursos.${i}.inst`,x.inst)}${fIn("Ano",`data.cursos.${i}.ano`,x.ano,{im:"numeric"})}</div></div>`).join("")}
     <button class="btn block" data-act="add" data-l="cursos">${ic("plus",18)}Adicionar curso</button>
     <div class="sec-title">Outras informações</div>
-    <label class="f">CNH<select class="sel" data-k="data.cnh">${CNH.map(o=>`<option ${d.cnh===o?"selected":""}>${o}</option>`).join("")}</select></label>
+    <div class="f">CNH${pills("data.cnh",CNH,d.cnh)}</div>
     <label class="chk"><input type="checkbox" data-k="data.veiculo" ${d.veiculo?"checked":""}>Tenho veículo próprio</label>
     ${fIn("Disponibilidade","data.disp",d.disp,{ph:"Ex.: Imediata, horário integral",hint:"(opcional)"})}
     <label class="f">Mais alguma informação <span class="hint">(opcional)</span><textarea class="ta" data-k="data.info" rows="3" style="min-height:80px">${esc(d.info)}</textarea></label>`;
@@ -943,6 +994,11 @@ document.addEventListener("click", e=>{
   const a=b.dataset.act, L=b.dataset.l, i=+b.dataset.i;
   const blank={exp:()=>({cargo:"",empresa:"",ini:"",fim:"",atual:false,desc:""}),edu:()=>({curso:"",inst:"",ini:"",fim:"",sit:"Concluído"}),langs:()=>({idioma:"",nivel:"Básico"}),cursos:()=>({nome:"",inst:"",ano:""})};
   switch(a){
+    case "mpick": { const v=deepGet(cur,b.dataset.k)||""; mp={k:b.dataset.k,t:b.dataset.t,y:v?+v.slice(0,4):(b.dataset.k.endsWith("ini")?new Date().getFullYear()-2:new Date().getFullYear())}; mpModal(); } break;
+    case "my": mp.y=Math.min(2045,Math.max(1960,mp.y+(+b.dataset.d))); mpModal(); break;
+    case "mset": deepSet(cur,mp.k,`${mp.y}-${b.dataset.m}`); touch(); closeModal(); { const y=scrollY; renderEdit(); scrollTo(0,y); } break;
+    case "mclr": deepSet(cur,mp.k,""); touch(); closeModal(); { const y=scrollY; renderEdit(); scrollTo(0,y); } break;
+    case "setv": deepSet(cur,b.dataset.k,b.dataset.v); touch(); { const y=scrollY; renderEdit(); scrollTo(0,y); } break;
     case "lang": cur.lang=b.dataset.v; touch(); if(view==="edit") renderEdit(); else renderView(); break;
     case "fix": step=+b.dataset.s; show("edit"); break;
     case "newTpl": pendingTpl=b.dataset.id; novoModal(); break;
@@ -956,7 +1012,7 @@ document.addEventListener("click", e=>{
     case "mclose": closeModal(); break;
     case "mok": closeModal(); if(confirmar.fn) confirmar.fn(); break;
     case "step": step=+b.dataset.n; renderEdit(); window.scrollTo(0,0); break;
-    case "next": if(step<STEPS.length-1){ step++; renderEdit(); window.scrollTo(0,0); } else show("view"); break;
+    case "next": if(stepDone(STEPS[step].id)){ justDone=step; toast(`${STEPS[step].nome}: etapa pronta`); } if(step<STEPS.length-1){ step++; renderEdit(); window.scrollTo(0,0); } else show("view"); break;
     case "prev": step=Math.max(0,step-1); renderEdit(); window.scrollTo(0,0); break;
     case "add": cur.data[L].push(blank[L]()); touch(); renderEdit(); { const items=$$(".item"); items[items.length-1]?.scrollIntoView({block:"center"}); const f=$$(".item")[items.length-1]?.querySelector("input"); f&&f.focus({preventScroll:true}); } break;
     case "rm": cur.data[L].splice(i,1); touch(); renderEdit(); break;
@@ -1000,7 +1056,7 @@ document.addEventListener("input", e=>{
     const v = t.type==="checkbox" ? t.checked : t.value;
     if(t.dataset.k==="nome") cur.nome=v; else deepSet(cur, t.dataset.k, (t.type==="range")?+v:v);
     if(t.dataset.crop!==undefined) drawCrop();
-    if(t.dataset.count!==undefined){ const c=$("#cnt"); if(c) c.textContent=`${v.length} caracteres. O ideal fica entre 150 e 400.`; }
+    if(t.dataset.count!==undefined){ const c=$("#cnt"); if(c) c.textContent=`${v.length} caracteres. O ideal fica entre 150 e 400.`; const b=$("#cntBar"); if(b){ b.style.width=Math.min(100,v.length/4)+"%"; b.classList.toggle("ok",v.length>=150&&v.length<=400); } }
     if(t.dataset.cargo!==undefined){ const m=PROF_NOMES.find(p=>p.toLowerCase()===v.trim().toLowerCase()); if(m && cur.prof!==m){ cur.prof=m; toast(`Sugestões para ${m} liberadas nas próximas etapas.`); } }
     touch();
     if(view==="carta") paintCarta();
