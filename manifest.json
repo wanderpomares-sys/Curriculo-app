@@ -1,6 +1,6 @@
 {
-  "name": "Currículo Fácil",
-  "short_name": "Currículo",
+  "name": "Currículo App",
+  "short_name": "Currículo App",
   "description": "Crie seu currículo no celular, com modelos para ATS, carta de apresentação e PDF sem marca d'água.",
   "lang": "pt-BR",
   "start_url": "./",

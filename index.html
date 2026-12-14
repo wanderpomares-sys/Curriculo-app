@@ -4,100 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F3F6FB">
-<meta name="description" content="Crie seu currículo no celular: modelos para ATS, carta de apresentação, PDF sem marca d'água e dados só no seu aparelho.">
-<title>Currículo Fácil</title>
+<meta name="description" content="Crie seu currículo no celular, em português ou inglês: modelos para ATS, carta de apresentação, PDF sem marca d'água e dados só no seu aparelho.">
+<title>Currículo App</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{
-  --paper:#F3F6FB;--card:#fff;--ink:#16233B;--muted:#56637A;--line:#DCE3EE;
-  --action:#2B59D6;--action-d:#2147AD;--ok:#1B7556;--ok-bg:#E3F4EC;--warn:#7A4F00;--warn-bg:#FFF1CF;--err:#B83232;--err-bg:#FBE7E7;
+  --bg:#F4F6FA;--surface:#fff;--ink:#0E1A33;--muted:#5B6579;--line:#E3E8F1;--field:#EEF1F7;
+  --action:#2450D8;--action-d:#1B3FB0;--ok:#16704F;--ok-bg:#E1F3EA;--warn:#7A4F00;--warn-bg:#FFF1CF;--err:#B42F2F;--err-bg:#FBE7E7;
   --c-dados:#A9C8F5;--c-resumo:#E0CFB0;--c-exp:#A8D8B0;--c-edu:#F2DC9B;--c-hab:#9ED9D1;--c-extra:#F5BFA3;
-  --r:14px;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif;
+  --sh1:0 1px 2px #0E1A330D,0 8px 20px -10px #0E1A3330;--sh2:0 2px 4px #0E1A3312,0 24px 44px -20px #0E1A3355;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-padding-bottom:96px;scroll-padding-top:70px}
-html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45}
-body{min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+html{scroll-padding-bottom:150px;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45}
+body{min-height:100vh}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--action);outline-offset:2px;border-radius:8px}
-#app{max-width:560px;margin:0 auto;padding:0 16px 96px}
+:focus-visible{outline:3px solid var(--action);outline-offset:2px;border-radius:10px}
+#app{max-width:560px;margin:0 auto;padding:0 18px 150px}
 .hide{display:none!important}
-h1,h2,h3{margin:0;line-height:1.15}
-.wordmark{font-family:var(--serif);font-weight:700;font-size:28px;letter-spacing:-.01em}
-.sub{color:var(--muted);font-size:15px;margin:6px 0 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
-.btn:active{transform:scale(.98)}
-.btn.pri{background:var(--action);border-color:var(--action);color:#fff}
-.btn.pri:active{background:var(--action-d)}
-.btn.ghost{background:transparent}
-.btn.danger{color:var(--err);border-color:#EBC3C3;background:#fff}
-.btn.sm{min-height:38px;padding:0 14px;font-size:14px;border-radius:10px}
-.btn.block{width:100%}
-.row{display:flex;gap:10px;align-items:center}
-.row.wrap{flex-wrap:wrap}
-.grow{flex:1}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+h1,h2,h3,p{margin:0}
+svg.ic{flex:none;display:block}
+.sub{color:var(--muted);font-size:15px}
+.lab{font-size:13px;font-weight:650;color:#2A3752}
+.row{display:flex;gap:10px;align-items:center}.row.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}
 .stack>*+*{margin-top:12px}
-label.f{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 22px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:650;font-size:16px;cursor:pointer;box-shadow:var(--sh1);transition:transform .12s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--action);border-color:var(--action);color:#fff;box-shadow:0 12px 24px -12px #2450D8dd}
+.btn.pri:active{background:var(--action-d)}
+.btn.lg{min-height:56px;font-size:17px;border-radius:16px}
+.btn.danger{color:var(--err);box-shadow:none}
+.btn.sm{min-height:40px;padding:0 15px;font-size:14px;border-radius:12px;box-shadow:none}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45}
+.card{background:var(--surface);border-radius:22px;padding:18px;box-shadow:var(--sh1)}
+.card .card{box-shadow:none;background:#F7F9FC;border:1px solid var(--line);border-radius:16px}
+label.f{display:block;font-size:13px;font-weight:650;color:#2A3752;margin-bottom:14px}
 label.f>span.hint{font-weight:400;color:var(--muted)}
-.in,.sel,.ta{display:block;width:100%;margin-top:6px;padding:12px 13px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-weight:400;min-height:48px}
+.in,.sel,.ta{display:block;width:100%;margin-top:7px;padding:13px 14px;border:1.5px solid #E1E6F0;border-radius:14px;background:var(--field);font-weight:450;font-size:16px;min-height:50px;color:var(--ink)}
 .ta{min-height:110px;resize:vertical;line-height:1.45}
-.in:focus,.sel:focus,.ta:focus{border-color:var(--action);outline:none;box-shadow:0 0 0 3px #2B59D626}
+.in:focus,.sel:focus,.ta:focus{background:#fff;border-color:var(--action);outline:none;box-shadow:0 0 0 4px #2450D81f}
+.in::placeholder,.ta::placeholder{color:#8A94A8}
+.sel{appearance:none;-webkit-appearance:none;padding-right:42px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235B6579' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 15px center}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .two>*{min-width:0}
+.two.dates{grid-template-columns:1fr}
 input[type=month]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none}
-.chk{display:flex;gap:10px;align-items:center;font-size:15px;margin:2px 0 12px}
-.chk input{width:22px;height:22px;accent-color:var(--action)}
+.chk{display:flex;gap:12px;align-items:center;font-size:15px;margin:4px 0 14px;font-weight:500}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;border-radius:8px;border:2px solid #B9C2D3;background:#fff;display:grid;place-content:center;flex:none;margin:0;transition:.12s;cursor:pointer}
+input[type=checkbox]:checked{background:var(--action);border-color:var(--action)}
+input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.tog{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;font-weight:550;font-size:15.5px;border-bottom:1px solid var(--line)}
+.tog:last-child{border-bottom:0}
+.tog input[type=checkbox]{width:48px;height:30px;border-radius:99px;border:0;background:#C9D1DF;position:relative;display:block}
+.tog input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:left .15s;border:0;transform:none}
+.tog input[type=checkbox]:checked{background:var(--action)}
+.tog input[type=checkbox]:checked::after{left:21px;width:24px;height:24px;border:0;transform:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:#EAF0FA;border:1px solid #D3DEF0;font-size:14px;cursor:pointer}
-.chip.sug{background:#fff;border-style:dashed;color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:999px;background:#E8EEFC;border:1px solid #D2DDF6;font-size:14px;cursor:pointer;color:#16306F;text-align:left}
+.chip.sug{background:#fff;border:1.5px dashed #C3CCDD;color:var(--ink)}
 .chip b{font-weight:600}
-.chip .x{opacity:.6;font-size:16px;line-height:1}
-.tip{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:12px 14px;font-size:14px}
-.okbox{background:var(--ok-bg);color:var(--ok);border-radius:12px;padding:12px 14px;font-size:14px}
-.top{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--paper);padding:12px 0 10px;z-index:5}
-.iconbtn{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;flex:none;font-size:20px}
-.titlein{flex:1;min-width:0;border:none;background:transparent;font-family:var(--serif);font-weight:700;font-size:20px;padding:6px 4px;border-bottom:1.5px dashed var(--line)}
+.tip{background:var(--warn-bg);color:var(--warn);border-radius:14px;padding:12px 14px;font-size:14px}
+.okbox{background:var(--ok-bg);color:var(--ok);border-radius:14px;padding:12px 14px;font-size:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--field);border-radius:14px;padding:4px;gap:4px;margin:7px 0 18px}
+.seg button{border:0;background:transparent;border-radius:11px;min-height:42px;font-weight:650;color:var(--muted);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:var(--sh1)}
+/* topo */
+.top{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;margin:0 -18px;padding:calc(12px + env(safe-area-inset-top)) 18px 10px;background:rgba(244,246,250,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top h2{font-size:21px;font-weight:750;letter-spacing:-.01em}
+.iconbtn{width:46px;height:46px;border-radius:15px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:var(--sh1)}
+.titlein{flex:1;min-width:0;border:none;background:transparent;font-weight:750;font-size:20px;letter-spacing:-.01em;padding:8px 4px;border-bottom:2px dashed transparent}
 .titlein:focus{outline:none;border-bottom-color:var(--action)}
 .saved{font-size:12px;color:var(--muted);white-space:nowrap}
-.steps{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;margin:0 -16px;padding-left:16px;padding-right:16px}
-.steps::-webkit-scrollbar{display:none}
-.st{flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:600;cursor:pointer}
-.st i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--ink);background:var(--cc)}
-.st.on{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
-.st.done i::after{content:"✓";font-size:13px}
-.st:not(.done) i::after{content:attr(data-n)}
-.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:14px}
-.bar>div{height:100%;background:var(--action);transition:width .25s}
-.paneltitle{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.paneltitle .dot{width:12px;height:34px;border-radius:6px;background:var(--cc)}
-.paneltitle h2{font-family:var(--serif);font-size:24px}
-.item{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#fff;border-left:6px solid var(--cc)}
-.item .tools{display:flex;gap:6px;margin-bottom:8px;justify-content:space-between;align-items:center}
-.item .tools small{color:var(--muted);font-weight:600}
-.item .tools .row{gap:6px}
-.mini{min-width:38px;height:38px;border:1.5px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-size:16px}
+/* etapas */
+.stepper{display:flex;gap:6px;margin:4px 0 18px}
+.sb{flex:1;height:34px;background:none;border:0;padding:0;position:relative;cursor:pointer}
+.sb i{position:absolute;left:0;right:0;top:14px;height:6px;border-radius:6px;background:#D9DFEB;transition:.2s}
+.sb.done i,.sb.on i{background:var(--cc)}
+.sb.on i{top:12px;height:10px;outline:2px solid var(--ink);outline-offset:1.5px}
+.stephead{display:flex;gap:14px;align-items:center}
+.sicon{width:52px;height:52px;border-radius:18px;background:var(--cc);display:grid;place-items:center;color:var(--ink);flex:none}
+.stephead .kick{font-size:13px;font-weight:650;color:var(--muted)}
+.stephead h2{font-size:27px;font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.shelp{color:var(--muted);margin:10px 0 16px;font-size:15px}
+.stephead,.shelp,#panel{animation:fadein .24s ease-out}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.item{border:1px solid var(--line);border-left:5px solid var(--cc);border-radius:16px;padding:14px;margin-bottom:14px;background:#F7F9FC}
+.tools{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.tools small{font-weight:700;color:#2A3752;font-size:13px}
+.tools .row{gap:6px}
+.mini{min-width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;display:grid;place-items:center}
+.mini:disabled{opacity:.35}
 .mini.del{color:var(--err)}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom));z-index:10}
+.foot{display:flex;gap:12px;margin-top:20px}.foot .btn{flex:1}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
 .nav>div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.nav button{border:none;background:transparent;padding:6px 2px;border-radius:12px;font-size:12px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-height:54px}
-.nav button .ic{font-size:22px;line-height:1}
-.nav button.on{color:var(--action);background:#EAF0FD}
-.foot{display:flex;gap:10px;margin-top:18px}
-.foot .btn{flex:1}
+.nav button{position:relative;border:none;background:transparent;padding:9px 2px 7px;font-size:12px;font-weight:650;color:#6B7690;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-height:56px;border-radius:14px}
+.nav button.on{color:var(--action)}
+.nav button.on::before{content:"";position:absolute;top:-7px;width:28px;height:3px;border-radius:0 0 4px 4px;background:var(--action)}
+.live{background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px;box-shadow:var(--sh1);cursor:pointer;flex:none;display:block}
+.live .livew{display:block;width:30px;position:relative;overflow:hidden;background:#fff;border-radius:4px;border:1px solid var(--line)}
+.live b{font-size:11px;font-weight:700;color:var(--action)}
 /* home */
-.hero{padding:26px 0 18px}
-.rcard{display:flex;gap:14px;padding:12px;align-items:stretch}
-.thumb{width:84px;flex:none;border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden;position:relative;box-shadow:0 2px 0 #0001}
-.rcard h3{font-size:17px}
-.rcard p{margin:2px 0 0;color:var(--muted);font-size:14px}
-.rcard .row{margin-top:10px}
-.empty{text-align:center;padding:28px 18px}
-.empty h3{font-family:var(--serif);font-size:22px;margin-bottom:6px}
-/* paper */
-.pwrap{background:#fff;border:1px solid var(--line);box-shadow:0 10px 28px -14px #16233B55;overflow:hidden;width:100%;position:relative}
+.brand{display:flex;align-items:center;gap:10px;padding:calc(18px + env(safe-area-inset-top)) 0 14px;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.brand svg{border-radius:10px}
+.hero2{background:#E6EEFB;border-radius:30px;padding:26px 22px 0;overflow:hidden;position:relative}
+.hero2 h1{font-size:33px;line-height:1.05;font-weight:800;letter-spacing:-.03em;max-width:11em}
+.hero2 p{margin:12px 0 20px;color:#3A4967;font-size:16px;max-width:26em}
+.trust{display:flex;gap:8px 16px;flex-wrap:wrap;list-style:none;padding:0;margin:16px 0 0;font-size:13px;font-weight:650;color:#2A3752}
+.trust li{display:flex;align-items:center;gap:6px}
+.fan{position:relative;height:236px;margin:22px -22px 0}
+.fs{position:absolute;bottom:-26px;width:138px;border-radius:6px;overflow:hidden;box-shadow:var(--sh2);background:#fff}
+.fs.l{left:calc(50% - 168px);transform:rotate(-9deg);z-index:1}
+.fs.c{left:calc(50% - 74px);z-index:3;width:148px;bottom:-14px}
+.fs.r{left:calc(50% + 30px);transform:rotate(9deg);z-index:2}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:30px 0 12px}
+.sh h2{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.sh span{color:var(--muted);font-size:13px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rc{background:#fff;border-radius:20px;padding:10px;box-shadow:var(--sh1);min-width:0}
+.rc .thumbw{display:block;width:100%;border:0;padding:0;background:none;cursor:pointer;border-radius:10px;overflow:hidden}
+.rc h3{font-size:15px;font-weight:700;margin:10px 2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc p{font-size:12.5px;color:var(--muted);margin:2px 2px 8px}
+.rc .acts{display:flex;gap:6px}.rc .acts .mini{flex:1}
+.mw{display:block;position:relative;overflow:hidden;width:100%;background:#fff;border:1px solid var(--line)}
+.tstrip{display:flex;gap:14px;overflow-x:auto;margin:0 -18px;padding:6px 18px 16px;scrollbar-width:none}
+.tstrip::-webkit-scrollbar,.tplrow::-webkit-scrollbar{display:none}
+.tcard{flex:none;width:118px;border:0;background:none;padding:0;text-align:left;cursor:pointer}
+.tcard .tw{display:block;border-radius:8px;overflow:hidden;box-shadow:var(--sh1);background:#fff;border:1px solid var(--line);position:relative}
+.tcard b{display:block;font-size:13.5px;margin-top:8px}
+.tcard small{color:var(--muted);font-size:12px}
+.datacard h3{font-size:18px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
+/* paper *//* paper */
+.pwrap{background:#fff;border:1px solid var(--line);overflow:hidden;width:100%;position:relative}
 .pin{transform-origin:0 0;width:794px}
 .sheet{width:794px;min-height:1123px;background:#fff;color:#1b2433;font-family:var(--ff,Arial,sans-serif);font-size:var(--fs,14px);line-height:1.38;padding:48px 52px;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact;
   background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 1121px,#c7d2e6 1121px,#c7d2e6 1123px)}
@@ -183,33 +226,51 @@ input[type=month]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:
   #printRoot .t-moderno{background-image:linear-gradient(to right,var(--accent) 0,var(--accent) 260px,transparent 260px)!important}
   #printRoot .t-claro{background-image:linear-gradient(to right,#EEF2F8 0,#EEF2F8 250px,transparent 250px)!important}
 }
-/* controls */
-.tplrow{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
-.tplrow::-webkit-scrollbar{display:none}
-.tpl{flex:none;width:92px;border:2px solid var(--line);border-radius:12px;background:#fff;padding:6px;text-align:center;font-size:12px;font-weight:700;cursor:pointer}
-.tpl.on{border-color:var(--action);background:#EAF0FD}
-.tpl .tt{height:96px;border-radius:6px;overflow:hidden;position:relative;margin-bottom:6px;border:1px solid var(--line)}
-.tpl small{display:block;font-weight:600;color:var(--ok);font-size:11px}
+.pwrap{background:#fff}
+.desk{background:#E3E8F1;border-radius:24px;padding:16px 14px;margin-top:6px}
+.desk .pwrap{border:0;box-shadow:var(--sh2)}
+.hint2{font-size:13px;color:var(--muted);margin:10px 4px 0}
+.tplrow{display:flex;gap:12px;overflow-x:auto;margin:0 -18px;padding:6px 18px 14px;scrollbar-width:none}
+.tpl{flex:none;width:112px;border:2px solid transparent;border-radius:16px;background:#fff;padding:6px;text-align:left;font-size:13px;font-weight:700;cursor:pointer;box-shadow:var(--sh1);position:relative}
+.tpl.on{border-color:var(--action)}
+.tpl .tt{border-radius:8px;overflow:hidden;position:relative;margin-bottom:8px;border:1px solid var(--line)}
+.tpl small{display:block;font-weight:650;color:var(--ok);font-size:11.5px}
 .tpl small.v{color:var(--muted)}
-.sw{display:flex;gap:10px;flex-wrap:wrap}
-.sw button{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer}
+.tpl .ck{position:absolute;top:11px;right:11px;width:22px;height:22px;border-radius:50%;background:var(--action);color:#fff;display:grid;place-items:center}
+.sw{display:flex;gap:10px;flex-wrap:nowrap;margin-top:8px}
+.sw button{width:42px;height:42px;flex:none;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer}
 .sw button.on{box-shadow:0 0 0 3px var(--ink)}
-.sec-title{font-weight:700;margin:20px 0 8px;font-size:15px}
-.ord{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;margin-bottom:6px;font-size:14px;font-weight:600}
-.ord span{flex:1}
-.chk-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ord{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:15px}
+.ord:last-child{border:0}.ord span{flex:1}
+.score{display:flex;gap:18px;align-items:center}
+.score h2{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.score p{color:var(--muted);font-size:14px;margin-top:2px}
+.chk-item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .chk-item:last-child{border:none}
-.chk-item i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800}
+.chk-item span{flex:1}
+.chk-item i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
 .chk-item .y{background:var(--ok-bg);color:var(--ok)}
 .chk-item .n{background:var(--warn-bg);color:var(--warn)}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:60;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
+.chk-item .fix{border:0;background:none;color:var(--action);font-weight:700;font-size:14px;cursor:pointer;padding:8px 4px}
+.act{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;border:0;background:#fff;border-radius:20px;box-shadow:var(--sh1);cursor:pointer;margin-top:12px}
+.act .ai{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#E8EEFC;color:var(--action);flex:none}
+.act b{display:block;font-size:16.5px}
+.act .s{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.act .go{margin-left:auto;color:#9AA5BA}
+.act.main{background:var(--action);color:#fff;box-shadow:0 14px 28px -14px #2450D8dd}
+.act.main .ai{background:#ffffff2b;color:#fff}.act.main .s,.act.main .go{color:#ffffffcc}
+.act:disabled{opacity:.45}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:70;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
-.sheetmodal{position:fixed;inset:0;background:#16233B88;z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.sheetmodal>div{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
-.sheetmodal h3{font-family:var(--serif);font-size:22px;margin-bottom:6px}
-.opt{display:block;width:100%;text-align:left;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;margin-top:10px;cursor:pointer}
+.sheetmodal{position:fixed;inset:0;background:#0E1A3380;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheetmodal>div{background:#fff;width:100%;max-width:560px;border-radius:28px 28px 0 0;padding:14px 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .22s ease-out}
+.sheetmodal>div::before{content:"";display:block;width:42px;height:5px;border-radius:5px;background:#D3D9E6;margin:0 auto 16px}
+@keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+.sheetmodal h3{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:14px;border:1.5px solid var(--line);border-radius:18px;background:#fff;margin-top:12px;cursor:pointer}
+.opt .oi{width:46px;height:46px;border-radius:14px;background:#E8EEFC;color:var(--action);display:grid;place-items:center;flex:none}
 .opt b{display:block;font-size:16px}
-.opt span{color:var(--muted);font-size:14px}
+.opt .s{color:var(--muted);font-size:14px}
 .opt:active{border-color:var(--action)}
 canvas.crop{width:120px;height:120px;border-radius:50%;border:1.5px solid var(--line);background:#EEF2F8}
 input[type=range]{width:100%;accent-color:var(--action)}
@@ -225,11 +286,11 @@ input[type=range]{width:100%;accent-color:var(--action)}
   <section id="s-baixar" class="hide"></section>
 </div>
 <nav class="nav hide" id="nav" aria-label="Seções do currículo"><div>
-  <button data-act="go" data-v="edit"><span class="ic">✎</span>Editar</button>
-  <button data-act="go" data-v="view"><span class="ic">▤</span>Ver</button>
-  <button data-act="go" data-v="carta"><span class="ic">✉</span>Carta</button>
-  <button data-act="go" data-v="baixar"><span class="ic">⤓</span>Baixar</button>
-</div></nav>
+  <button data-act="go" data-v="edit" data-ic="pencil"><span></span>Editar</button>
+  <button data-act="go" data-v="view" data-ic="eye"><span></span>Ver</button>
+  <button data-act="go" data-v="carta" data-ic="mail"><span></span>Carta</button>
+  <button data-act="go" data-v="baixar" data-ic="download"><span></span>Baixar</button>
+</nav>
 <div id="printRoot"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="modal" class="sheetmodal hide"><div id="modalBody"></div></div>
@@ -239,7 +300,7 @@ input[type=range]{width:100%;accent-color:var(--action)}
 <script>
 "use strict";
 /* ============ dados fixos ============ */
-const APP = "Currículo Fácil";
+const APP = "Currículo App";
 const KEY = "curriculo-facil:v1";
 const STEPS = [
   {id:"dados", nome:"Seus dados", cor:"var(--c-dados)"},
@@ -403,6 +464,32 @@ Auxiliar de biblioteca;organização de acervo e atendimento;Organização,Atend
 PROF_EXTRA.split("\n").forEach(l=>{ const [n,area,sk,ac]=l.split(";"); if(!n||PROF[n]) return;
   PROF[n]={r:`Profissional dedicado, com experiência em ${area}. Busco uma oportunidade como ${n.toLowerCase()} para contribuir com responsabilidade, qualidade e bom trabalho em equipe.`,s:sk.split(","),a:ac.split("|")}; });
 const PROF_NOMES = Object.keys(PROF).sort((a,b)=>a.localeCompare(b,"pt-BR"));
+
+const ICO={
+ plus:'<path d="M12 5v14M5 12h14"/>',back:'<path d="M19 12H5M12 19l-7-7 7-7"/>',arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>',
+ check:'<path d="M20 6L9 17l-5-5"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',up:'<path d="M12 19V5M5 12l7-7 7 7"/>',down:'<path d="M12 5v14M19 12l-7 7-7-7"/>',
+ trash:'<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14M10 11v6M14 11v6"/>',
+ copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+ pencil:'<path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+ eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+ mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+ download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+ share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/>',
+ file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+ user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+ text:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+ briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+ grad:'<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
+ star:'<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
+ layers:'<path d="M12 2l10 5-10 5L2 7l10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>',
+ chev:'<path d="M9 6l6 6-6 6"/>'
+};
+const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]}</svg>`;
+const LOGO=`<svg width="36" height="36" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#2450D8"/><g transform="translate(96 64)"><rect width="320" height="384" rx="22" fill="#fff"/><circle cx="96" cy="92" r="40" fill="#A9C8F5"/><rect x="156" y="68" width="116" height="16" rx="8" fill="#0E1A33"/><rect x="156" y="100" width="80" height="12" rx="6" fill="#B8C4D9"/><rect x="40" y="168" width="240" height="12" rx="6" fill="#0E1A33" opacity=".85"/><rect x="40" y="200" width="240" height="10" rx="5" fill="#B8C4D9"/><rect x="40" y="224" width="200" height="10" rx="5" fill="#B8C4D9"/><rect x="40" y="264" width="140" height="12" rx="6" fill="#0E1A33" opacity=".85"/><rect x="40" y="296" width="240" height="10" rx="5" fill="#B8C4D9"/><rect x="40" y="320" width="170" height="10" rx="5" fill="#B8C4D9"/></g></svg>`;
+const I18N={
+ pt:{resumo:"Resumo profissional",objetivo:"Objetivo",exp:"Experiência profissional",edu:"Formação",hab:"Habilidades",cursos:"Cursos e certificados",langs:"Idiomas",extras:"Informações adicionais",atual:"Atual",cnh:"CNH categoria ",veiculo:"Veículo próprio",disp:"Disponibilidade: ",contato:"Contato",niveis:{},sit:{}},
+ en:{resumo:"Professional summary",objetivo:"Objective",exp:"Work experience",edu:"Education",hab:"Skills",cursos:"Courses and certifications",langs:"Languages",extras:"Additional information",atual:"Present",cnh:"Driver's license category ",veiculo:"Own vehicle",disp:"Availability: ",contato:"Contact",niveis:{"Básico":"Basic","Intermediário":"Intermediate","Avançado":"Advanced","Fluente":"Fluent","Nativo":"Native"},sit:{"Concluído":"Completed","Cursando":"In progress","Incompleto":"Incomplete"}}
+};
 const CNH = ["Não tenho","A","B","AB","C","D","E"];
 
 /* ============ utilitários ============ */
@@ -411,7 +498,7 @@ const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 const fmtM = v => { if(!v) return ""; const [y,m] = v.split("-"); return m && y ? `${m}/${y}` : v; };
-const per = (a) => { const i = fmtM(a.ini), f = a.atual ? "Atual" : fmtM(a.fim); return [i,f].filter(Boolean).join(" – "); };
+const per = (a,Lg=I18N.pt) => { const i = fmtM(a.ini), f = a.atual ? Lg.atual : fmtM(a.fim); return [i,f].filter(Boolean).join(" – "); };
 const toast = (msg) => { const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove("on"),2600); };
 const deepGet = (o,p) => p.split(".").reduce((a,k)=>a==null?a:a[k],o);
 const deepSet = (o,p,v) => { const ks=p.split("."); const last=ks.pop(); const t=ks.reduce((a,k)=>a[k],o); t[last]=v; };
@@ -432,7 +519,7 @@ function persist(){
   const el=$("#savedTag"); if(el) el.textContent="Salvando…";
 }
 function novo(modo, cargo){
-  return { id:uid(), nome: cargo ? `Currículo de ${cargo}` : "Meu currículo", modo, criado:Date.now(), atual:Date.now(), prof:"",
+  return { id:uid(), nome: cargo ? `Currículo de ${cargo}` : "Meu currículo", modo, criado:Date.now(), atual:Date.now(), prof:"", lang:"pt",
     data:{ nome:"", cargo:cargo||"", email:"", tel:"", cidade:"", link:"", foto:"", fotoSrc:"", fz:1, fx:0, fy:0, resumo:"",
       exp:[], edu:[], skills:[], langs:[], cursos:[], cnh:"Não tenho", veiculo:false, disp:"", info:"" },
     style:{ tpl:"classico", cor:CORES[0], fonte:"arial", fit:false, foto:true, order:ORDEM.slice() },
@@ -441,7 +528,7 @@ function novo(modo, cargo){
 const get = id => db.items.find(i=>i.id===id);
 
 /* ============ estado de tela ============ */
-let cur=null, step=0, view="home";
+let cur=null, step=0, view="home", pendingTpl=null;
 const touch = () => { cur.atual=Date.now(); persist(); refreshThumb(); };
 
 /* ============ montagem do currículo ============ */
@@ -450,36 +537,36 @@ function contatos(d){
   return [d.email, d.tel, d.cidade, d.link].filter(hasText);
 }
 function secHTML(k, r, first){
-  const d=r.data, t=(h)=>h;
+  const d=r.data, Lg=I18N[r.lang||"pt"];
   const sec=(titulo, corpo)=>`<section class="sec"><h2>${esc(titulo)}</h2><div>${corpo}</div></section>`;
-  if(k==="resumo" && hasText(d.resumo)) return sec(r.modo==="primeiro"?"Objetivo":"Resumo profissional", `<p>${esc(d.resumo)}</p>`);
+  if(k==="resumo" && hasText(d.resumo)) return sec(r.modo==="primeiro"?Lg.objetivo:Lg.resumo, `<p>${esc(d.resumo)}</p>`);
   if(k==="exp"){
     const L=d.exp.filter(x=>hasText(x.cargo)||hasText(x.empresa));
     if(!L.length) return "";
-    return sec("Experiência profissional", L.map(x=>{
+    return sec(Lg.exp, L.map(x=>{
       const linhas=(x.desc||"").split("\n").map(s=>s.trim().replace(/^[-•*]\s*/,"")).filter(Boolean);
       const dl = linhas.length>1 ? `<ul class="dl">${linhas.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>` : (linhas.length?`<p>${esc(linhas[0])}</p>`:"");
-      return `<div class="it"><div class="itl"><span><b>${esc(x.cargo)}</b>${hasText(x.empresa)?` · ${esc(x.empresa)}`:""}</span><span class="dt">${esc(per(x))}</span></div>${dl}</div>`;
+      return `<div class="it"><div class="itl"><span><b>${esc(x.cargo)}</b>${hasText(x.empresa)?` · ${esc(x.empresa)}`:""}</span><span class="dt">${esc(per(x,Lg))}</span></div>${dl}</div>`;
     }).join(""));
   }
   if(k==="edu"){
     const L=d.edu.filter(x=>hasText(x.curso)||hasText(x.inst));
     if(!L.length) return "";
-    return sec("Formação", L.map(x=>`<div class="it"><div class="itl"><span><b>${esc(x.curso)}</b>${hasText(x.inst)?` · ${esc(x.inst)}`:""}</span><span class="dt">${esc(per({ini:x.ini,fim:x.fim,atual:x.sit==="Cursando"}))}</span></div>${x.sit&&x.sit!=="Concluído"?`<p style="color:#5a667c;font-size:.92em">${esc(x.sit)}</p>`:""}</div>`).join(""));
+    return sec(Lg.edu, L.map(x=>`<div class="it"><div class="itl"><span><b>${esc(x.curso)}</b>${hasText(x.inst)?` · ${esc(x.inst)}`:""}</span><span class="dt">${esc(per({ini:x.ini,fim:x.fim,atual:x.sit==="Cursando"},Lg))}</span></div>${x.sit&&x.sit!=="Concluído"?`<p style="color:#5a667c;font-size:.92em">${esc(Lg.sit[x.sit]||x.sit)}</p>`:""}</div>`).join(""));
   }
-  if(k==="hab" && d.skills.length) return sec("Habilidades", `<div class="tags">${d.skills.map(s=>`<span>${esc(s)}</span>`).join("")}</div>`);
+  if(k==="hab" && d.skills.length) return sec(Lg.hab, `<div class="tags">${d.skills.map(s=>`<span>${esc(s)}</span>`).join("")}</div>`);
   if(k==="cursos"){
     const L=d.cursos.filter(x=>hasText(x.nome)); if(!L.length) return "";
-    return sec("Cursos e certificados", L.map(x=>`<div class="it"><div class="itl"><span><b>${esc(x.nome)}</b>${hasText(x.inst)?` · ${esc(x.inst)}`:""}</span><span class="dt">${esc(x.ano||"")}</span></div></div>`).join(""));
+    return sec(Lg.cursos, L.map(x=>`<div class="it"><div class="itl"><span><b>${esc(x.nome)}</b>${hasText(x.inst)?` · ${esc(x.inst)}`:""}</span><span class="dt">${esc(x.ano||"")}</span></div></div>`).join(""));
   }
   if(k==="langs"){
     const L=d.langs.filter(x=>hasText(x.idioma)); if(!L.length) return "";
-    return sec("Idiomas", L.map(x=>`<div class="it"><b>${esc(x.idioma)}</b>${x.nivel?` · ${esc(x.nivel)}`:""}</div>`).join(""));
+    return sec(Lg.langs, L.map(x=>`<div class="it"><b>${esc(x.idioma)}</b>${x.nivel?` · ${esc(Lg.niveis[x.nivel]||x.nivel)}`:""}</div>`).join(""));
   }
   if(k==="extras"){
-    const p=[]; if(d.cnh && d.cnh!=="Não tenho") p.push(`CNH categoria ${esc(d.cnh)}`); if(d.veiculo) p.push("Veículo próprio"); if(hasText(d.disp)) p.push(`Disponibilidade: ${esc(d.disp)}`);
+    const p=[]; if(d.cnh && d.cnh!=="Não tenho") p.push(`${Lg.cnh}${esc(d.cnh)}`); if(d.veiculo) p.push(Lg.veiculo); if(hasText(d.disp)) p.push(`${Lg.disp}${esc(d.disp)}`);
     const body=p.map(x=>`<p>${x}</p>`).join("")+(hasText(d.info)?`<p>${esc(d.info)}</p>`:"");
-    return body?sec("Informações adicionais", body):"";
+    return body?sec(Lg.extras, body):"";
   }
   return "";
 }
@@ -498,17 +585,17 @@ function sheetHTML(r){
   if(tpl==="moderno"||tpl==="claro"){
     const side=["hab","langs","extras"], main=order.filter(k=>!side.includes(k));
     const sideK=order.filter(k=>side.includes(k));
-    return `<div class="sheet ${tpl==="claro"?"t-claro":"t-moderno"}" style="${style}"><aside class="side">${foto}<section class="sec"><h2>Contato</h2>${contactUl||"<p>—</p>"}</section>${sideK.map(k=>secHTML(k,r)).join("")}</aside><div class="main"><h1>${nome}</h1>${cargo}${main.map(k=>secHTML(k,r)).join("")}</div></div>`;
+    return `<div class="sheet ${tpl==="claro"?"t-claro":"t-moderno"}" style="${style}"><aside class="side">${foto}<section class="sec"><h2>${I18N[r.lang||"pt"].contato}</h2>${contactUl||"<p>—</p>"}</section>${sideK.map(k=>secHTML(k,r)).join("")}</aside><div class="main"><h1>${nome}</h1>${cargo}${main.map(k=>secHTML(k,r)).join("")}</div></div>`;
   }
   return `<div class="sheet t-${tpl}" style="${style}"><div class="hdw"><div class="hd"><div><h1>${nome}</h1>${cargo}${contactUl}</div>${foto}</div></div>${order.map(k=>secHTML(k,r)).join("")}</div>`;
 }
-function dataBR(){ return new Date().toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"}); }
+function dataBR(l){ return new Date().toLocaleDateString(l==="en"?"en-US":"pt-BR",{day:"numeric",month:"long",year:"numeric"}); }
 function cartaHTML(r){
   const d=r.data, s=r.style, c=r.carta, ff=FONTES[s.fonte]?.[1]||FONTES.arial[1];
   const ct=contatos(d), contactUl = ct.length ? `<ul class="contact">${ct.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : "";
   const nome = hasText(d.nome) ? esc(d.nome) : `<span class="empty-name">Seu nome</span>`;
-  const dest = hasText(c.resp) ? `A/C ${esc(c.resp)}` : (hasText(c.empresa) ? esc(c.empresa) : "");
-  return `<div class="sheet carta t-classico" style="--accent:${s.cor};--ff:${ff}"><div class="hdw"><div class="hd"><div><h1>${nome}</h1>${hasText(d.cargo)?`<div class="role">${esc(d.cargo)}</div>`:""}${contactUl}</div></div></div><div class="when">${esc(dataBR())}${dest?`<br>${dest}`:""}${hasText(c.vaga)?`<br>Assunto: vaga de ${esc(c.vaga)}`:""}</div><p>${esc(c.texto||"")}</p></div>`;
+  const en=r.lang==="en", dest = hasText(c.resp) ? `${en?"Attn":"A/C"} ${esc(c.resp)}` : (hasText(c.empresa) ? esc(c.empresa) : "");
+  return `<div class="sheet carta t-classico" style="--accent:${s.cor};--ff:${ff}"><div class="hdw"><div class="hd"><div><h1>${nome}</h1>${hasText(d.cargo)?`<div class="role">${esc(d.cargo)}</div>`:""}${contactUl}</div></div></div><div class="when">${esc(dataBR(r.lang))}${dest?`<br>${dest}`:""}${hasText(c.vaga)?(en?`<br>Subject: ${esc(c.vaga)} position`:`<br>Assunto: vaga de ${esc(c.vaga)}`):""}</div><p>${esc(c.texto||"")}</p></div>`;
 }
 function fitSheet(sheet){
   let fs=14; sheet.style.setProperty("--fs", fs+"px");
@@ -526,6 +613,7 @@ function mount(wrap, html, fit){
 
 /* ============ telas ============ */
 function show(v){
+  $$("#nav button").forEach(b=>{ const sp=b.firstElementChild; if(sp && !sp.innerHTML) sp.outerHTML=ic(b.dataset.ic,22); });
   view=v;
   ["home","edit","view","carta","baixar"].forEach(n=>$("#s-"+n).classList.toggle("hide", n!==v));
   $("#nav").classList.toggle("hide", v==="home");
@@ -533,29 +621,38 @@ function show(v){
   ({home:renderHome,edit:renderEdit,view:renderView,carta:renderCarta,baixar:renderBaixar})[v]();
   window.scrollTo(0,0);
 }
+function demo(tpl){
+  const r=novo("normal","Assistente administrativa");
+  Object.assign(r.data,{nome:"Ana Souza Ribeiro",cargo:"Assistente administrativa",email:"ana.souza@email.com",tel:"(11) 98888-1234",cidade:"São Paulo, SP",
+    resumo:"Profissional organizada, com experiência em rotinas administrativas e atendimento. Busco contribuir com a agilidade e a organização do escritório.",
+    exp:[{cargo:"Assistente administrativa",empresa:"Grupo Alfa",ini:"2021-02",fim:"",atual:true,desc:"Controle de documentos e planilhas\nAtendimento a clientes e fornecedores\nEmissão de pedidos e notas"},{cargo:"Auxiliar de escritório",empresa:"Comercial Beta",ini:"2018-06",fim:"2021-01",atual:false,desc:"Arquivo e organização de documentos\nApoio ao financeiro"}],
+    edu:[{curso:"Administração",inst:"Universidade Paulista",ini:"2017-02",fim:"2021-12",sit:"Concluído"}],
+    skills:["Excel","Pacote Office","Organização","Atendimento","Comunicação"],langs:[{idioma:"Inglês",nivel:"Intermediário"}]});
+  r.style.tpl=tpl; return r;
+}
 function renderHome(){
   const el=$("#s-home");
   const list=db.items.slice().sort((a,b)=>b.atual-a.atual);
   el.innerHTML=`
-  <div class="hero"><div class="wordmark">${APP}</div><p class="sub">Monte o currículo no celular, salve e baixe em PDF. Sem marca d'água e sem cadastro.</p></div>
-  <button class="btn pri block" data-act="new">Criar currículo</button>
-  <div class="stack" style="margin-top:18px">
-  ${list.length ? list.map(r=>`
-    <div class="card rcard">
-      <div class="thumb" data-thumb="${r.id}"></div>
-      <div class="grow">
-        <h3>${esc(r.nome)}</h3>
-        <p>${esc(r.data.cargo||"Sem cargo definido")}<br>Editado em ${new Date(r.atual).toLocaleDateString("pt-BR")}</p>
-        <div class="row wrap"><button class="btn sm pri" data-act="open" data-id="${r.id}">Abrir</button><button class="btn sm" data-act="dup" data-id="${r.id}">Duplicar</button><button class="btn sm danger" data-act="del" data-id="${r.id}">Excluir</button></div>
-      </div>
-    </div>`).join("") : `
-    <div class="card empty"><h3>Seu primeiro currículo começa aqui</h3><p class="sub">Responda uma coisa por vez. O currículo se monta sozinho enquanto você preenche.</p></div>`}
-  </div>
-  <div class="card stack" style="margin-top:22px">
-    <h3 style="font-family:var(--serif);font-size:19px">Seus dados</h3>
-    <p class="sub" style="margin:0">Tudo fica só neste aparelho. Esta versão não usa anúncios.${memOnly?" O armazenamento está bloqueado: baixe um backup antes de sair.":""}</p>
-    <div class="row wrap"><button class="btn sm" data-act="backup">Salvar backup</button><button class="btn sm" data-act="import">Importar backup</button><button class="btn sm hide" id="btnInstall" data-act="install">Instalar app</button><button class="btn sm danger" data-act="wipe">Apagar meus dados</button></div>
+  <div class="brand">${LOGO}<span>${APP}</span></div>
+  <section class="hero2">
+    <h1>Seu currículo pronto para enviar</h1>
+    <p>Monte no celular, escolha entre ${TPL.length} modelos e baixe em PDF sem marca d'água. Em português ou em inglês.</p>
+    <button class="btn pri lg" data-act="new">${ic("plus",22)}Criar currículo</button>
+    <ul class="trust"><li>${ic("check",16)}Sem cadastro</li><li>${ic("check",16)}Sem anúncios</li><li>${ic("check",16)}Dados só no seu aparelho</li></ul>
+    <div class="fan" aria-hidden="true"><div class="fs l" data-fan="claro"></div><div class="fs c" data-fan="classico"></div><div class="fs r" data-fan="faixa"></div></div>
+  </section>
+  ${list.length?`<div class="sh"><h2>Seus currículos</h2><span>${list.length}</span></div>
+  <div class="rgrid">${list.map(r=>`<div class="rc"><button class="thumbw" data-act="open" data-id="${r.id}" aria-label="Abrir ${esc(r.nome)}"><span class="mw" data-thumb="${r.id}"></span></button><h3>${esc(r.nome)}</h3><p>${r.lang==="en"?"English":"Português"} · ${new Date(r.atual).toLocaleDateString("pt-BR")}</p><div class="acts"><button class="mini" data-act="dup" data-id="${r.id}" aria-label="Duplicar ${esc(r.nome)}">${ic("copy",18)}</button><button class="mini del" data-act="del" data-id="${r.id}" aria-label="Excluir ${esc(r.nome)}">${ic("trash",18)}</button></div></div>`).join("")}</div>`:""}
+  <div class="sh"><h2>Modelos</h2><span>Toque para começar</span></div>
+  <div class="tstrip">${TPL.map(t=>`<button class="tcard" data-act="newTpl" data-id="${t.id}"><span class="tw" data-demo="${t.id}"></span><b>${t.nome}</b><small>${t.ats?"Compatível com ATS":"Mais visual"}</small></button>`).join("")}</div>
+  <div class="card datacard stack" style="margin-top:14px">
+    <h3>Seus dados</h3>
+    <p class="sub">Tudo fica só neste aparelho. Esta versão não usa anúncios.${memOnly?" O armazenamento está bloqueado: baixe um backup antes de sair.":""}</p>
+    <div class="row wrap"><button class="btn sm" data-act="backup">${ic("download",16)}Salvar backup</button><button class="btn sm" data-act="import">Importar backup</button><button class="btn sm hide" id="btnInstall" data-act="install">Instalar app</button><button class="btn sm danger" data-act="wipe">Apagar meus dados</button></div>
   </div>`;
+  $$("[data-fan]",el).forEach(n=>mount(n, sheetHTML(demo(n.dataset.fan)), false));
+  $$("[data-demo]",el).forEach(n=>mount(n, sheetHTML(demo(n.dataset.demo)), false));
   $$("[data-thumb]",el).forEach(t=>{ const r=get(t.dataset.thumb); if(r) mount(t, sheetHTML(r), r.style.fit); });
   if(deferredInstall) $("#btnInstall").classList.remove("hide");
 }
@@ -563,32 +660,41 @@ function stepDone(id){
   const d=cur.data;
   return ({dados:hasText(d.nome)&&(hasText(d.email)||hasText(d.tel)), resumo:hasText(d.resumo), exp:d.exp.some(x=>hasText(x.cargo)), edu:d.edu.some(x=>hasText(x.curso)), hab:d.skills.length>0, extra:d.cursos.some(x=>hasText(x.nome))||hasText(d.disp)||hasText(d.info)||d.cnh!=="Não tenho"})[id];
 }
+const STEP_ICO=["user","text","briefcase","grad","star","layers"];
+const STEP_HELP=["É assim que as empresas vão falar com você.","Duas ou três frases sobre você.","Comece pela mais recente.","Escola, curso técnico ou faculdade.","O que você sabe fazer de melhor.","CNH, cursos e o que mais ajudar."];
 function renderEdit(){
   const el=$("#s-edit"), S=STEPS[step];
   el.innerHTML=`
-  <div class="top"><button class="iconbtn" data-act="go" data-v="home" aria-label="Voltar para a lista">←</button><input class="titlein" data-k="nome" aria-label="Nome do currículo" value="${esc(cur.nome)}"><span class="saved" id="savedTag">Salvo</span></div>
-  <div class="steps" role="tablist">${STEPS.map((s,i)=>`<button class="st ${i===step?"on":""} ${stepDone(s.id)?"done":""}" style="--cc:${s.cor}" data-act="step" data-n="${i}" role="tab" aria-selected="${i===step}"><i data-n="${i+1}"></i>${s.nome}</button>`).join("")}</div>
-  <div class="bar"><div style="width:${((step+1)/STEPS.length)*100}%"></div></div>
-  <div class="paneltitle" style="--cc:${S.cor}"><span class="dot"></span><h2>${stepTitle(S.id)}</h2></div>
-  <div id="panel" style="--cc:${S.cor}">${panel(S.id)}</div>
-  <div class="foot">${step>0?`<button class="btn" data-act="prev">Voltar</button>`:""}<button class="btn pri" data-act="next">${step<STEPS.length-1?"Próximo":"Ver meu currículo"}</button></div>`;
-  const act=$(".st.on",el); if(act) act.scrollIntoView({inline:"center",block:"nearest"});
+  <div class="top"><button class="iconbtn" data-act="go" data-v="home" aria-label="Voltar para a lista">${ic("back")}</button><input class="titlein" data-k="nome" aria-label="Nome do currículo" value="${esc(cur.nome)}"><span class="saved" id="savedTag">Salvo</span><button class="live" data-act="livePrev" aria-label="Ver o currículo ao vivo"><span class="livew" id="livew"></span></button></div>
+  <div class="stepper" role="tablist" aria-label="Etapas">${STEPS.map((s,i)=>`<button class="sb ${i===step?"on":""} ${stepDone(s.id)?"done":""}" style="--cc:${s.cor}" data-act="step" data-n="${i}" role="tab" aria-selected="${i===step}" aria-label="${s.nome}${stepDone(s.id)?", preenchida":""}"><i></i></button>`).join("")}</div>
+  <div class="stephead" style="--cc:${S.cor}"><span class="sicon">${ic(STEP_ICO[step],26)}</span><div><div class="kick">Etapa ${step+1} de ${STEPS.length}</div><h2>${stepTitle(S.id)}</h2></div></div>
+  <p class="shelp">${STEP_HELP[step]}</p>
+  <div id="panel" class="card" style="--cc:${S.cor}">${panel(S.id)}</div>
+  <div class="foot">${step>0?`<button class="btn" data-act="prev">${ic("back",18)}Voltar</button>`:""}<button class="btn pri" data-act="next">${step<STEPS.length-1?"Próximo":"Ver meu currículo"}${ic("arrow",18)}</button></div>`;
   if(S.id==="dados") drawCrop();
+  paintLive();
 }
+let liveT; function paintLive(){ const w=$("#livew"); if(w) mount(w, sheetHTML(cur), false); }
+function paintLiveSoon(){ clearTimeout(liveT); liveT=setTimeout(paintLive,220); }
 function stepTitle(id){
-  return ({dados:"Seus dados",resumo:cur.modo==="primeiro"?"Seu objetivo":"Resumo profissional",exp:"Experiência",edu:"Formação",hab:"Habilidades e idiomas",extra:"Cursos e informações extras"})[id];
+  return ({dados:"Seus dados",resumo:cur.modo==="primeiro"?"Seu objetivo":"Resumo profissional",exp:"Experiência",edu:"Formação",hab:"Habilidades e idiomas",extra:"Cursos e extras"})[id];
 }
 const fIn=(lab,k,v,o={})=>`<label class="f">${lab}${o.hint?` <span class="hint">${o.hint}</span>`:""}<input class="in" data-k="${k}" type="${o.type||"text"}" value="${esc(v)}" ${o.ph?`placeholder="${esc(o.ph)}"`:""} ${o.list?`list="${o.list}"`:""} ${o.ac?`autocomplete="${o.ac}"`:""} ${o.im?`inputmode="${o.im}"`:""}></label>`;
 function cardTools(lista,i,n,label){
-  return `<div class="tools"><small>${label} ${i+1}</small><div class="row"><button class="mini" data-act="up" data-l="${lista}" data-i="${i}" aria-label="Subir" ${i===0?"disabled":""}>↑</button><button class="mini" data-act="dn" data-l="${lista}" data-i="${i}" aria-label="Descer" ${i===n-1?"disabled":""}>↓</button><button class="mini del" data-act="rm" data-l="${lista}" data-i="${i}" aria-label="Remover">✕</button></div></div>`;
+  return `<div class="tools"><small>${label} ${i+1}</small><div class="row"><button class="mini" data-act="up" data-l="${lista}" data-i="${i}" aria-label="Subir" ${i===0?"disabled":""}>${ic("up",18)}</button><button class="mini" data-act="dn" data-l="${lista}" data-i="${i}" aria-label="Descer" ${i===n-1?"disabled":""}>${ic("down",18)}</button><button class="mini del" data-act="rm" data-l="${lista}" data-i="${i}" aria-label="Remover">${ic("trash",18)}</button></div></div>`;
 }
 function profBox(){
+  if(cur.lang==="en") return `<div class="tip" style="margin-bottom:14px">As sugestões prontas só existem em português por enquanto. Escreva o texto em inglês aqui.</div>`;
   const opts=PROF_NOMES.map(p=>`<option value="${esc(p)}" ${cur.prof===p?"selected":""}>${esc(p)}</option>`).join("");
   return `<label class="f">Sugestões por profissão <span class="hint">(opcional)</span><select class="sel" data-prof><option value="">Escolher uma profissão</option>${opts}</select></label>`;
 }
+function langSeg(){
+  const l=cur.lang||"pt";
+  return `<div class="lab">Idioma do currículo</div><div class="seg" role="group" aria-label="Idioma do currículo"><button data-act="lang" data-v="pt" class="${l==="pt"?"on":""}">Português</button><button data-act="lang" data-v="en" class="${l==="en"?"on":""}">English</button></div>`;
+}
 function panel(id){
   const d=cur.data;
-  if(id==="dados") return `
+  if(id==="dados") return langSeg()+`
     ${fIn("Nome completo","data.nome",d.nome,{ac:"name",ph:"Como aparece nos seus documentos"})}
     <label class="f">Cargo ou vaga que você procura<input class="in" data-k="data.cargo" data-cargo list="listaProf" value="${esc(d.cargo)}" placeholder="Ex.: Atendente"><datalist id="listaProf">${PROF_NOMES.map(p=>`<option value="${esc(p)}">`).join("")}</datalist></label>
     <div class="two">${fIn("Telefone com DDD","data.tel",d.tel,{type:"tel",ac:"tel",im:"tel"})}${fIn("E-mail","data.email",d.email,{type:"email",ac:"email"})}</div>
@@ -598,7 +704,7 @@ function panel(id){
     ${d.fotoSrc?`<label class="f" style="margin-top:12px">Zoom<input type="range" min="1" max="3" step="0.05" data-k="data.fz" data-crop value="${d.fz}"></label><label class="f">Mover para os lados<input type="range" min="-1" max="1" step="0.05" data-k="data.fx" data-crop value="${d.fx}"></label><label class="f">Mover para cima ou para baixo<input type="range" min="-1" max="1" step="0.05" data-k="data.fy" data-crop value="${d.fy}"></label>`:""}
     <p class="sub" style="font-size:13px">Foto é opcional. Muitas vagas preferem currículo sem foto.</p></div>`;
   if(id==="resumo"){
-    const P=PROF[cur.prof];
+    const P=cur.lang==="en"?null:PROF[cur.prof];
     return `${cur.modo==="primeiro"?`<div class="tip" style="margin-bottom:12px">Primeiro emprego? Tudo bem. Diga o que você quer fazer e o que já sabe fazer de bom.</div>`:""}
     ${profBox()}
     ${P?`<div class="card" style="margin-bottom:12px"><b style="font-size:14px">Texto sugerido</b><p style="margin:6px 0 10px;font-size:14px;color:var(--muted)">${esc(P.r)}</p><button class="btn sm" data-act="useResumo">Usar este texto</button></div>`:""}
@@ -606,38 +712,38 @@ function panel(id){
     <div class="sub" id="cnt" style="font-size:13px;margin-top:-6px">${d.resumo.length} caracteres. O ideal fica entre 150 e 400.</div>`;
   }
   if(id==="exp"){
-    const P=PROF[cur.prof];
+    const P=cur.lang==="en"?null:PROF[cur.prof];
     return `${cur.modo==="primeiro"&&!d.exp.length?`<div class="tip" style="margin-bottom:12px">Sem experiência? Pode pular esta etapa. Use trabalhos voluntários, estágios, bicos ou projetos da escola, se tiver.</div>`:""}
     ${d.exp.map((x,i)=>`<div class="item">${cardTools("exp",i,d.exp.length,"Experiência")}
       ${fIn("Cargo",`data.exp.${i}.cargo`,x.cargo)}${fIn("Empresa",`data.exp.${i}.empresa`,x.empresa)}
-      <div class="two">${fIn("Início",`data.exp.${i}.ini`,x.ini,{type:"month"})}<label class="f">Fim<input class="in" type="month" data-k="data.exp.${i}.fim" value="${esc(x.fim)}" ${x.atual?"disabled":""}></label></div>
+      <div class="two dates">${fIn("Início",`data.exp.${i}.ini`,x.ini,{type:"month"})}<label class="f">Fim<input class="in" type="month" data-k="data.exp.${i}.fim" value="${esc(x.fim)}" ${x.atual?"disabled":""}></label></div>
       <label class="chk"><input type="checkbox" data-k="data.exp.${i}.atual" data-rerender ${x.atual?"checked":""}>Trabalho aqui atualmente</label>
       <label class="f">O que você fazia <span class="hint">(uma linha por atividade)</span><textarea class="ta" data-k="data.exp.${i}.desc" rows="4" style="min-height:96px">${esc(x.desc)}</textarea></label>
       ${P?`<div class="chips">${P.a.map(a=>`<button class="chip sug" data-act="sugAct" data-i="${i}" data-t="${esc(a)}">+ ${esc(a)}</button>`).join("")}</div>`:""}
     </div>`).join("")}
-    <button class="btn block" data-act="add" data-l="exp">+ Adicionar experiência</button>
+    <button class="btn block" data-act="add" data-l="exp">${ic("plus",18)}Adicionar experiência</button>
     ${!P?`<p class="sub" style="font-size:13px;margin-top:10px">Dica: escolha uma profissão na etapa Resumo para ver sugestões de atividades.</p>`:""}`;
   }
   if(id==="edu") return `
     ${d.edu.map((x,i)=>`<div class="item">${cardTools("edu",i,d.edu.length,"Formação")}
       ${fIn("Curso ou série",`data.edu.${i}.curso`,x.curso,{ph:"Ex.: Ensino médio"})}${fIn("Escola ou instituição",`data.edu.${i}.inst`,x.inst)}
-      <div class="two">${fIn("Início",`data.edu.${i}.ini`,x.ini,{type:"month"})}${fIn("Fim ou previsão",`data.edu.${i}.fim`,x.fim,{type:"month"})}</div>
+      <div class="two dates">${fIn("Início",`data.edu.${i}.ini`,x.ini,{type:"month"})}${fIn("Fim ou previsão",`data.edu.${i}.fim`,x.fim,{type:"month"})}</div>
       <label class="f">Situação<select class="sel" data-k="data.edu.${i}.sit">${["Concluído","Cursando","Incompleto"].map(o=>`<option ${x.sit===o?"selected":""}>${o}</option>`).join("")}</select></label>
     </div>`).join("")}
-    <button class="btn block" data-act="add" data-l="edu">+ Adicionar formação</button>`;
+    <button class="btn block" data-act="add" data-l="edu">${ic("plus",18)}Adicionar formação</button>`;
   if(id==="hab"){
-    const P=PROF[cur.prof], faltam=P?P.s.filter(s=>!d.skills.includes(s)):[];
+    const P=cur.lang==="en"?null:PROF[cur.prof], faltam=P?P.s.filter(s=>!d.skills.includes(s)):[];
     return `<label class="f">Adicione suas habilidades<div class="row" style="margin-top:6px"><input class="in" id="skillIn" style="margin:0" placeholder="Ex.: Atendimento ao cliente" enterkeyhint="done"><button class="btn pri" data-act="skillAdd">Adicionar</button></div></label>
-    <div class="chips" id="skillChips">${d.skills.map((s,i)=>`<button class="chip" data-act="skillRm" data-i="${i}" aria-label="Remover ${esc(s)}"><b>${esc(s)}</b><span class="x">✕</span></button>`).join("")||`<span class="sub">Nenhuma habilidade ainda.</span>`}</div>
+    <div class="chips" id="skillChips">${d.skills.map((s,i)=>`<button class="chip" data-act="skillRm" data-i="${i}" aria-label="Remover ${esc(s)}"><b>${esc(s)}</b><span class="x">${ic("x",14)}</span></button>`).join("")||`<span class="sub">Nenhuma habilidade ainda.</span>`}</div>
     ${faltam.length?`<div class="sec-title">Sugestões para ${esc(cur.prof)}</div><div class="chips">${faltam.map(s=>`<button class="chip sug" data-act="skillSug" data-t="${esc(s)}">+ ${esc(s)}</button>`).join("")}</div>`:""}
     <div class="sec-title">Idiomas</div>
     ${d.langs.map((x,i)=>`<div class="item">${cardTools("langs",i,d.langs.length,"Idioma")}<div class="two">${fIn("Idioma",`data.langs.${i}.idioma`,x.idioma,{ph:"Ex.: Inglês"})}<label class="f">Nível<select class="sel" data-k="data.langs.${i}.nivel">${NIVEIS.map(o=>`<option ${x.nivel===o?"selected":""}>${o}</option>`).join("")}</select></label></div></div>`).join("")}
-    <button class="btn block" data-act="add" data-l="langs">+ Adicionar idioma</button>`;
+    <button class="btn block" data-act="add" data-l="langs">${ic("plus",18)}Adicionar idioma</button>`;
   }
   if(id==="extra") return `
     <div class="sec-title" style="margin-top:0">Cursos e certificados</div>
     ${d.cursos.map((x,i)=>`<div class="item">${cardTools("cursos",i,d.cursos.length,"Curso")}${fIn("Nome do curso",`data.cursos.${i}.nome`,x.nome)}<div class="two">${fIn("Instituição",`data.cursos.${i}.inst`,x.inst)}${fIn("Ano",`data.cursos.${i}.ano`,x.ano,{im:"numeric"})}</div></div>`).join("")}
-    <button class="btn block" data-act="add" data-l="cursos">+ Adicionar curso</button>
+    <button class="btn block" data-act="add" data-l="cursos">${ic("plus",18)}Adicionar curso</button>
     <div class="sec-title">Outras informações</div>
     <label class="f">CNH<select class="sel" data-k="data.cnh">${CNH.map(o=>`<option ${d.cnh===o?"selected":""}>${o}</option>`).join("")}</select></label>
     <label class="chk"><input type="checkbox" data-k="data.veiculo" ${d.veiculo?"checked":""}>Tenho veículo próprio</label>
@@ -647,32 +753,42 @@ function panel(id){
 function renderView(){
   const s=cur.style, el=$("#s-view");
   el.innerHTML=`
-  <div class="top"><button class="iconbtn" data-act="go" data-v="edit" aria-label="Voltar para editar">←</button><h2 style="font-family:var(--serif);font-size:22px" class="grow">Visualizar</h2><span class="saved" id="savedTag">Salvo</span></div>
-  <div class="pwrap" id="prev"></div>
-  <p class="sub" style="font-size:13px;margin:8px 0 0">As linhas cinzas mostram onde a página termina. ${s.fit?"Ajuste de página ativo.":""}</p>
-  <div class="sec-title">Modelo</div>
-  <div class="tplrow">${TPL.map(t=>`<button class="tpl ${s.tpl===t.id?"on":""}" data-act="tpl" data-id="${t.id}"><div class="tt" data-tt="${t.id}"></div>${t.nome}<small class="${t.ats?"":"v"}">${t.ats?"Compatível com ATS":"Mais visual"}</small></button>`).join("")}</div>
-  <div class="sec-title">Cor</div>
-  <div class="sw">${CORES.map(c=>`<button style="background:${c}" class="${s.cor===c?"on":""}" data-act="cor" data-c="${c}" aria-label="Cor ${c}"></button>`).join("")}</div>
-  <label class="f" style="margin-top:18px">Fonte<select class="sel" data-sty="fonte">${Object.entries(FONTES).map(([k,v])=>`<option value="${k}" ${s.fonte===k?"selected":""}>${v[0]}</option>`).join("")}</select></label>
-  <label class="chk"><input type="checkbox" data-sty="fit" ${s.fit?"checked":""}>Caber em 1 página (reduz o tamanho do texto)</label>
-  <label class="chk"><input type="checkbox" data-sty="foto" ${s.foto?"checked":""}>Mostrar foto</label>
-  <div class="sec-title">Ordem das seções</div>
-  ${s.order.map((k,i)=>`<div class="ord"><span>${NOMES_SEC[k]}</span><button class="mini" data-act="ordUp" data-i="${i}" ${i===0?"disabled":""} aria-label="Subir ${NOMES_SEC[k]}">↑</button><button class="mini" data-act="ordDn" data-i="${i}" ${i===s.order.length-1?"disabled":""} aria-label="Descer ${NOMES_SEC[k]}">↓</button></div>`).join("")}
-  <p class="sub" style="font-size:13px">Seções vazias não aparecem no currículo.</p>`;
+  <div class="top"><button class="iconbtn" data-act="go" data-v="edit" aria-label="Voltar para editar">${ic("back")}</button><h2 class="grow">Visualizar</h2><span class="saved" id="savedTag">Salvo</span></div>
+  <div class="desk"><div class="pwrap" id="prev"></div></div>
+  <p class="hint2">Página A4. As linhas cinzas mostram onde a página termina.</p>
+  <div class="sh"><h2>Modelo</h2><span>${TPL.length} opções</span></div>
+  <div class="tplrow">${TPL.map(t=>`<button class="tpl ${s.tpl===t.id?"on":""}" data-act="tpl" data-id="${t.id}" aria-label="Modelo ${t.nome}"><div class="tt" data-tt="${t.id}"></div>${t.nome}<small class="${t.ats?"":"v"}">${t.ats?"Compatível com ATS":"Mais visual"}</small>${s.tpl===t.id?`<span class="ck">${ic("check",14)}</span>`:""}</button>`).join("")}</div>
+  <div class="sh"><h2>Aparência</h2></div>
+  <div class="card">
+    ${langSeg()}
+    <div class="lab">Cor</div>
+    <div class="sw">${CORES.map(c=>`<button style="background:${c}" class="${s.cor===c?"on":""}" data-act="cor" data-c="${c}" aria-label="Cor ${c}"></button>`).join("")}</div>
+    <label class="f" style="margin:18px 0 0">Fonte<select class="sel" data-sty="fonte">${Object.entries(FONTES).map(([k,v])=>`<option value="${k}" ${s.fonte===k?"selected":""}>${v[0]}</option>`).join("")}</select></label>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <label class="tog">Caber em 1 página<input type="checkbox" data-sty="fit" ${s.fit?"checked":""}></label>
+    <label class="tog">Mostrar foto<input type="checkbox" data-sty="foto" ${s.foto?"checked":""}></label>
+  </div>
+  <div class="sh"><h2>Ordem das seções</h2></div>
+  <div class="card">${s.order.map((k,i)=>`<div class="ord"><span>${NOMES_SEC[k]}</span><button class="mini" data-act="ordUp" data-i="${i}" ${i===0?"disabled":""} aria-label="Subir ${NOMES_SEC[k]}">${ic("up",18)}</button><button class="mini" data-act="ordDn" data-i="${i}" ${i===s.order.length-1?"disabled":""} aria-label="Descer ${NOMES_SEC[k]}">${ic("down",18)}</button></div>`).join("")}</div>
+  <p class="hint2">Seções vazias não aparecem no currículo.</p>`;
   paintPrev();
   $$("[data-tt]",el).forEach(t=>{ const c=JSON.parse(JSON.stringify(cur)); c.style.tpl=t.dataset.tt; mount(t, sheetHTML(c), false); });
 }
 function paintPrev(){ const p=$("#prev"); if(p) mount(p, sheetHTML(cur), cur.style.fit); }
 function cartaBase(){
-  const d=cur.data, c=cur.carta, hab=d.skills.slice(0,4).join(", ");
+  const d=cur.data, c=cur.carta, en=cur.lang==="en", hab=d.skills.slice(0,4).join(", "), vaga=c.vaga||d.cargo||(en?"[position]":"[vaga]");
+  if(en){
+    const abre = hasText(c.resp)?`Dear ${c.resp},`:"Dear Hiring Manager,";
+    return `${abre}\n\nI am interested in the ${vaga} position${hasText(c.empresa)?` at ${c.empresa}`:""}. ${hasText(d.resumo)?d.resumo+" ":""}\n\n${hab?`My main skills include: ${hab}. `:""}I am available for a conversation and would be glad to share more about my work.\n\nSincerely,\n${d.nome||"[your name]"}`;
+  }
   const abre = hasText(c.resp)?`Prezado(a) ${c.resp},`:"Prezados(as),";
-  return `${abre}\n\nTenho interesse na vaga de ${c.vaga||d.cargo||"[vaga]"}${hasText(c.empresa)?` na ${c.empresa}`:""}. ${hasText(d.resumo)?d.resumo+" ":""}\n\n${hab?`Entre minhas principais habilidades estão: ${hab}. `:""}Estou disponível para uma conversa e para apresentar meu trabalho com mais detalhes.\n\nAtenciosamente,\n${d.nome||"[seu nome]"}`;
+  return `${abre}\n\nTenho interesse na vaga de ${vaga}${hasText(c.empresa)?` na ${c.empresa}`:""}. ${hasText(d.resumo)?d.resumo+" ":""}\n\n${hab?`Entre minhas principais habilidades estão: ${hab}. `:""}Estou disponível para uma conversa e para apresentar meu trabalho com mais detalhes.\n\nAtenciosamente,\n${d.nome||"[seu nome]"}`;
 }
 function renderCarta(){
   const c=cur.carta, el=$("#s-carta");
   el.innerHTML=`
-  <div class="top"><button class="iconbtn" data-act="go" data-v="edit" aria-label="Voltar para editar">←</button><h2 style="font-family:var(--serif);font-size:22px" class="grow">Carta de apresentação</h2><span class="saved" id="savedTag">Salvo</span></div>
+  <div class="top"><button class="iconbtn" data-act="go" data-v="edit" aria-label="Voltar para editar">${ic("back")}</button><h2 style="font-family:var(--serif);font-size:22px" class="grow">Carta de apresentação</h2><span class="saved" id="savedTag">Salvo</span></div>
   <div class="card stack">
     ${fIn("Empresa","carta.empresa",c.empresa)}${fIn("Vaga","carta.vaga",c.vaga,{ph:cur.data.cargo||"Ex.: Atendente"})}${fIn("Nome de quem vai ler","carta.resp",c.resp,{hint:"(opcional)"})}
     <button class="btn block" data-act="cartaGen">${hasText(c.texto)?"Refazer o texto com estes dados":"Gerar texto inicial"}</button>
@@ -685,37 +801,38 @@ function renderCarta(){
 function paintCarta(){ const p=$("#prevC"); if(p) mount(p, cartaHTML(cur), false); }
 function checks(){
   const d=cur.data, L=[];
-  const add=(ok,m)=>L.push({ok,m});
+  const add=(ok,m,s=0)=>L.push({ok,m,s});
   add(hasText(d.nome),"Nome completo preenchido");
   add(hasText(d.cargo),"Cargo ou vaga informado");
   const mail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((d.email||"").trim()); add(mail, hasText(d.email)?(mail?"E-mail válido":"O e-mail parece incompleto"):"Falta o e-mail");
   const dig=(d.tel||"").replace(/\D/g,"").length; add(dig>=10&&dig<=13, dig?(dig>=10&&dig<=13?"Telefone com DDD":"O telefone parece incompleto. Use DDD + número"):"Falta o telefone");
-  const rl=(d.resumo||"").trim().length; add(rl>=80&&rl<=600, rl===0?"Falta o resumo ou objetivo":(rl<80?"O resumo está curto. Tente 2 ou 3 frases":(rl>600?"O resumo está longo. Deixe até 600 caracteres":"Resumo com bom tamanho")));
+  const rl=(d.resumo||"").trim().length; add(rl>=80&&rl<=600, rl===0?"Falta o resumo ou objetivo":(rl<80?"O resumo está curto. Tente 2 ou 3 frases":(rl>600?"O resumo está longo. Deixe até 600 caracteres":"Resumo com bom tamanho")),1);
   const exp=d.exp.filter(x=>hasText(x.cargo)).length, edu=d.edu.filter(x=>hasText(x.curso)).length;
-  add(exp>0||edu>0, exp||edu?"Tem experiência ou formação":"Adicione experiência ou formação");
+  add(exp>0||edu>0, exp||edu?"Tem experiência ou formação":"Adicione experiência ou formação",2);
   const bad=d.exp.some(x=>!x.atual&&x.ini&&x.fim&&x.fim<x.ini)||d.edu.some(x=>x.ini&&x.fim&&x.fim<x.ini);
-  add(!bad, bad?"Há datas de fim antes do início":"Datas em ordem");
-  const txt=[d.nome,d.resumo,d.info,...d.exp.map(x=>x.desc)].join(" ");
-  add(!/ {2,}/.test(txt)&&!(d.resumo&&d.resumo.length>20&&d.resumo===d.resumo.toUpperCase()), "Sem espaços duplos nem texto todo em maiúsculas");
-  add(d.skills.length>=3, d.skills.length>=3?"Tem 3 ou mais habilidades":"Adicione pelo menos 3 habilidades");
+  add(!bad, bad?"Há datas de fim antes do início":"Datas em ordem",2);
+  const txt=[d.nome,d.resumo,d.info,...d.exp.map(x=>x.desc)].filter(Boolean).join("\n");
+  add(!/ {2,}/.test(txt)&&!(d.resumo&&d.resumo.length>20&&d.resumo===d.resumo.toUpperCase()), "Sem espaços duplos nem texto todo em maiúsculas",1);
+  add(d.skills.length>=3, d.skills.length>=3?"Tem 3 ou mais habilidades":"Adicione pelo menos 3 habilidades",4);
   return L;
 }
 function renderBaixar(){
-  const el=$("#s-baixar"), L=checks(), falta=L.filter(x=>!x.ok).length;
+  const el=$("#s-baixar"), L=checks(), falta=L.filter(x=>!x.ok).length, pct=Math.round(L.filter(x=>x.ok).length/L.length*100), C=2*Math.PI*34;
+  const ord=L.slice().sort((a,b)=>a.ok-b.ok);
   el.innerHTML=`
-  <div class="top"><button class="iconbtn" data-act="go" data-v="edit" aria-label="Voltar para editar">←</button><h2 style="font-family:var(--serif);font-size:22px" class="grow">Baixar e enviar</h2><span class="saved" id="savedTag">Salvo</span></div>
-  <div class="${falta?"tip":"okbox"}">${falta?`${falta} ${falta===1?"ponto merece":"pontos merecem"} atenção antes de enviar.`:"Tudo certo. Seu currículo está pronto para enviar."}</div>
-  <div class="card" style="margin:12px 0">${L.map(x=>`<div class="chk-item"><i class="${x.ok?"y":"n"}">${x.ok?"✓":"!"}</i><span>${esc(x.m)}</span></div>`).join("")}</div>
-  <div class="stack">
-    <button class="btn pri block" data-act="printCv">Baixar PDF do currículo</button>
-    <p class="sub" style="font-size:13px;margin:-4px 0 0">Na tela que abrir, escolha “Salvar como PDF”. O arquivo sai sem marca d'água e com texto selecionável, como os sistemas de vagas leem.</p>
-    <button class="btn block" data-act="word">Baixar em Word (.doc)</button>
-    <p class="sub" style="font-size:13px;margin:-4px 0 0">O Word sai em formato simples e sem foto.</p>
-    <button class="btn block" data-act="share">Compartilhar por WhatsApp ou e-mail</button>
-    <button class="btn block" data-act="printCarta" ${hasText(cur.carta.texto)?"":"disabled"}>Baixar carta em PDF</button>
-  </div>`;
+  <div class="top"><button class="iconbtn" data-act="go" data-v="edit" aria-label="Voltar para editar">${ic("back")}</button><h2 class="grow">Baixar e enviar</h2><span class="saved" id="savedTag">Salvo</span></div>
+  <div class="card score">
+    <svg width="84" height="84" viewBox="0 0 84 84" role="img" aria-label="${pct}% pronto"><circle cx="42" cy="42" r="34" fill="none" stroke="#E3E8F1" stroke-width="9"/><circle cx="42" cy="42" r="34" fill="none" stroke="${falta?"#2450D8":"#16704F"}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="#0E1A33">${pct}%</text></svg>
+    <div><h2>${falta?"Quase lá":"Pronto para enviar"}</h2><p>${falta?`${falta} ${falta===1?"ponto para ajustar":"pontos para ajustar"}`:"Nenhum ponto pendente."}</p></div>
+  </div>
+  <div class="card" style="margin-top:14px">${ord.map(x=>`<div class="chk-item"><i class="${x.ok?"y":"n"}">${x.ok?ic("check",15):"!"}</i><span>${esc(x.m)}</span>${x.ok?"":`<button class="fix" data-act="fix" data-s="${x.s}">Corrigir</button>`}</div>`).join("")}</div>
+  <div class="sh"><h2>Exportar</h2></div>
+  <button class="act main" data-act="printCv"><span class="ai">${ic("file",24)}</span><span><b>Baixar PDF</b><span class="s">Sem marca d'água, texto selecionável</span></span><span class="go">${ic("chev",20)}</span></button>
+  <button class="act" data-act="word"><span class="ai">${ic("file",24)}</span><span><b>Baixar em Word</b><span class="s">Formato simples, sem foto</span></span><span class="go">${ic("chev",20)}</span></button>
+  <button class="act" data-act="share"><span class="ai">${ic("share",24)}</span><span><b>Compartilhar</b><span class="s">WhatsApp ou e-mail, em texto</span></span><span class="go">${ic("chev",20)}</span></button>
+  <button class="act" data-act="printCarta" ${hasText(cur.carta.texto)?"":"disabled"}><span class="ai">${ic("mail",24)}</span><span><b>Carta de apresentação em PDF</b><span class="s">${hasText(cur.carta.texto)?"Pronta para baixar":"Escreva a carta na aba Carta"}</span></span><span class="go">${ic("chev",20)}</span></button>
+  <p class="hint2">Na tela que abrir, escolha “Salvar como PDF”.</p>`;
 }
-
 /* ============ saída ============ */
 function printHTML(html, fit){
   const root=$("#printRoot"); root.innerHTML=html;
@@ -731,14 +848,14 @@ function textoSimples(r){
   return o.join("\n").trim();
 }
 function wordDoc(r){
-  const d=r.data, s=r.style, rows=[];
+  const d=r.data, s=r.style, Lg=I18N[r.lang||"pt"];
   const sec=(t,b)=>b?`<h2 style="color:${s.cor};border-bottom:1px solid ${s.cor};font-size:13pt">${esc(t)}</h2>${b}`:"";
-  const ex=d.exp.filter(x=>x.cargo||x.empresa).map(x=>`<p><b>${esc(x.cargo)}</b>${x.empresa?" · "+esc(x.empresa):""}<br><i>${esc(per(x))}</i></p>${(x.desc||"").split("\n").filter(Boolean).map(l=>`<p style="margin:0 0 0 14pt">• ${esc(l.replace(/^[-•*]\s*/,""))}</p>`).join("")}`).join("");
-  const ed=d.edu.filter(x=>x.curso||x.inst).map(x=>`<p><b>${esc(x.curso)}</b>${x.inst?" · "+esc(x.inst):""}<br><i>${esc(per({ini:x.ini,fim:x.fim}))}</i></p>`).join("");
+  const ex=d.exp.filter(x=>x.cargo||x.empresa).map(x=>`<p><b>${esc(x.cargo)}</b>${x.empresa?" · "+esc(x.empresa):""}<br><i>${esc(per(x,Lg))}</i></p>${(x.desc||"").split("\n").filter(Boolean).map(l=>`<p style="margin:0 0 0 14pt">• ${esc(l.replace(/^[-•*]\s*/,""))}</p>`).join("")}`).join("");
+  const ed=d.edu.filter(x=>x.curso||x.inst).map(x=>`<p><b>${esc(x.curso)}</b>${x.inst?" · "+esc(x.inst):""}<br><i>${esc(per({ini:x.ini,fim:x.fim},Lg))}</i></p>`).join("");
   const cs=d.cursos.filter(x=>x.nome).map(x=>`<p>${esc(x.nome)}${x.inst?" · "+esc(x.inst):""} ${esc(x.ano||"")}</p>`).join("");
-  const ls=d.langs.filter(x=>x.idioma).map(x=>`<p>${esc(x.idioma)} · ${esc(x.nivel||"")}</p>`).join("");
-  const ext=[d.cnh&&d.cnh!=="Não tenho"?`CNH ${esc(d.cnh)}`:"",d.veiculo?"Veículo próprio":"",d.disp?`Disponibilidade: ${esc(d.disp)}`:"",d.info?esc(d.info):""].filter(Boolean).map(x=>`<p>${x}</p>`).join("");
-  return `<html><head><meta charset="utf-8"><style>body{font-family:${FONTES[s.fonte][1]};font-size:11pt}</style></head><body><h1 style="font-size:22pt;margin:0">${esc(d.nome)}</h1>${d.cargo?`<p style="color:${s.cor};font-size:13pt;margin:0"><b>${esc(d.cargo)}</b></p>`:""}<p>${esc(contatos(d).join("  |  "))}</p>${sec(r.modo==="primeiro"?"Objetivo":"Resumo profissional",d.resumo?`<p>${esc(d.resumo)}</p>`:"")}${sec("Experiência profissional",ex)}${sec("Formação",ed)}${sec("Habilidades",d.skills.length?`<p>${d.skills.map(esc).join(" · ")}</p>`:"")}${sec("Cursos e certificados",cs)}${sec("Idiomas",ls)}${sec("Informações adicionais",ext)}</body></html>`;
+  const ls=d.langs.filter(x=>x.idioma).map(x=>`<p>${esc(x.idioma)} · ${esc(Lg.niveis[x.nivel]||x.nivel||"")}</p>`).join("");
+  const ext=[d.cnh&&d.cnh!=="Não tenho"?`${Lg.cnh}${esc(d.cnh)}`:"",d.veiculo?Lg.veiculo:"",d.disp?`${Lg.disp}${esc(d.disp)}`:"",d.info?esc(d.info):""].filter(Boolean).map(x=>`<p>${x}</p>`).join("");
+  return `<html><head><meta charset="utf-8"><style>body{font-family:${FONTES[s.fonte][1]};font-size:11pt}</style></head><body><h1 style="font-size:22pt;margin:0">${esc(d.nome)}</h1>${d.cargo?`<p style="color:${s.cor};font-size:13pt;margin:0"><b>${esc(d.cargo)}</b></p>`:""}<p>${esc(contatos(d).join("  |  "))}</p>${sec(r.modo==="primeiro"?Lg.objetivo:Lg.resumo,d.resumo?`<p>${esc(d.resumo)}</p>`:"")}${sec(Lg.exp,ex)}${sec(Lg.edu,ed)}${sec(Lg.hab,d.skills.length?`<p>${d.skills.map(esc).join(" · ")}</p>`:"")}${sec(Lg.cursos,cs)}${sec(Lg.langs,ls)}${sec(Lg.extras,ext)}</body></html>`;
 }
 function baixar(nome, tipo, conteudo){
   const b=new Blob([conteudo],{type:tipo}), a=document.createElement("a");
@@ -750,7 +867,7 @@ const slug = s => (s||"curriculo").normalize("NFD").replace(/[̀-ͯ]/g,"").repla
 const imgCache={};
 function drawCrop(){
   const cv=$("#cropCv"); if(!cv) return; const g=cv.getContext("2d"); g.clearRect(0,0,360,360);
-  const d=cur.data; if(!d.fotoSrc){ g.fillStyle="#EEF2F8"; g.fillRect(0,0,360,360); g.fillStyle="#9AA7BD"; g.font="bold 120px sans-serif"; g.textAlign="center"; g.fillText("📷",180,215); return; }
+  const d=cur.data; if(!d.fotoSrc){ g.fillStyle="#EEF2F8"; g.fillRect(0,0,360,360); g.fillStyle="#C3CCDD"; g.beginPath(); g.arc(180,140,62,0,7); g.fill(); g.beginPath(); g.ellipse(180,330,115,100,0,0,7); g.fill(); return; }
   const go=(img)=>{
     const z=Math.max(1,+d.fz||1), S=Math.min(img.width,img.height)/z;
     const mx=(img.width-S)/2, my=(img.height-S)/2;
@@ -782,20 +899,23 @@ function confirmar(titulo, texto, rotulo, fn){
 }
 function novoModal(){
   openModal(`<h3>Vamos começar</h3><p class="sub">Escolha o que combina com você. Dá para mudar depois.</p>
-  <button class="opt" data-act="start" data-m="normal"><b>Já trabalhei antes</b><span>Mostra experiência profissional e sugestões de atividades.</span></button>
-  <button class="opt" data-act="start" data-m="primeiro"><b>Primeiro emprego</b><span>Foca em objetivo, estudos, cursos e habilidades.</span></button>
+  <button class="opt" data-act="start" data-m="normal"><span class="oi">${ic("briefcase",24)}</span><span><b>Já trabalhei antes</b><span class="s">Mostra experiência profissional e sugestões de atividades.</span></span></button>
+  <button class="opt" data-act="start" data-m="primeiro"><span class="oi">${ic("grad",24)}</span><span><b>Primeiro emprego</b><span class="s">Foca em objetivo, estudos, cursos e habilidades.</span></span></button>
   <div class="foot"><button class="btn" data-act="mclose">Cancelar</button></div>`);
 }
-
 /* ============ eventos ============ */
 document.addEventListener("click", e=>{
   const b=e.target.closest("[data-act]"); if(!b) return;
   const a=b.dataset.act, L=b.dataset.l, i=+b.dataset.i;
   const blank={exp:()=>({cargo:"",empresa:"",ini:"",fim:"",atual:false,desc:""}),edu:()=>({curso:"",inst:"",ini:"",fim:"",sit:"Concluído"}),langs:()=>({idioma:"",nivel:"Básico"}),cursos:()=>({nome:"",inst:"",ano:""})};
   switch(a){
+    case "lang": cur.lang=b.dataset.v; touch(); if(view==="edit") renderEdit(); else renderView(); break;
+    case "fix": step=+b.dataset.s; show("edit"); break;
+    case "newTpl": pendingTpl=b.dataset.id; novoModal(); break;
+    case "livePrev": openModal(`<h3>Seu currículo agora</h3><div class="desk" style="margin:12px 0"><div class="pwrap" id="mprev"></div></div><div class="foot"><button class="btn pri" data-act="mclose">Continuar editando</button></div>`); mount($("#mprev"), sheetHTML(cur), cur.style.fit); break;
     case "go": if(b.dataset.v==="home"){ cur=null; } show(b.dataset.v); break;
-    case "new": novoModal(); break;
-    case "start": { closeModal(); cur=novo(b.dataset.m,""); db.items.push(cur); step=0; persist(); show("edit"); break; }
+    case "new": pendingTpl=null; novoModal(); break;
+    case "start": { closeModal(); cur=novo(b.dataset.m,""); if(pendingTpl){ cur.style.tpl=pendingTpl; pendingTpl=null; } db.items.push(cur); step=0; persist(); show("edit"); break; }
     case "open": cur=get(b.dataset.id); step=0; show("edit"); break;
     case "dup": { const o=get(b.dataset.id), c=JSON.parse(JSON.stringify(o)); c.id=uid(); c.nome=o.nome+" (cópia)"; c.criado=c.atual=Date.now(); db.items.push(c); persist(); renderHome(); toast("Cópia criada."); break; }
     case "del": { const id=b.dataset.id; confirmar("Excluir este currículo?","Ele some deste aparelho e não dá para recuperar. Salve um backup antes, se quiser guardar.","Excluir",()=>{ db.items=db.items.filter(x=>x.id!==id); persist(); renderHome(); }); break; }
@@ -824,7 +944,7 @@ document.addEventListener("click", e=>{
     case "printCarta": printHTML(cartaHTML(cur), false); break;
     case "word": baixar(`curriculo-${slug(cur.data.nome)}.doc`,"application/msword",wordDoc(cur)); toast("Arquivo do Word baixado."); break;
     case "share": { const t=textoSimples(cur); if(navigator.share){ navigator.share({title:cur.data.nome||"Currículo",text:t}).catch(()=>{}); } else { window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener"); } break; }
-    case "backup": baixar(`curriculo-facil-backup-${new Date().toISOString().slice(0,10)}.json`,"application/json",JSON.stringify(db)); toast("Backup salvo na pasta de downloads."); break;
+    case "backup": baixar(`curriculo-app-backup-${new Date().toISOString().slice(0,10)}.json`,"application/json",JSON.stringify(db)); toast("Backup salvo na pasta de downloads."); break;
     case "import": $("#fileImport").click(); break;
     case "wipe": confirmar("Apagar todos os seus dados?","Todos os currículos e fotos deste aparelho serão apagados. Isso não tem volta.","Apagar tudo",()=>{ db={items:[]}; try{localStorage.removeItem(KEY);}catch(e){} cur=null; renderHome(); toast("Dados apagados."); }); break;
     case "install": if(deferredInstall){ deferredInstall.prompt(); deferredInstall=null; $("#btnInstall").classList.add("hide"); } break;
@@ -868,7 +988,7 @@ $("#fileImport").addEventListener("change", e=>{
   }; fr.readAsText(f);
 });
 $("#modal").addEventListener("click", e=>{ if(e.target.id==="modal") closeModal(); });
-function refreshThumb(){ if(view==="view") paintPrev(); if(view==="carta") paintCarta(); }
+function refreshThumb(){ if(view==="view") paintPrev(); if(view==="carta") paintCarta(); if(view==="edit") paintLiveSoon(); }
 let rz; window.addEventListener("resize", ()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(view==="view") paintPrev(); if(view==="carta") paintCarta(); if(view==="home") renderHome(); },150); });
 let deferredInstall=null;
 window.addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); deferredInstall=e; const b=$("#btnInstall"); if(b) b.classList.remove("hide"); });
