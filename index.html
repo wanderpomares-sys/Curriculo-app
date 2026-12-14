@@ -448,6 +448,35 @@ body[data-v=baixar]{background:radial-gradient(130% 50% at 50% -10%,#CDEBD3 0,tr
   .tpl:hover,.opt:hover,.pill:hover,.chip:hover{transform:translateY(-1px)}
   .nav button:not(.on):hover{background:#F1F4F9}
 }
+
+/* ===== faixas da tela inicial ===== */
+.band{border-radius:30px;padding:6px 18px 18px;margin-top:22px;overflow:hidden;position:relative}
+.band .sh{margin:16px 0 12px}
+.band .sh h2{display:flex;align-items:center;gap:10px}
+.bi{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
+.b-mine{background:linear-gradient(160deg,#DCE8FB,#EEF4FE 70%);border:1px solid #C9DAF6}
+.b-mine .bi{background:var(--a-edit);color:var(--a-edit-d)}
+.b-mine .sh span{color:var(--a-edit-d);font-weight:650}
+.b-tpl{background:linear-gradient(160deg,#FBE3D5,#FFF3EC 70%);border:1px solid #F4CDB8}
+.b-tpl .bi{background:var(--a-view);color:var(--a-view-d)}
+.b-tpl .sh span{color:var(--a-view-d);font-weight:650}
+.b-tpl .tstrip{margin:0 -18px;padding:6px 18px 8px}
+.b-tpl .tcard{background:#fff;border-radius:18px;padding:8px 8px 10px;box-shadow:0 1px 2px #0E1A3312,0 14px 26px -16px #A4441C55}
+.b-tpl .tcard .tw{box-shadow:none;border:1px solid #EEE3DC}
+.b-tpl .tcard b{margin-top:9px;padding:0 2px}.b-tpl .tcard small{padding:0 2px}
+.b-data{background:#E6EAF1;border:1px solid #D6DCE6;padding-bottom:20px}
+.b-data .bi{background:#C6D3E8;color:#33415C}
+.b-data .sub{color:#4A5670}
+.b-data .btn{background:#fff}
+@media (min-width:1000px){.band{padding:8px 32px 28px;margin-top:28px}.b-tpl .tstrip{margin:0;padding:6px 0 8px}.b-data{max-width:none}}
+
+/* ===== revisão ===== */
+.band .sh{flex-wrap:wrap;gap:4px 12px}
+.rnew{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:220px;border:2px dashed #9DB8E8;background:#ffffff80;box-shadow:none;cursor:pointer;color:var(--a-edit-d);font-weight:750;font-size:15px}
+.rnew span{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--cta);color:var(--cta-ink);box-shadow:0 3px 0 #C9860A}
+.tcard small{display:block;line-height:1.3}
+.top{box-shadow:0 0 0 100vmax rgba(244,246,250,.88);clip-path:inset(0 -100vmax)}
+body[data-v=edit] .top,body[data-v=view] .top,body[data-v=carta] .top,body[data-v=baixar] .top{box-shadow:0 0 0 100vmax rgba(255,255,255,.72);background:rgba(255,255,255,.72)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -657,6 +686,7 @@ const ICO={
  star:'<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
  layers:'<path d="M12 2l10 5-10 5L2 7l10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>',
  chev:'<path d="M9 6l6 6-6 6"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
  phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
  pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
  link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
@@ -794,7 +824,7 @@ function mount(wrap, html, fit){
 /* ============ telas ============ */
 function show(v){
   $$("#nav button").forEach(b=>{ const sp=b.firstElementChild; if(sp && !sp.innerHTML) sp.outerHTML=ic(b.dataset.ic,22); });
-  view=v; document.body.dataset.v=v;
+  view=v; document.body.dataset.v=v; $("#toast").classList.remove("on");
   ["home","edit","view","carta","baixar"].forEach(n=>$("#s-"+n).classList.toggle("hide", n!==v));
   $("#nav").classList.toggle("hide", v==="home");
   $$("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
@@ -822,15 +852,15 @@ function renderHome(){
     <ul class="trust"><li>${ic("check",16)}Sem cadastro</li><li>${ic("check",16)}Sem anúncios</li><li>${ic("check",16)}Dados só no seu aparelho</li></ul>
     <div class="fan" aria-hidden="true"><div class="fs l" data-fan="claro" data-c="#1E8A93"></div><div class="fs c" data-fan="classico" data-c="#2B59D6"></div><div class="fs r" data-fan="faixa" data-c="#8C2F4B"></div></div>
   </section>
-  ${list.length?`<div class="sh"><h2>Seus currículos</h2><span>${list.length}</span></div>
-  <div class="rgrid">${list.map(r=>`<div class="rc"><button class="thumbw" data-act="open" data-id="${r.id}" aria-label="Abrir ${esc(r.nome)}"><span class="mw" data-thumb="${r.id}"></span></button><h3>${esc(r.nome)}</h3><p>${r.lang==="en"?"English":"Português"} · ${new Date(r.atual).toLocaleDateString("pt-BR")}</p><div class="acts"><button class="mini" data-act="dup" data-id="${r.id}" aria-label="Duplicar ${esc(r.nome)}">${ic("copy",18)}</button><button class="mini del" data-act="del" data-id="${r.id}" aria-label="Excluir ${esc(r.nome)}">${ic("trash",18)}</button></div></div>`).join("")}</div>`:""}
-  <div class="sh"><h2>Modelos</h2><span>Toque para começar</span></div>
-  <div class="tstrip">${TPL.map((t,i)=>`<button class="tcard" data-act="newTpl" data-id="${t.id}"><span class="tw" data-demo="${t.id}" data-c="${CORES[i%CORES.length]}"></span><b>${t.nome}</b><small>${t.ats?"Compatível com ATS":"Mais visual"}</small></button>`).join("")}</div>
-  <div class="card datacard stack" style="margin-top:14px">
-    <h3>Seus dados</h3>
+  ${list.length?`<section class="band b-mine"><div class="sh"><h2><span class="bi">${ic("file",19)}</span>Seus currículos</h2><span>${list.length} ${list.length===1?"salvo":"salvos"}</span></div>
+  <div class="rgrid">${list.map(r=>`<div class="rc"><button class="thumbw" data-act="open" data-id="${r.id}" aria-label="Abrir ${esc(r.nome)}"><span class="mw" data-thumb="${r.id}"></span></button><h3>${esc(r.nome)}</h3><p>${r.lang==="en"?"English":"Português"} · ${new Date(r.atual).toLocaleDateString("pt-BR")}</p><div class="acts"><button class="mini" data-act="dup" data-id="${r.id}" aria-label="Duplicar ${esc(r.nome)}">${ic("copy",18)}</button><button class="mini del" data-act="del" data-id="${r.id}" aria-label="Excluir ${esc(r.nome)}">${ic("trash",18)}</button></div></div>`).join("")}<button class="rc rnew" data-act="new"><span>${ic("plus",28)}</span><b>Novo currículo</b></button></div></section>`:""}
+  <section class="band b-tpl"><div class="sh"><h2><span class="bi">${ic("layers",19)}</span>Modelos</h2><span>Toque para usar</span></div>
+  <div class="tstrip">${TPL.map((t,i)=>`<button class="tcard" data-act="newTpl" data-id="${t.id}"><span class="tw" data-demo="${t.id}" data-c="${CORES[i%CORES.length]}"></span><b>${t.nome}</b><small>${t.ats?"Compatível com ATS":"Mais visual"}</small></button>`).join("")}</div></section>
+  <section class="band b-data stack">
+    <div class="sh" style="margin:0"><h2><span class="bi">${ic("shield",19)}</span>Seus dados</h2></div>
     <p class="sub">Tudo fica só neste aparelho. Esta versão não usa anúncios.${memOnly?" O armazenamento está bloqueado: baixe um backup antes de sair.":""}</p>
     <div class="row wrap"><button class="btn sm" data-act="backup" style="--cc:var(--a-baixar-d)">${ic("download",16)}Salvar backup</button><button class="btn sm" data-act="import">Importar backup</button><button class="btn sm hide" id="btnInstall" data-act="install">Instalar app</button><button class="btn sm danger" data-act="wipe">Apagar meus dados</button></div>
-  </div>`;
+  </section>`;
   $$("[data-fan]",el).forEach(n=>mount(n, sheetHTML(demo(n.dataset.fan,n.dataset.c)), false));
   $$("[data-demo]",el).forEach(n=>mount(n, sheetHTML(demo(n.dataset.demo,n.dataset.c)), false));
   $$("[data-thumb]",el).forEach(t=>{ const r=get(t.dataset.thumb); if(r) mount(t, sheetHTML(r), r.style.fit); });
