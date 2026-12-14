@@ -477,6 +477,18 @@ body[data-v=baixar]{background:radial-gradient(130% 50% at 50% -10%,#CDEBD3 0,tr
 .tcard small{display:block;line-height:1.3}
 .top{box-shadow:0 0 0 100vmax rgba(244,246,250,.88);clip-path:inset(0 -100vmax)}
 body[data-v=edit] .top,body[data-v=view] .top,body[data-v=carta] .top,body[data-v=baixar] .top{box-shadow:0 0 0 100vmax rgba(255,255,255,.72);background:rgba(255,255,255,.72)}
+
+/* ===== modelos de carta ===== */
+.cstrip{display:flex;gap:10px;overflow-x:auto;margin:0 -18px 18px;padding:4px 18px 12px;scrollbar-width:none}
+.cstrip::-webkit-scrollbar{display:none}
+.cm{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;position:relative;flex:none;width:150px;text-align:left;padding:14px;border-radius:20px;border:2px solid transparent;background:#fff;box-shadow:var(--sh1);cursor:pointer}
+.cm .ci{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:#D6F1EC;color:var(--a-carta-d);margin-bottom:10px}
+.cm b{display:block;font-size:14.5px;line-height:1.2}
+.cm small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.3}
+.cm.on{border-color:var(--ink)}
+.cm.on .ci{background:var(--a-carta);color:var(--ink)}
+.cm .ck{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+@media (min-width:1000px){.cstrip{flex-wrap:wrap;overflow:visible;margin:0 0 24px;padding:4px 0}.cm{width:calc((100% - 50px)/6)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -997,22 +1009,73 @@ function renderView(){
   $$("[data-tt]",el).forEach(t=>{ const c=JSON.parse(JSON.stringify(cur)); c.style.tpl=t.dataset.tt; mount(t, sheetHTML(c), false); });
 }
 function paintPrev(){ const p=$("#prev"); if(p) mount(p, sheetHTML(cur), cur.style.fit); }
-function cartaBase(){
-  const d=cur.data, c=cur.carta, en=cur.lang==="en", hab=d.skills.slice(0,4).join(", "), vaga=c.vaga||d.cargo||(en?"[position]":"[vaga]");
-  if(en){
-    const abre = hasText(c.resp)?`Dear ${c.resp},`:"Dear Hiring Manager,";
-    return `${abre}\n\nI am interested in the ${vaga} position${hasText(c.empresa)?` at ${c.empresa}`:""}. ${hasText(d.resumo)?d.resumo+" ":""}\n\n${hab?`My main skills include: ${hab}. `:""}I am available for a conversation and would be glad to share more about my work.\n\nSincerely,\n${d.nome||"[your name]"}`;
-  }
-  const abre = hasText(c.resp)?`Prezado(a) ${c.resp},`:"Prezados(as),";
-  return `${abre}\n\nTenho interesse na vaga de ${vaga}${hasText(c.empresa)?` na ${c.empresa}`:""}. ${hasText(d.resumo)?d.resumo+" ":""}\n\n${hab?`Entre minhas principais habilidades estão: ${hab}. `:""}Estou disponível para uma conversa e para apresentar meu trabalho com mais detalhes.\n\nAtenciosamente,\n${d.nome||"[seu nome]"}`;
+const CARTAS=[
+ {id:"classica",ic:"file",nome:"Clássica",desc:"Formal, para qualquer vaga"},
+ {id:"direta",ic:"arrow",nome:"Direta",desc:"Curta e objetiva"},
+ {id:"primeiro",ic:"grad",nome:"Primeiro emprego",desc:"Sem experiência ainda"},
+ {id:"estagio",ic:"star",nome:"Estágio ou aprendiz",desc:"Para estudantes"},
+ {id:"operacional",ic:"building",nome:"Operacional",desc:"Produção, logística, serviços"},
+ {id:"atendimento",ic:"user",nome:"Atendimento e vendas",desc:"Simpatia e resultado"},
+ {id:"tecnica",ic:"layers",nome:"Técnica",desc:"Especialistas e técnicos"},
+ {id:"lideranca",ic:"shield",nome:"Liderança",desc:"Supervisão e gestão"},
+ {id:"mudanca",ic:"spark",nome:"Mudança de área",desc:"Nova carreira"},
+ {id:"retorno",ic:"back",nome:"Volta ao mercado",desc:"Depois de um tempo parado"},
+ {id:"espontanea",ic:"mail",nome:"Sem vaga aberta",desc:"Candidatura espontânea"},
+ {id:"indicacao",ic:"briefcase",nome:"Por indicação",desc:"Alguém te indicou"}
+];
+function cartaTexto(id,en){
+  const d=cur.data, c=cur.carta, H=hasText;
+  const nome=d.nome||(en?"[your name]":"[seu nome]"), vaga=c.vaga||d.cargo||(en?"[position]":"[vaga]");
+  const emp=H(c.empresa)?c.empresa:"", e1=en?(emp?` at ${emp}`:""):(emp?` na ${emp}`:""), eN=emp||(en?"your company":"a empresa");
+  const lista=(a)=>a.length<2?(a[0]||""):a.slice(0,-1).join(", ")+(en?" and ":" e ")+a[a.length-1];
+  const hab=lista(d.skills.slice(0,3)), x=d.exp.find(v=>H(v.cargo)), u=d.edu.find(v=>H(v.curso));
+  const xp=x?(en?`as ${x.cargo}${H(x.empresa)?` at ${x.empresa}`:""}`:`como ${x.cargo}${H(x.empresa)?` na ${x.empresa}`:""}`):"";
+  const res=H(d.resumo)?d.resumo.trim()+" ":"";
+  const contato=[d.tel,d.email].filter(H).join(en?" or ":" ou ");
+  const ab=en?(H(c.resp)?`Dear ${c.resp},`:"Dear Hiring Manager,"):(H(c.resp)?`Prezado(a) ${c.resp},`:"Prezados(as),");
+  const fim=en?`Sincerely,\n${nome}`:`Atenciosamente,\n${nome}`;
+  const cont=contato?(en?` You can reach me at ${contato}.`:` Você pode falar comigo pelo ${contato}.`):"";
+  const P=(...l)=>[ab,...l.filter(Boolean),fim].join("\n\n");
+  const T=en?{
+   classica:()=>P(`I am writing to apply for the ${vaga} position${e1}. ${res}`.trim(), xp?`My recent experience ${xp} prepared me to contribute from day one${hab?`, especially in ${hab}`:""}.`:(hab?`My main strengths are ${hab}.`:""), `I would welcome the opportunity to discuss how I can contribute to ${eN}.${cont} Thank you for your time and consideration.`),
+   direta:()=>P(`I am applying for the ${vaga} position${e1}.`, [xp?`I have worked ${xp}.`:"", hab?`My strengths: ${hab}.`:""].filter(Boolean).join(" "), `I am available to start and for an interview at your convenience.${cont}`),
+   primeiro:()=>P(`I am applying for the ${vaga} position${e1}, looking for my first job opportunity.`, `${u?`I am studying ${u.curso}${H(u.inst)?` at ${u.inst}`:""}, and `:""}I am a fast learner, responsible and committed${hab?`, with skills in ${hab}`:""}.`, `I am eager to learn and to grow with ${eN}. I am available for an interview whenever convenient.${cont}`),
+   estagio:()=>P(`I would like to apply for the ${vaga} internship${e1}.`, `${u?`I am currently studying ${u.curso}${H(u.inst)?` at ${u.inst}`:""}. `:""}I want to put what I am learning into practice and develop in a professional environment${hab?`, contributing with ${hab}`:""}.`, `I am organized, punctual and willing to learn. I would be glad to talk about how I can help ${eN}.${cont}`),
+   operacional:()=>P(`I am applying for the ${vaga} position${e1}.`, `${xp?`I have experience ${xp}. `:""}I am known for being punctual, careful with safety and quality, and for working well in a team${hab?`. I also bring ${hab}`:""}.`, `I am available for shifts as needed and can start soon.${cont}`),
+   atendimento:()=>P(`I would love to join ${eN} as ${vaga}.`, `${xp?`Working ${xp}, I learned that every customer deserves attention and a quick solution. `:"I enjoy talking with people and solving their needs with attention and speed. "}${hab?`My strengths include ${hab}.`:""}`, `I am confident I can help keep customers satisfied and support your results. I would be happy to talk.${cont}`),
+   tecnica:()=>P(`I am applying for the ${vaga} position${e1}.`, `${res}${xp?`In my role ${xp}, I handled the technical routines of the area with accuracy and attention to procedures. `:""}${hab?`My technical skills include ${hab}.`:""}`.trim(), `I would like to bring this knowledge to ${eN} and keep developing it with your team.${cont}`),
+   lideranca:()=>P(`I am applying for the ${vaga} position${e1}.`, `${xp?`As ${x.cargo}${H(x.empresa)?` at ${x.empresa}`:""}, `:""}I have led people, organized routines and pursued goals with a focus on results and team development${hab?`, using skills such as ${hab}`:""}.`, `I would like to talk about how I can strengthen ${eN}'s team and results.${cont}`),
+   mudanca:()=>P(`I am applying for the ${vaga} position${e1} as part of a planned career change.`, `${xp?`My background ${xp} gave me skills that carry over directly to this new role`:"My background gave me skills that carry over to this new role"}${hab?`, such as ${hab}`:""}. ${u?`I have also been preparing through ${u.curso}.`:""}`.trim(), `I bring commitment, maturity and real motivation for this new area.${cont}`),
+   retorno:()=>P(`I am applying for the ${vaga} position${e1} as I return to the job market.`, `${xp?`Before my break I worked ${xp}. `:""}During this time I kept myself updated and I am ready to start again with energy${hab?`, bringing ${hab}`:""}.`, `I am available to start soon and would be glad to talk.${cont}`),
+   espontanea:()=>P(`I admire the work of ${eN} and would like to be considered for future openings as ${vaga}.`, `${res}${xp?`I have experience ${xp}. `:""}${hab?`My strengths include ${hab}.`:""}`.trim(), `I am attaching my resume and remain available for a conversation whenever there is an opportunity.${cont}`),
+   indicacao:()=>P(`[Name of who referred you] suggested I contact you about the ${vaga} position${e1}.`, `${res}${xp?`I have worked ${xp}. `:""}${hab?`My strengths include ${hab}.`:""}`.trim(), `I would be glad to talk about how I can contribute to ${eN}.${cont}`)
+  }:{
+   classica:()=>P(`Venho apresentar minha candidatura para a vaga de ${vaga}${e1}. ${res}`.trim(), xp?`Minha experiência ${xp} me preparou para contribuir desde o primeiro dia${hab?`, principalmente em ${hab}`:""}.`:(hab?`Entre meus pontos fortes estão ${hab}.`:""), `Gostaria de conversar sobre como posso contribuir com ${emp?`a ${emp}`:"a empresa"}.${cont} Agradeço a atenção.`),
+   direta:()=>P(`Quero me candidatar à vaga de ${vaga}${e1}.`, [xp?`Trabalhei ${xp}.`:"", hab?`Meus pontos fortes: ${hab}.`:""].filter(Boolean).join(" "), `Tenho disponibilidade para começar e para entrevista quando for melhor para vocês.${cont}`),
+   primeiro:()=>P(`Quero me candidatar à vaga de ${vaga}${e1} em busca do meu primeiro emprego.`, `${u?`Estudo ${u.curso}${H(u.inst)?` na ${u.inst}`:""} e `:""}aprendo rápido, sou responsável e comprometido(a)${hab?`, com habilidades em ${hab}`:""}.`, `Tenho muita vontade de aprender e crescer junto com ${emp?`a ${emp}`:"a empresa"}. Fico à disposição para uma entrevista.${cont}`),
+   estagio:()=>P(`Gostaria de me candidatar ao estágio de ${vaga}${e1}.`, `${u?`Atualmente estudo ${u.curso}${H(u.inst)?` na ${u.inst}`:""}. `:""}Quero colocar em prática o que estou aprendendo e me desenvolver em um ambiente profissional${hab?`, contribuindo com ${hab}`:""}.`, `Sou organizado(a), pontual e tenho vontade de aprender. Será um prazer conversar sobre como posso ajudar.${cont}`),
+   operacional:()=>P(`Quero me candidatar à vaga de ${vaga}${e1}.`, `${xp?`Tenho experiência ${xp}. `:""}Sou pontual, cuidadoso(a) com segurança e qualidade, e trabalho bem em equipe${hab?`. Também tenho ${hab}`:""}.`, `Tenho disponibilidade de horário e posso começar em breve.${cont}`),
+   atendimento:()=>P(`Quero fazer parte da equipe ${emp?`da ${emp}`:"de vocês"} como ${vaga}.`, `${xp?`Trabalhando ${xp}, aprendi que cada cliente merece atenção e uma solução rápida. `:"Gosto de lidar com pessoas e de resolver o que elas precisam com atenção e agilidade. "}${hab?`Entre meus pontos fortes estão ${hab}.`:""}`, `Tenho certeza de que posso ajudar a manter os clientes satisfeitos e a melhorar os resultados. Será um prazer conversar.${cont}`),
+   tecnica:()=>P(`Apresento minha candidatura para a vaga de ${vaga}${e1}.`, `${res}${xp?`Atuando ${xp}, conduzi as rotinas técnicas da área com precisão e atenção aos procedimentos. `:""}${hab?`Meus conhecimentos técnicos incluem ${hab}.`:""}`.trim(), `Quero levar esse conhecimento para ${emp?`a ${emp}`:"a empresa"} e continuar me desenvolvendo com a equipe.${cont}`),
+   lideranca:()=>P(`Apresento minha candidatura para a vaga de ${vaga}${e1}.`, `${x?`Como ${x.cargo}${H(x.empresa)?` na ${x.empresa}`:""}, `:""}liderei pessoas, organizei rotinas e persegui metas com foco em resultado e no desenvolvimento da equipe${hab?`, usando habilidades como ${hab}`:""}.`, `Gostaria de conversar sobre como posso fortalecer a equipe e os resultados ${emp?`da ${emp}`:"da empresa"}.${cont}`),
+   mudanca:()=>P(`Quero me candidatar à vaga de ${vaga}${e1} como parte de uma mudança de carreira planejada.`, `${xp?`Minha trajetória ${xp} me deu habilidades que levo direto para essa nova função`:"Minha trajetória me deu habilidades que levo para essa nova função"}${hab?`, como ${hab}`:""}. ${u?`Também venho me preparando com ${u.curso}.`:""}`.trim(), `Trago compromisso, maturidade e muita motivação para essa nova área.${cont}`),
+   retorno:()=>P(`Quero me candidatar à vaga de ${vaga}${e1} no meu retorno ao mercado de trabalho.`, `${xp?`Antes da pausa trabalhei ${xp}. `:""}Nesse período me mantive atualizado(a) e estou pronto(a) para recomeçar com energia${hab?`, trazendo ${hab}`:""}.`, `Tenho disponibilidade para começar em breve e será um prazer conversar.${cont}`),
+   espontanea:()=>P(`Admiro o trabalho ${emp?`da ${emp}`:"de vocês"} e gostaria de ser considerado(a) para futuras vagas de ${vaga}.`, `${res}${xp?`Tenho experiência ${xp}. `:""}${hab?`Entre meus pontos fortes estão ${hab}.`:""}`.trim(), `Envio meu currículo e fico à disposição para conversar quando surgir uma oportunidade.${cont}`),
+   indicacao:()=>P(`[Nome de quem indicou] me indicou para falar com você sobre a vaga de ${vaga}${e1}.`, `${res}${xp?`Trabalhei ${xp}. `:""}${hab?`Entre meus pontos fortes estão ${hab}.`:""}`.trim(), `Será um prazer conversar sobre como posso contribuir com ${emp?`a ${emp}`:"a empresa"}.${cont}`)
+  };
+  return (T[id]||T.classica)();
 }
+function cartaModelo(){ return cur.carta.modelo||(cur.modo==="primeiro"?"primeiro":"classica"); }
+function cartaBase(){ return cartaTexto(cartaModelo(), cur.lang==="en"); }
 function renderCarta(){
   const c=cur.carta, el=$("#s-carta");
   el.innerHTML=`
   <div class="top"><button class="iconbtn" data-act="go" data-v="edit" aria-label="Voltar para editar">${ic("back")}</button><h2 class="grow">Carta de apresentação</h2><span class="saved" id="savedTag">Salvo</span></div>
+  <div class="sh" style="margin-top:4px"><h2>Estilo da carta</h2><span>${CARTAS.length} modelos</span></div>
+  <div class="cstrip">${CARTAS.map(m=>`<button class="cm ${cartaModelo()===m.id?"on":""}" data-act="cartaMod" data-id="${m.id}"><span class="ci">${ic(m.ic,20)}</span><b>${m.nome}</b><small>${m.desc}</small>${cartaModelo()===m.id?`<span class="ck">${ic("check",13)}</span>`:""}</button>`).join("")}</div>
   <div class="cols"><div class="colA"><div class="card stack">
     ${fIn("Empresa","carta.empresa",c.empresa)}${fIn("Vaga","carta.vaga",c.vaga,{ph:cur.data.cargo||"Ex.: Atendente"})}${fIn("Nome de quem vai ler","carta.resp",c.resp,{hint:"(opcional)"})}
-    <button class="btn block" data-act="cartaGen">${ic("pencil",18)}${hasText(c.texto)?"Refazer o texto com estes dados":"Gerar texto inicial"}</button>
+    <button class="btn block" data-act="cartaGen">${ic("pencil",18)}${hasText(c.texto)?"Refazer o texto":"Gerar texto inicial"}</button>
     <label class="f">Texto da carta<textarea class="ta" data-k="carta.texto" rows="10" style="min-height:220px">${esc(c.texto)}</textarea></label>
   </div>
   </div><div class="colB sticky"><div class="sh" style="margin-top:0"><h2>Prévia</h2><span>${cur.lang==="en"?"English":"Português"}</span></div>
@@ -1168,7 +1231,10 @@ document.addEventListener("click", e=>{
     case "cor": cur.style.cor=b.dataset.c; touch(); renderView(); break;
     case "ordUp": { const o=cur.style.order; [o[i-1],o[i]]=[o[i],o[i-1]]; touch(); renderView(); break; }
     case "ordDn": { const o=cur.style.order; [o[i+1],o[i]]=[o[i],o[i+1]]; touch(); renderView(); break; }
-    case "cartaGen": cur.carta.texto=cartaBase(); touch(); renderCarta(); break;
+    case "cartaGen": cur.carta.texto=cur.carta.gerado=cartaBase(); touch(); renderCarta(); break;
+    case "cartaMod": { const id=b.dataset.id, aplica=()=>{ cur.carta.modelo=id; cur.carta.texto=cur.carta.gerado=cartaBase(); touch(); closeModal(); renderCarta(); toast(`Modelo ${CARTAS.find(m=>m.id===id).nome} aplicado.`); };
+      if(hasText(cur.carta.texto) && cur.carta.texto!==cur.carta.gerado){ window._cartaAplica=aplica; openModal(`<h3>Trocar o texto da carta?</h3><p class="sub">Você editou a carta. O modelo novo substitui o texto atual.</p><div class="foot"><button class="btn" data-act="mclose">Manter meu texto</button><button class="btn pri" data-act="cartaOk">Trocar</button></div>`); } else aplica(); } break;
+    case "cartaOk": window._cartaAplica&&window._cartaAplica(); break;
     case "printCv": printHTML(sheetHTML(cur), cur.style.fit); break;
     case "printCarta": printHTML(cartaHTML(cur), false); break;
     case "word": baixar(`curriculo-${slug(cur.data.nome)}.doc`,"application/msword",wordDoc(cur)); toast("Arquivo do Word baixado."); break;
