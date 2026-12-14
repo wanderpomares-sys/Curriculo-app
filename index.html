@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F3F6FB">
+<meta name="description" content="Crie seu currículo no celular: modelos para ATS, carta de apresentação, PDF sem marca d'água e dados só no seu aparelho.">
+<title>Currículo Fácil</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --paper:#F3F6FB;--card:#fff;--ink:#16233B;--muted:#56637A;--line:#DCE3EE;
+  --action:#2B59D6;--action-d:#2147AD;--ok:#1B7556;--ok-bg:#E3F4EC;--warn:#7A4F00;--warn-bg:#FFF1CF;--err:#B83232;--err-bg:#FBE7E7;
+  --c-dados:#A9C8F5;--c-resumo:#E0CFB0;--c-exp:#A8D8B0;--c-edu:#F2DC9B;--c-hab:#9ED9D1;--c-extra:#F5BFA3;
+  --r:14px;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-bottom:96px;scroll-padding-top:70px}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45}
+body{min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--action);outline-offset:2px;border-radius:8px}
+#app{max-width:560px;margin:0 auto;padding:0 16px 96px}
+.hide{display:none!important}
+h1,h2,h3{margin:0;line-height:1.15}
+.wordmark{font-family:var(--serif);font-weight:700;font-size:28px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:15px;margin:6px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--action);border-color:var(--action);color:#fff}
+.btn.pri:active{background:var(--action-d)}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--err);border-color:#EBC3C3;background:#fff}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px;border-radius:10px}
+.btn.block{width:100%}
+.row{display:flex;gap:10px;align-items:center}
+.row.wrap{flex-wrap:wrap}
+.grow{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.stack>*+*{margin-top:12px}
+label.f{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
+label.f>span.hint{font-weight:400;color:var(--muted)}
+.in,.sel,.ta{display:block;width:100%;margin-top:6px;padding:12px 13px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-weight:400;min-height:48px}
+.ta{min-height:110px;resize:vertical;line-height:1.45}
+.in:focus,.sel:focus,.ta:focus{border-color:var(--action);outline:none;box-shadow:0 0 0 3px #2B59D626}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two>*{min-width:0}
+input[type=month]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;margin:2px 0 12px}
+.chk input{width:22px;height:22px;accent-color:var(--action)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:#EAF0FA;border:1px solid #D3DEF0;font-size:14px;cursor:pointer}
+.chip.sug{background:#fff;border-style:dashed;color:var(--ink)}
+.chip b{font-weight:600}
+.chip .x{opacity:.6;font-size:16px;line-height:1}
+.tip{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:12px 14px;font-size:14px}
+.okbox{background:var(--ok-bg);color:var(--ok);border-radius:12px;padding:12px 14px;font-size:14px}
+.top{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--paper);padding:12px 0 10px;z-index:5}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;flex:none;font-size:20px}
+.titlein{flex:1;min-width:0;border:none;background:transparent;font-family:var(--serif);font-weight:700;font-size:20px;padding:6px 4px;border-bottom:1.5px dashed var(--line)}
+.titlein:focus{outline:none;border-bottom-color:var(--action)}
+.saved{font-size:12px;color:var(--muted);white-space:nowrap}
+.steps{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;margin:0 -16px;padding-left:16px;padding-right:16px}
+.steps::-webkit-scrollbar{display:none}
+.st{flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.st i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--ink);background:var(--cc)}
+.st.on{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.st.done i::after{content:"✓";font-size:13px}
+.st:not(.done) i::after{content:attr(data-n)}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.bar>div{height:100%;background:var(--action);transition:width .25s}
+.paneltitle{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.paneltitle .dot{width:12px;height:34px;border-radius:6px;background:var(--cc)}
+.paneltitle h2{font-family:var(--serif);font-size:24px}
+.item{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#fff;border-left:6px solid var(--cc)}
+.item .tools{display:flex;gap:6px;margin-bottom:8px;justify-content:space-between;align-items:center}
+.item .tools small{color:var(--muted);font-weight:600}
+.item .tools .row{gap:6px}
+.mini{min-width:38px;height:38px;border:1.5px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-size:16px}
+.mini.del{color:var(--err)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom));z-index:10}
+.nav>div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.nav button{border:none;background:transparent;padding:6px 2px;border-radius:12px;font-size:12px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-height:54px}
+.nav button .ic{font-size:22px;line-height:1}
+.nav button.on{color:var(--action);background:#EAF0FD}
+.foot{display:flex;gap:10px;margin-top:18px}
+.foot .btn{flex:1}
+/* home */
+.hero{padding:26px 0 18px}
+.rcard{display:flex;gap:14px;padding:12px;align-items:stretch}
+.thumb{width:84px;flex:none;border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden;position:relative;box-shadow:0 2px 0 #0001}
+.rcard h3{font-size:17px}
+.rcard p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.rcard .row{margin-top:10px}
+.empty{text-align:center;padding:28px 18px}
+.empty h3{font-family:var(--serif);font-size:22px;margin-bottom:6px}
+/* paper */
+.pwrap{background:#fff;border:1px solid var(--line);box-shadow:0 10px 28px -14px #16233B55;overflow:hidden;width:100%;position:relative}
+.pin{transform-origin:0 0;width:794px}
+.sheet{width:794px;min-height:1123px;background:#fff;color:#1b2433;font-family:var(--ff,Arial,sans-serif);font-size:var(--fs,14px);line-height:1.38;padding:48px 52px;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 1121px,#c7d2e6 1121px,#c7d2e6 1123px)}
+.sheet h1{font-size:2.3em;margin:0;line-height:1.05;letter-spacing:-.01em}
+.sheet .role{color:var(--accent);font-weight:700;font-size:1.15em;margin-top:4px}
+.sheet .contact{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:.92em;color:#4a566b}
+.sheet .sec{margin-top:1.15em;break-inside:avoid-page}
+.sheet .sec>h2{font-size:1.02em;font-weight:800;color:var(--accent);margin:0 0 .4em;padding-bottom:.2em;border-bottom:1.5px solid var(--accent);letter-spacing:.02em}
+.sheet .it{margin-bottom:.7em;break-inside:avoid}
+.sheet .itl{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.sheet .itl b{font-weight:700}
+.sheet .dt{color:#5a667c;font-size:.9em;white-space:nowrap}
+.sheet p{margin:0 0 .3em}
+.sheet ul.dl{margin:.25em 0 0;padding-left:1.15em}
+.sheet ul.dl li{margin-bottom:.12em}
+.sheet .tags{display:flex;flex-wrap:wrap;gap:6px}
+.sheet .tags span{border:1px solid #cfd8e6;border-radius:4px;padding:1px 8px;font-size:.95em}
+.sheet .ph{width:104px;height:104px;border-radius:50%;object-fit:cover;flex:none}
+.sheet .hd{display:flex;gap:22px;align-items:center;justify-content:space-between}
+.sheet .empty-name{color:#a5afc0}
+.t-compacto{padding:38px 44px}
+.t-compacto .sec{display:grid;grid-template-columns:140px 1fr;gap:16px}
+.t-compacto .sec>h2{border:none;border-right:2.5px solid var(--accent);padding:0 12px 0 0;margin:0;text-align:right;font-size:.95em}
+.t-compacto h1{font-size:2em}
+.t-elegante .hd{flex-direction:column;text-align:center;gap:10px}
+.t-elegante .contact{justify-content:center}
+.t-elegante h1{font-weight:400;letter-spacing:.06em}
+.t-elegante .hdw{border-bottom:3px double var(--accent);padding-bottom:16px}
+.t-elegante .sec>h2{border:none;text-align:center;letter-spacing:.14em;font-weight:700;font-size:.95em;color:#1b2433}
+.t-elegante .sec>h2::before,.t-elegante .sec>h2::after{content:"";display:inline-block;width:46px;border-top:1.5px solid var(--accent);vertical-align:middle;margin:0 12px}
+.t-faixa{padding-top:0}
+.t-faixa .hdw{margin:0 -52px;padding:42px 52px 26px;background:var(--accent);color:#fff}
+.t-faixa .hdw .role,.t-faixa .hdw .contact{color:#fff}
+.t-faixa .hdw .role{opacity:.92}
+.t-faixa .sec>h2{border:none;padding:0;font-size:1.05em}
+.t-faixa .sec>h2::after{content:"";display:block;width:36px;height:3px;background:var(--accent);margin-top:4px}
+.t-moderno{display:grid;grid-template-columns:260px 1fr;padding:0;background-color:#fff;background-image:linear-gradient(to right,var(--accent) 0,var(--accent) 260px,transparent 260px),repeating-linear-gradient(to bottom,transparent 0,transparent 1121px,#c7d2e688 1121px,#c7d2e688 1123px)}
+.t-moderno .side{padding:44px 24px;color:#fff}
+.t-moderno .side .ph{width:150px;height:150px;margin:0 auto 20px;display:block;border:4px solid #ffffff55}
+.t-moderno .side .sec>h2{color:#fff;border-bottom-color:#ffffff88;font-size:.95em}
+.t-moderno .side .contact{flex-direction:column;color:#fff;margin:0}
+.t-moderno .side .contact li{word-break:break-word}
+.t-moderno .side .tags span{border-color:#ffffff88;color:#fff}
+.t-moderno .side .dt{color:#ffffffd0}
+.t-moderno .main{padding:44px 40px 44px 36px}
+
+.t-claro{display:grid;grid-template-columns:250px 1fr;padding:0;background-color:#fff;background-image:linear-gradient(to right,#EEF2F8 0,#EEF2F8 250px,transparent 250px),repeating-linear-gradient(to bottom,transparent 0,transparent 1121px,#c7d2e688 1121px,#c7d2e688 1123px)}
+.t-claro .side{padding:44px 22px}
+.t-claro .side .ph{width:140px;height:140px;margin:0 auto 18px;display:block;border:4px solid #fff}
+.t-claro .side .sec>h2{font-size:.95em}
+.t-claro .side .contact{flex-direction:column;margin:0}
+.t-claro .side .contact li{word-break:break-word}
+.t-claro .main{padding:44px 40px 44px 34px}
+.t-duascol .body{display:grid;grid-template-columns:1fr 215px;gap:0 30px}
+.t-duascol .hdw{border-bottom:4px solid var(--accent);padding-bottom:16px}
+.t-duascol .rcol{border-left:1.5px solid #dfe5ef;padding-left:22px}
+.t-duascol .sec>h2{border:none;padding:0}
+.t-linha .it{border-left:2.5px solid var(--accent);padding-left:16px;margin-left:5px;position:relative;padding-bottom:.25em}
+.t-linha .it::before{content:"";position:absolute;left:-7.5px;top:.35em;width:11px;height:11px;border-radius:50%;background:#fff;border:2.5px solid var(--accent)}
+.t-linha .sec>h2{border:none;font-size:1.1em}
+.t-minimal{padding:56px 60px}
+.t-minimal h1{font-weight:300;font-size:2.7em;letter-spacing:-.02em}
+.t-minimal .role{font-weight:400;color:#4a566b;font-size:1.1em}
+.t-minimal .sec{margin-top:1.5em}
+.t-minimal .sec>h2{border:none;font-size:.95em;font-weight:700;color:var(--accent);margin-bottom:.5em}
+.t-destaque .sec>h2{background:var(--accent);color:#fff;border:none;padding:.3em .7em;border-radius:3px;font-size:.98em}
+.t-destaque h1{font-size:2.4em}
+.t-executivo .hd{flex-direction:column;text-align:center;gap:8px}
+.t-executivo .contact{justify-content:center}
+.t-executivo h1{font-weight:700;font-size:2.1em;letter-spacing:.04em}
+.t-executivo .hdw{border-top:3px solid var(--accent);border-bottom:1.5px solid var(--accent);padding:18px 0}
+.t-executivo .sec>h2{border:none;text-align:center;font-size:1em;letter-spacing:.1em;color:#1b2433;border-bottom:1px solid #cfd8e6;padding-bottom:.3em}
+.carta p{margin:0 0 1em;white-space:pre-wrap}
+.carta .when{color:#5a667c;margin:22px 0 22px}
+/* print */
+#printRoot{display:none}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff!important}
+  #app,.nav,.toast,.sheetmodal{display:none!important}
+  #printRoot{display:block}
+  #printRoot .sheet{width:210mm;min-height:297mm;background-image:none!important}
+  #printRoot .t-moderno{background-image:linear-gradient(to right,var(--accent) 0,var(--accent) 260px,transparent 260px)!important}
+  #printRoot .t-claro{background-image:linear-gradient(to right,#EEF2F8 0,#EEF2F8 250px,transparent 250px)!important}
+}
+/* controls */
+.tplrow{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.tplrow::-webkit-scrollbar{display:none}
+.tpl{flex:none;width:92px;border:2px solid var(--line);border-radius:12px;background:#fff;padding:6px;text-align:center;font-size:12px;font-weight:700;cursor:pointer}
+.tpl.on{border-color:var(--action);background:#EAF0FD}
+.tpl .tt{height:96px;border-radius:6px;overflow:hidden;position:relative;margin-bottom:6px;border:1px solid var(--line)}
+.tpl small{display:block;font-weight:600;color:var(--ok);font-size:11px}
+.tpl small.v{color:var(--muted)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer}
+.sw button.on{box-shadow:0 0 0 3px var(--ink)}
+.sec-title{font-weight:700;margin:20px 0 8px;font-size:15px}
+.ord{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;margin-bottom:6px;font-size:14px;font-weight:600}
+.ord span{flex:1}
+.chk-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.chk-item:last-child{border:none}
+.chk-item i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800}
+.chk-item .y{background:var(--ok-bg);color:var(--ok)}
+.chk-item .n{background:var(--warn-bg);color:var(--warn)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:60;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.sheetmodal{position:fixed;inset:0;background:#16233B88;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheetmodal>div{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+.sheetmodal h3{font-family:var(--serif);font-size:22px;margin-bottom:6px}
+.opt{display:block;width:100%;text-align:left;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;margin-top:10px;cursor:pointer}
+.opt b{display:block;font-size:16px}
+.opt span{color:var(--muted);font-size:14px}
+.opt:active{border-color:var(--action)}
+canvas.crop{width:120px;height:120px;border-radius:50%;border:1.5px solid var(--line);background:#EEF2F8}
+input[type=range]{width:100%;accent-color:var(--action)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="s-home"></section>
+  <section id="s-edit" class="hide"></section>
+  <section id="s-view" class="hide"></section>
+  <section id="s-carta" class="hide"></section>
+  <section id="s-baixar" class="hide"></section>
+</div>
+<nav class="nav hide" id="nav" aria-label="Seções do currículo"><div>
+  <button data-act="go" data-v="edit"><span class="ic">✎</span>Editar</button>
+  <button data-act="go" data-v="view"><span class="ic">▤</span>Ver</button>
+  <button data-act="go" data-v="carta"><span class="ic">✉</span>Carta</button>
+  <button data-act="go" data-v="baixar"><span class="ic">⤓</span>Baixar</button>
+</div></nav>
+<div id="printRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modal" class="sheetmodal hide"><div id="modalBody"></div></div>
+<input type="file" id="fileFoto" accept="image/*" class="hide">
+<input type="file" id="fileImport" accept="application/json,.json" class="hide">
+
+<script>
+"use strict";
+/* ============ dados fixos ============ */
+const APP = "Currículo Fácil";
+const KEY = "curriculo-facil:v1";
+const STEPS = [
+  {id:"dados", nome:"Seus dados", cor:"var(--c-dados)"},
+  {id:"resumo", nome:"Resumo", cor:"var(--c-resumo)"},
+  {id:"exp", nome:"Experiência", cor:"var(--c-exp)"},
+  {id:"edu", nome:"Formação", cor:"var(--c-edu)"},
+  {id:"hab", nome:"Habilidades", cor:"var(--c-hab)"},
+  {id:"extra", nome:"Extras", cor:"var(--c-extra)"}
+];
+const TPL = [
+  {id:"classico", nome:"Clássico", ats:true},
+  {id:"compacto", nome:"Compacto", ats:true},
+  {id:"elegante", nome:"Elegante", ats:true},
+  {id:"faixa", nome:"Faixa", ats:true},
+  {id:"moderno", nome:"Lateral", ats:false},
+  {id:"claro", nome:"Lateral claro", ats:false},
+  {id:"duascol", nome:"Duas colunas", ats:false},
+  {id:"linha", nome:"Linha do tempo", ats:true},
+  {id:"minimal", nome:"Minimalista", ats:true},
+  {id:"destaque", nome:"Destaque", ats:true},
+  {id:"executivo", nome:"Executivo", ats:true}
+];
+const CORES = ["#2B59D6","#1E8A93","#2E8B6A","#333F52","#8C2F4B","#B8581F"];
+const FONTES = {
+  arial:["Arial","Arial, Helvetica, sans-serif"],
+  calibri:["Calibri",'Calibri, Carlito, "Segoe UI", Arial, sans-serif'],
+  times:["Times New Roman",'"Times New Roman", Times, serif'],
+  georgia:["Georgia","Georgia, serif"],
+  verdana:["Verdana","Verdana, Geneva, sans-serif"]
+};
+const ORDEM = ["resumo","exp","edu","hab","cursos","langs","extras"];
+const NOMES_SEC = {resumo:"Resumo", exp:"Experiência", edu:"Formação", hab:"Habilidades", cursos:"Cursos", langs:"Idiomas", extras:"Informações adicionais"};
+const NIVEIS = ["Básico","Intermediário","Avançado","Fluente","Nativo"];
+const PROF = {
+  "Atendente":{r:"Profissional com boa comunicação e facilidade para lidar com o público. Busco uma oportunidade em atendimento para manter clientes satisfeitos, com educação, atenção e agilidade.",s:["Atendimento ao cliente","Boa comunicação","Trabalho em equipe","Organização","Agilidade","Resolução de problemas"],a:["Atendimento presencial e por telefone","Registro de pedidos e dados dos clientes","Esclarecimento de dúvidas sobre produtos e serviços","Encaminhamento de reclamações e solicitações"]},
+  "Vendedor":{r:"Profissional de vendas com foco em resultado e bom relacionamento com o cliente. Busco uma vaga em que possa apresentar produtos com clareza, atingir metas e fidelizar clientes.",s:["Vendas","Negociação","Atendimento ao cliente","Cumprimento de metas","Comunicação","Conhecimento de produtos"],a:["Abordagem e atendimento de clientes na loja","Apresentação de produtos e condições de pagamento","Fechamento de vendas e pós-venda","Organização da vitrine e reposição de mercadorias"]},
+  "Auxiliar administrativo":{r:"Profissional organizado, com experiência em rotinas administrativas e bom domínio de planilhas e documentos. Busco contribuir com a organização e a agilidade do escritório.",s:["Pacote Office","Excel","Organização de documentos","Atendimento telefônico","Arquivo","Atenção a detalhes"],a:["Emissão e conferência de documentos","Lançamento de dados em planilhas e sistemas","Controle de arquivos e protocolos","Atendimento a clientes e fornecedores por telefone e e-mail"]},
+  "Operador de caixa":{r:"Profissional responsável e atencioso, com facilidade para lidar com dinheiro e atender o público. Busco uma vaga de operador de caixa para trabalhar com precisão e cordialidade.",s:["Operação de caixa","Atendimento ao cliente","Conferência de valores","Pagamentos em cartão e Pix","Agilidade","Honestidade"],a:["Registro de compras e recebimento em dinheiro, cartão e Pix","Abertura e fechamento de caixa","Conferência de valores e emissão de comprovantes","Atendimento cordial ao cliente"]},
+  "Recepcionista":{r:"Profissional cordial e organizado, com experiência em recepção e atendimento. Busco uma vaga em que possa receber bem as pessoas e manter a rotina da recepção em ordem.",s:["Recepção","Atendimento telefônico","Agendamento","Organização","Comunicação","Pacote Office"],a:["Recepção de clientes e visitantes","Controle de agenda e agendamentos","Atendimento telefônico e por e-mail","Organização de documentos e correspondências"]},
+  "Auxiliar de produção":{r:"Profissional dedicado, com disposição para o trabalho em equipe e atenção às normas de segurança. Busco uma vaga na produção para contribuir com qualidade e cumprimento de prazos.",s:["Trabalho em equipe","Normas de segurança","Operação de máquinas","Controle de qualidade","Pontualidade","Organização do posto de trabalho"],a:["Operação de máquinas e ferramentas da linha de produção","Conferência da qualidade dos produtos","Abastecimento da linha com materiais","Limpeza e organização do posto de trabalho"]},
+  "Estoquista":{r:"Profissional organizado, com experiência em recebimento, conferência e armazenagem de mercadorias. Busco uma vaga em estoque para manter o controle e a ordem do almoxarifado.",s:["Controle de estoque","Conferência de mercadorias","Organização","Empilhadeira","Inventário","Atenção a detalhes"],a:["Recebimento e conferência de mercadorias","Armazenagem e separação de pedidos","Controle e inventário de estoque","Lançamento de entradas e saídas"]},
+  "Motorista":{r:"Motorista responsável e pontual, com conhecimento das regras de trânsito e cuidado com o veículo. Busco uma vaga em que possa realizar entregas e transportes com segurança.",s:["Direção defensiva","Pontualidade","Conhecimento de rotas","Cuidado com o veículo","Entregas","Responsabilidade"],a:["Transporte de pessoas ou mercadorias com segurança","Planejamento de rotas e cumprimento de horários","Conferência de documentos e cargas","Verificação básica e manutenção preventiva do veículo"]},
+  "Auxiliar de limpeza":{r:"Profissional dedicado, com atenção aos detalhes e compromisso com a limpeza e a organização dos ambientes. Busco uma vaga para manter os espaços limpos e bem cuidados.",s:["Limpeza e higienização","Organização","Responsabilidade","Pontualidade","Uso correto de produtos","Trabalho em equipe"],a:["Limpeza de pisos, banheiros e áreas comuns","Reposição de materiais de higiene","Coleta e descarte correto de resíduos","Organização dos ambientes"]},
+  "Auxiliar de cozinha":{r:"Profissional ágil e organizado, com cuidado com a higiene e a qualidade dos alimentos. Busco uma vaga na cozinha para apoiar a produção e o bom andamento do serviço.",s:["Higiene e manipulação de alimentos","Preparo de ingredientes","Trabalho em equipe","Agilidade","Organização da cozinha","Atenção a detalhes"],a:["Preparo e corte de ingredientes","Apoio ao cozinheiro na produção das refeições","Limpeza e organização da cozinha e dos utensílios","Armazenamento correto dos alimentos"]},
+  "Jovem aprendiz":{r:"Jovem dedicado, com vontade de aprender e de iniciar a carreira. Busco uma vaga de aprendiz para desenvolver habilidades, ajudar a equipe e crescer profissionalmente.",s:["Vontade de aprender","Pontualidade","Responsabilidade","Trabalho em equipe","Comunicação","Informática básica"],a:["Apoio às rotinas da equipe","Organização de documentos e materiais","Atendimento básico e recados","Participação em treinamentos e cursos"]},
+  "Auxiliar de logística":{r:"Profissional organizado e ágil, com atenção à conferência de cargas e prazos. Busco uma vaga em logística para apoiar o recebimento, a separação e a expedição de mercadorias.",s:["Separação de pedidos","Expedição","Conferência de cargas","Organização","Agilidade","Controle de estoque"],a:["Separação e conferência de pedidos","Carregamento e descarregamento de mercadorias","Apoio ao controle de estoque","Emissão e conferência de notas e romaneios"]}
+};
+const PROF_EXTRA = `Açougueiro;corte, preparo e venda de carnes;Corte de carnes,Higiene e manipulação,Atendimento ao cliente,Controle de estoque,Uso de balança;Corte e preparo de carnes|Atendimento ao balcão|Pesagem e embalagem|Limpeza e organização do açougue
+Padeiro;produção de pães e massas;Produção de pães,Controle de fornadas,Higiene e manipulação,Organização,Trabalho em equipe;Preparo de massas e fermentação|Controle de forno e fornadas|Abastecimento do balcão|Limpeza dos equipamentos
+Confeiteiro;bolos, doces e sobremesas;Confeitaria,Decoração de bolos,Higiene e manipulação,Criatividade,Organização;Preparo de massas, recheios e coberturas|Decoração de bolos e doces|Controle de validade dos insumos|Atendimento de encomendas
+Cozinheiro;preparo de refeições em cozinha profissional;Preparo de refeições,Higiene e manipulação,Organização da cozinha,Trabalho em equipe,Agilidade;Preparo de pratos e acompanhamentos|Controle de estoque e validade|Acompanhamento da produção do dia|Limpeza e organização da cozinha
+Garçom;atendimento em salão de restaurantes;Atendimento ao cliente,Agilidade,Trabalho em equipe,Conhecimento de cardápio,Simpatia;Recepção e atendimento de mesas|Anotação e envio de pedidos|Serviço de pratos e bebidas|Fechamento de contas
+Barista;preparo de cafés e bebidas;Preparo de café,Atendimento ao cliente,Operação de máquina de espresso,Higiene,Agilidade;Preparo de cafés e bebidas|Atendimento no balcão|Operação do caixa|Limpeza da máquina e do balcão
+Bartender;preparo de drinks e atendimento em bar;Coquetelaria,Atendimento ao cliente,Agilidade,Conhecimento de bebidas,Trabalho em equipe;Preparo de drinks e coquetéis|Controle de estoque do bar|Atendimento no balcão|Organização e limpeza do bar
+Balconista;atendimento em balcão e vendas;Atendimento ao cliente,Vendas,Organização,Comunicação,Agilidade;Atendimento no balcão|Registro e entrega de pedidos|Reposição de produtos|Organização do ponto de venda
+Repositor;reposição e organização de mercadorias;Reposição de mercadorias,Organização de gôndolas,Controle de validade,Agilidade,Trabalho em equipe;Reposição de produtos nas gôndolas|Conferência de validade e preços|Organização do estoque|Atendimento às dúvidas dos clientes
+Atendente de farmácia;atendimento e vendas em farmácia;Atendimento ao cliente,Vendas,Conhecimento de produtos,Organização,Atenção a detalhes;Atendimento e orientação de clientes|Registro de vendas e pagamentos|Reposição de medicamentos|Controle de validade
+Auxiliar de farmácia;apoio às rotinas da farmácia;Organização de estoque,Atendimento ao cliente,Atenção a detalhes,Controle de validade,Trabalho em equipe;Recebimento e conferência de produtos|Organização das prateleiras|Apoio ao atendimento|Controle de validade e estoque
+Vendedor externo;vendas em campo e visitas a clientes;Vendas externas,Negociação,Carteira de clientes,Cumprimento de metas,Comunicação;Visitas e prospecção de clientes|Apresentação de produtos e propostas|Fechamento de pedidos|Acompanhamento pós-venda
+Promotor de vendas;ações de promoção em pontos de venda;Vendas,Merchandising,Comunicação,Organização,Cumprimento de metas;Organização de produtos no ponto de venda|Abordagem de clientes|Registro de preços e rupturas|Relatórios de visita
+Operador de telemarketing;vendas e atendimento por telefone;Comunicação,Vendas por telefone,Argumentação,Persistência,Digitação;Ligações ativas e receptivas|Oferta de produtos e serviços|Registro de atendimentos no sistema|Cumprimento de metas diárias
+Atendente de call center;atendimento ao cliente por telefone e chat;Atendimento ao cliente,Comunicação,Digitação,Paciência,Resolução de problemas;Atendimento por telefone e chat|Registro de solicitações no sistema|Esclarecimento de dúvidas|Encaminhamento de reclamações
+Assistente administrativo;rotinas administrativas e apoio à gestão;Pacote Office,Excel,Organização,Comunicação,Gestão de documentos;Elaboração de planilhas e relatórios|Controle de documentos e arquivos|Atendimento a clientes e fornecedores|Apoio às demais áreas da empresa
+Assistente financeiro;contas a pagar, a receber e conciliações;Contas a pagar e receber,Excel,Conciliação bancária,Fluxo de caixa,Atenção a detalhes;Lançamento de contas a pagar e a receber|Conciliação bancária|Emissão de boletos e notas|Controle de fluxo de caixa
+Auxiliar financeiro;apoio às rotinas financeiras;Excel,Contas a pagar e receber,Organização,Atenção a detalhes,Digitação;Lançamentos financeiros|Emissão e conferência de boletos|Arquivo de comprovantes|Apoio à conciliação bancária
+Auxiliar de contabilidade;apoio às rotinas contábeis;Lançamentos contábeis,Excel,Notas fiscais,Organização,Atenção a detalhes;Lançamento de notas fiscais|Conferência de documentos contábeis|Organização de arquivos|Apoio nas obrigações acessórias
+Contador;contabilidade e obrigações fiscais;Contabilidade,Legislação fiscal,Excel,Análise de balanços,Atenção a detalhes;Escrituração contábil e fiscal|Apuração de impostos|Elaboração de balanços e demonstrações|Atendimento a clientes e órgãos fiscais
+Analista de RH;recrutamento, seleção e rotinas de pessoal;Recrutamento e seleção,Entrevistas,Legislação trabalhista,Comunicação,Organização;Divulgação de vagas e triagem de currículos|Entrevistas e testes|Admissão e rescisão|Acompanhamento de indicadores de pessoal
+Auxiliar de RH;apoio às rotinas de recursos humanos;Organização,Pacote Office,Admissão e demissão,Atendimento a colaboradores,Sigilo;Admissão e arquivo de documentos|Controle de ponto e férias|Apoio ao recrutamento|Atendimento a dúvidas de colaboradores
+Recepcionista de clínica;recepção e agendamento em clínicas;Agendamento,Atendimento ao paciente,Organização,Comunicação,Pacote Office;Recepção de pacientes|Agendamento e confirmação de consultas|Cadastro e organização de prontuários|Recebimento de pagamentos
+Secretária;secretariado e apoio a diretoria;Organização de agenda,Atendimento,Redação de e-mails,Pacote Office,Discrição;Gestão de agenda e reuniões|Atendimento telefônico e presencial|Redação de e-mails e documentos|Organização de viagens e eventos
+Assistente comercial;apoio à área de vendas;Pacote Office,Emissão de pedidos,Atendimento ao cliente,Negociação,Organização;Emissão de orçamentos e pedidos|Atendimento a clientes por telefone e e-mail|Acompanhamento de entregas|Atualização de cadastros no sistema
+Auxiliar de escritório;rotinas gerais de escritório;Organização,Pacote Office,Arquivo,Atendimento telefônico,Atenção a detalhes;Organização de documentos|Digitação e planilhas|Atendimento telefônico|Apoio às demais áreas
+Office boy;serviços externos e entrega de documentos;Pontualidade,Responsabilidade,Conhecimento da cidade,Organização,Discrição;Entrega e retirada de documentos|Serviços bancários e cartoriais|Apoio no escritório|Controle de protocolos
+Almoxarife;controle de materiais e almoxarifado;Controle de estoque,Inventário,Organização,Recebimento de materiais,Sistemas de estoque;Recebimento e conferência de materiais|Controle de entradas e saídas|Inventário periódico|Organização do almoxarifado
+Conferente;conferência de cargas e mercadorias;Conferência de cargas,Atenção a detalhes,Coletor de dados,Organização,Agilidade;Conferência de mercadorias recebidas e expedidas|Uso de coletor de dados|Registro de divergências|Apoio na separação de pedidos
+Operador de empilhadeira;movimentação de cargas com empilhadeira;Operação de empilhadeira,Normas de segurança,Organização de estoque,Atenção,Responsabilidade;Movimentação e armazenagem de cargas|Carga e descarga de caminhões|Inspeção diária do equipamento|Cumprimento das normas de segurança
+Operador de máquinas;operação de máquinas industriais;Operação de máquinas,Leitura de ordens de produção,Normas de segurança,Controle de qualidade,Atenção a detalhes;Operação e ajuste de máquinas|Conferência da qualidade das peças|Registro da produção|Limpeza e manutenção básica
+Soldador;soldagem e montagem de estruturas;Soldagem MIG/TIG,Leitura de desenho técnico,Normas de segurança,Atenção a detalhes,Precisão;Soldagem de peças e estruturas|Leitura de desenhos técnicos|Preparo e corte de materiais|Inspeção visual das soldas
+Torneiro mecânico;usinagem em torno mecânico;Usinagem,Leitura de desenho técnico,Uso de paquímetro e micrômetro,Precisão,Normas de segurança;Usinagem de peças em torno|Leitura de desenhos técnicos|Medição com instrumentos|Manutenção básica da máquina
+Mecânico de automóveis;manutenção e reparo de veículos;Diagnóstico de falhas,Manutenção preventiva,Freios e suspensão,Motor,Uso de ferramentas;Diagnóstico e reparo de veículos|Manutenção preventiva e revisões|Troca de peças e fluidos|Orientação ao cliente sobre os serviços
+Eletricista;instalações e manutenção elétrica;Instalações elétricas,Leitura de projetos,NR-10,Manutenção,Uso de ferramentas;Instalação e manutenção de redes elétricas|Montagem de quadros de comando|Leitura de projetos elétricos|Cumprimento das normas de segurança
+Encanador;instalações e reparos hidráulicos;Instalações hidráulicas,Reparo de vazamentos,Leitura de projetos,Uso de ferramentas,Organização;Instalação de tubulações e louças|Reparo de vazamentos|Manutenção de redes de água e esgoto|Orçamento e organização do serviço
+Pedreiro;construção e reforma;Alvenaria,Reboco e acabamento,Leitura de projetos,Normas de segurança,Trabalho em equipe;Levantamento de paredes e alvenaria|Reboco, contrapiso e acabamento|Leitura de projetos e medidas|Organização da obra
+Pintor;pintura residencial e predial;Pintura de paredes,Preparo de superfícies,Acabamento,Atenção a detalhes,Organização;Preparo de superfícies e massa corrida|Pintura de paredes e tetos|Aplicação de texturas e acabamentos|Limpeza e proteção do local
+Servente de obras;apoio em obras e construção;Trabalho em equipe,Força física,Normas de segurança,Organização,Pontualidade;Preparo de massa e transporte de materiais|Apoio aos pedreiros|Limpeza e organização da obra|Uso de equipamentos de proteção
+Montador de móveis;montagem e instalação de móveis;Montagem de móveis,Leitura de manuais,Uso de ferramentas,Atenção a detalhes,Atendimento ao cliente;Montagem e instalação de móveis|Leitura de manuais e projetos|Ajustes e acabamentos|Atendimento ao cliente no local
+Marceneiro;móveis e peças em madeira;Marcenaria,Leitura de desenho técnico,Uso de máquinas de corte,Acabamento,Precisão;Corte e montagem de peças|Execução de móveis sob medida|Acabamento e verniz|Instalação no local
+Auxiliar de manutenção;apoio à manutenção predial e industrial;Manutenção básica,Uso de ferramentas,Organização,Trabalho em equipe,Normas de segurança;Pequenos reparos elétricos e hidráulicos|Apoio à manutenção preventiva|Limpeza e organização das ferramentas|Registro das ordens de serviço
+Técnico de manutenção;manutenção preventiva e corretiva;Manutenção preventiva e corretiva,Leitura de manuais,Diagnóstico de falhas,Normas de segurança,Mecânica;Manutenção de máquinas e equipamentos|Diagnóstico de falhas|Registro de ordens de serviço|Acompanhamento de peças e estoque
+Técnico de segurança do trabalho;prevenção de acidentes e normas de segurança;Normas Regulamentadoras,Inspeção de segurança,Treinamentos,Elaboração de laudos,Comunicação;Inspeções e orientação de segurança|Treinamentos e DDS|Controle de EPIs|Investigação de acidentes e laudos
+Vigilante;segurança patrimonial;Ronda,Atenção,Controle de acesso,Responsabilidade,Registro de ocorrências;Rondas e monitoramento|Controle de acesso de pessoas e veículos|Registro de ocorrências|Operação de câmeras
+Porteiro;controle de acesso e recepção em condomínios;Controle de acesso,Atendimento,Organização,Discrição,Comunicação;Recepção e identificação de visitantes|Controle de entrega de encomendas|Registro de ocorrências|Comunicação com moradores
+Zelador;manutenção e cuidado de condomínios;Manutenção básica,Organização,Limpeza,Responsabilidade,Relacionamento com moradores;Zeladoria e pequenos reparos|Acompanhamento de prestadores|Limpeza das áreas comuns|Atendimento a moradores
+Segurança;segurança de eventos e estabelecimentos;Controle de acesso,Atenção,Comunicação,Gestão de conflitos,Responsabilidade;Controle de entrada e saída|Rondas e vigilância|Orientação ao público|Registro de ocorrências
+Jardineiro;jardinagem e paisagismo;Poda e plantio,Cuidado com plantas,Uso de ferramentas,Irrigação,Organização;Plantio e manutenção de jardins|Poda e adubação|Irrigação e controle de pragas|Limpeza e organização da área
+Diarista;limpeza e organização residencial;Limpeza e organização,Pontualidade,Responsabilidade,Confiança,Atenção a detalhes;Limpeza completa da casa|Lavagem e passagem de roupas|Organização dos ambientes|Cuidado com utensílios e móveis
+Cuidador de idosos;cuidado e acompanhamento de idosos;Cuidados pessoais,Paciência,Administração de rotina,Comunicação,Responsabilidade;Apoio em higiene e alimentação|Acompanhamento em consultas|Organização da rotina e horários|Companhia e atividades diárias
+Babá;cuidado e acompanhamento de crianças;Cuidado com crianças,Paciência,Atividades lúdicas,Responsabilidade,Primeiros socorros básicos;Cuidados com alimentação e higiene|Atividades e brincadeiras|Acompanhamento escolar|Organização da rotina da criança
+Auxiliar de enfermagem;apoio em cuidados de enfermagem;Cuidados com pacientes,Aferição de sinais vitais,Higiene hospitalar,Trabalho em equipe,Atenção a detalhes;Aferição de sinais vitais|Apoio em curativos e higiene|Organização de materiais|Registro de informações do paciente
+Técnico de enfermagem;assistência de enfermagem a pacientes;Cuidados com pacientes,Administração de medicamentos,Curativos,Biossegurança,Registro em prontuário;Administração de medicamentos conforme prescrição|Curativos e procedimentos|Aferição de sinais vitais|Registro em prontuário
+Enfermeiro;assistência e gestão de enfermagem;Assistência de enfermagem,Gestão de equipe,Biossegurança,Sistematização do cuidado,Comunicação;Assistência e planejamento do cuidado|Coordenação da equipe de enfermagem|Procedimentos de enfermagem|Registro e acompanhamento de pacientes
+Recepcionista hospitalar;recepção e cadastro de pacientes;Atendimento ao paciente,Cadastro,Organização,Empatia,Pacote Office;Recepção e cadastro de pacientes|Agendamento e orientação|Conferência de convênios|Encaminhamento a setores
+Auxiliar de dentista;apoio em consultório odontológico;Biossegurança,Organização de instrumentos,Atendimento ao paciente,Agendamento,Atenção a detalhes;Preparo do consultório e instrumentos|Auxílio ao dentista nos atendimentos|Esterilização de materiais|Agendamento de pacientes
+Cabeleireiro;corte, coloração e tratamentos capilares;Corte de cabelo,Coloração,Atendimento ao cliente,Tendências,Higiene;Corte, escova e coloração|Tratamentos capilares|Atendimento e agendamento|Higienização de ferramentas
+Manicure;cuidados com unhas e esmaltação;Esmaltação,Cutilagem,Nail art,Higiene,Atendimento ao cliente;Manicure e pedicure|Esmaltação e decoração|Esterilização de materiais|Atendimento e agendamento
+Barbeiro;corte de cabelo e barba masculinos;Corte masculino,Barba,Atendimento ao cliente,Higiene,Agilidade;Corte de cabelo e barba|Acabamento com navalha|Atendimento ao cliente|Higienização de ferramentas
+Esteticista;tratamentos estéticos faciais e corporais;Limpeza de pele,Massagem,Atendimento ao cliente,Biossegurança,Organização;Limpeza de pele e tratamentos|Massagens e drenagem|Atendimento e avaliação do cliente|Higienização da sala e materiais
+Personal trainer;treinos e acompanhamento físico;Prescrição de treinos,Motivação,Avaliação física,Comunicação,Responsabilidade;Avaliação física e planejamento de treinos|Acompanhamento de alunos|Orientação de execução dos exercícios|Acompanhamento de resultados
+Professor;ensino e planejamento de aulas;Didática,Planejamento de aulas,Comunicação,Paciência,Avaliação;Planejamento e aplicação de aulas|Elaboração e correção de atividades|Acompanhamento do desenvolvimento dos alunos|Contato com pais e coordenação
+Auxiliar de professor;apoio em sala de aula;Apoio pedagógico,Paciência,Organização,Comunicação,Trabalho em equipe;Apoio ao professor em sala|Acompanhamento de atividades dos alunos|Organização de materiais|Cuidado com a segurança das crianças
+Monitor escolar;acompanhamento de alunos e transporte escolar;Cuidado com crianças,Paciência,Responsabilidade,Comunicação,Organização;Acompanhamento de alunos no trajeto|Orientação sobre regras e segurança|Comunicação com pais e escola|Controle de embarque e desembarque
+Motoboy;entregas rápidas com moto;Direção defensiva,Conhecimento de rotas,Pontualidade,Agilidade,Responsabilidade;Entrega de documentos e mercadorias|Planejamento de rotas|Conferência de pedidos|Cuidado com a moto e os equipamentos
+Entregador;entrega de pedidos e encomendas;Pontualidade,Conhecimento de rotas,Atendimento ao cliente,Agilidade,Responsabilidade;Entrega de pedidos e encomendas|Conferência de itens e endereços|Registro de entregas no aplicativo|Atendimento cordial ao cliente
+Motorista de aplicativo;transporte de passageiros;Direção defensiva,Atendimento ao cliente,Conhecimento da cidade,Pontualidade,Cuidado com o veículo;Transporte seguro de passageiros|Atendimento cordial|Planejamento de rotas|Cuidado e limpeza do veículo
+Motorista de caminhão;transporte rodoviário de cargas;CNH categoria C/D/E,Direção defensiva,Conhecimento de rotas,Conferência de cargas,Responsabilidade;Transporte de cargas com segurança|Conferência de documentos e notas|Planejamento de rotas e paradas|Verificação do veículo antes das viagens
+Auxiliar de entregas;apoio em entregas e descarga;Organização de cargas,Trabalho em equipe,Pontualidade,Força física,Atendimento ao cliente;Carga e descarga de mercadorias|Conferência de pedidos|Apoio ao motorista|Organização do baú do veículo
+Ajudante de caminhão;carga e descarga de mercadorias;Carga e descarga,Trabalho em equipe,Força física,Organização,Pontualidade;Carregamento e descarregamento|Conferência de volumes|Apoio ao motorista nas entregas|Organização da carga
+Operador de logística;rotinas de armazém e expedição;Separação de pedidos,Coletor de dados,Expedição,Controle de estoque,Organização;Separação e conferência de pedidos|Operação de coletor de dados|Organização e endereçamento do estoque|Apoio na expedição
+Analista de logística;planejamento e controle logístico;Planejamento logístico,Excel,Indicadores,Gestão de transportes,Análise de dados;Acompanhamento de entregas e fretes|Controle de indicadores logísticos|Negociação com transportadoras|Melhoria de processos
+Comprador;compras e relacionamento com fornecedores;Negociação,Cotação,Análise de fornecedores,Excel,Controle de pedidos;Cotação e negociação com fornecedores|Emissão de pedidos de compra|Acompanhamento de prazos de entrega|Análise de custos
+Assistente de compras;apoio à área de compras;Cotação,Pacote Office,Organização,Atendimento a fornecedores,Controle de pedidos;Cotações e comparativos de preços|Emissão de pedidos|Acompanhamento de entregas|Atualização de cadastros de fornecedores
+Auxiliar de expedição;separação e envio de mercadorias;Separação de pedidos,Embalagem,Conferência,Organização,Agilidade;Separação e embalagem de pedidos|Conferência de notas e volumes|Carregamento de veículos|Organização da área de expedição
+Programador;desenvolvimento de software;Lógica de programação,JavaScript,SQL,Git,Resolução de problemas;Desenvolvimento e manutenção de sistemas|Correção de falhas e melhorias|Documentação do código|Trabalho com equipe e metodologias ágeis
+Desenvolvedor web;criação de sites e aplicações web;HTML e CSS,JavaScript,React,Responsividade,Git;Desenvolvimento de sites e aplicações web|Criação de interfaces responsivas|Integração com APIs|Manutenção e otimização de desempenho
+Suporte técnico;atendimento e suporte em tecnologia;Suporte a usuários,Redes,Sistemas operacionais,Resolução de problemas,Comunicação;Atendimento de chamados|Instalação e configuração de sistemas|Manutenção de computadores|Orientação a usuários
+Técnico de informática;manutenção de computadores e redes;Manutenção de computadores,Redes,Instalação de sistemas,Diagnóstico de falhas,Atendimento;Montagem e manutenção de computadores|Configuração de redes e impressoras|Instalação de programas|Atendimento a usuários
+Designer gráfico;criação visual e identidade de marca;Photoshop,Illustrator,Criatividade,Identidade visual,Diagramação;Criação de peças gráficas e digitais|Desenvolvimento de identidade visual|Diagramação de materiais|Alinhamento com clientes e equipe
+Social media;gestão de redes sociais;Criação de conteúdo,Planejamento editorial,Canva,Métricas,Comunicação;Planejamento e publicação de conteúdo|Respostas e interação com seguidores|Análise de métricas|Apoio a campanhas
+Editor de vídeo;edição e finalização de vídeos;Edição de vídeo,Criatividade,Premiere ou similares,Captação de áudio,Organização;Edição e montagem de vídeos|Inclusão de legendas e efeitos|Tratamento de áudio|Entrega de materiais nos prazos
+Fotógrafo;fotografia de eventos e produtos;Fotografia,Edição de imagens,Iluminação,Atendimento ao cliente,Criatividade;Cobertura fotográfica de eventos|Edição e tratamento de imagens|Fotografia de produtos|Entrega e organização do material
+Redator;produção de textos e conteúdo;Redação,Revisão,Pesquisa,SEO,Criatividade;Produção de textos e artigos|Revisão e adequação de conteúdo|Pesquisa de temas e fontes|Cumprimento de prazos editoriais
+Analista de marketing;planejamento e análise de ações de marketing;Marketing digital,Análise de métricas,Planejamento de campanhas,Excel,Comunicação;Planejamento e acompanhamento de campanhas|Análise de métricas e relatórios|Gestão de redes e conteúdo|Pesquisa de mercado
+Assistente de marketing;apoio às ações de marketing;Redes sociais,Canva,Organização,Comunicação,Pacote Office;Apoio na criação de conteúdo|Organização de eventos e ações|Acompanhamento de resultados|Atendimento a fornecedores e parceiros
+Gerente de loja;gestão de equipe e resultados em varejo;Gestão de equipe,Vendas,Controle de estoque,Metas,Atendimento ao cliente;Gestão de equipe e escalas|Acompanhamento de metas e resultados|Controle de estoque e caixa|Atendimento a clientes e fornecedores
+Supervisor de vendas;liderança de equipes comerciais;Liderança,Gestão de metas,Vendas,Treinamento de equipe,Análise de resultados;Acompanhamento de metas da equipe|Treinamento e motivação|Análise de resultados e relatórios|Apoio em negociações importantes
+Líder de produção;coordenação de equipes de produção;Liderança,Gestão de equipe,Controle de qualidade,Normas de segurança,Planejamento;Coordenação da equipe e da linha|Acompanhamento de metas de produção|Controle de qualidade e segurança|Resolução de problemas do dia a dia
+Operador de produção;trabalho em linha de produção;Operação de máquinas,Controle de qualidade,Normas de segurança,Trabalho em equipe,Organização;Operação de equipamentos da linha|Conferência de qualidade|Registro da produção|Organização do posto de trabalho
+Inspetor de qualidade;controle e inspeção de produtos;Inspeção de qualidade,Instrumentos de medição,Leitura de desenho técnico,Atenção a detalhes,Relatórios;Inspeção de peças e produtos|Medição com instrumentos|Registro de não conformidades|Apoio em ações corretivas
+Auxiliar de laboratório;apoio em análises e rotinas de laboratório;Biossegurança,Organização,Preparo de amostras,Atenção a detalhes,Registro de dados;Preparo e identificação de amostras|Organização e limpeza do laboratório|Apoio em análises|Registro de resultados
+Costureira;costura e confecção de peças;Costura reta e overloque,Modelagem básica,Ajustes e consertos,Atenção a detalhes,Organização;Confecção e ajustes de roupas|Operação de máquinas de costura|Conferência de acabamento|Cumprimento de metas de produção
+Auxiliar de costura;apoio na confecção;Costura básica,Acabamento,Organização,Atenção a detalhes,Trabalho em equipe;Acabamento de peças|Apoio às costureiras|Conferência de qualidade|Organização de aviamentos
+Fiscal de loja;prevenção de perdas e atendimento;Prevenção de perdas,Atenção,Atendimento ao cliente,Comunicação,Responsabilidade;Observação e orientação no salão|Abordagem a clientes e ocorrências|Controle de conferência na saída|Registro de ocorrências
+Auxiliar de serviços gerais;limpeza e apoio em geral;Limpeza,Organização,Pontualidade,Responsabilidade,Trabalho em equipe;Limpeza e conservação|Organização de materiais|Pequenos serviços de apoio|Descarte correto de resíduos
+Camareira;arrumação e limpeza de quartos;Limpeza e arrumação,Organização,Atenção a detalhes,Higiene,Pontualidade;Arrumação e limpeza dos quartos|Reposição de enxoval e amenities|Conferência de itens e frigobar|Comunicação com a recepção
+Recepcionista de hotel;recepção e atendimento hoteleiro;Atendimento ao hóspede,Check-in e check-out,Idiomas,Organização,Comunicação;Check-in e check-out|Atendimento a reservas e dúvidas|Controle de diárias e pagamentos|Apoio às demais áreas do hotel
+Atendente de padaria;atendimento e vendas em padaria;Atendimento ao cliente,Vendas,Higiene,Agilidade,Organização;Atendimento no balcão|Reposição de vitrines|Operação do caixa|Limpeza e organização
+Pizzaiolo;preparo de pizzas;Preparo de massas,Operação de forno,Higiene,Agilidade,Organização;Preparo de massas e recheios|Montagem e assamento|Controle de insumos|Limpeza do forno e da bancada
+Churrasqueiro;preparo de carnes na brasa;Preparo de carnes,Ponto de assado,Higiene,Agilidade,Atendimento;Preparo e assamento de carnes|Corte e serviço|Controle de insumos|Limpeza da churrasqueira
+Lavador de carros;lavagem e limpeza automotiva;Lavagem automotiva,Cuidado com veículos,Atenção a detalhes,Agilidade,Atendimento ao cliente;Lavagem externa e interna|Aspiração e polimento básico|Atendimento ao cliente|Organização dos produtos
+Borracheiro;serviços de pneus e rodas;Troca e reparo de pneus,Balanceamento,Uso de ferramentas,Agilidade,Atendimento ao cliente;Troca e reparo de pneus|Montagem e balanceamento|Atendimento ao cliente|Organização da oficina
+Estagiário administrativo;apoio às rotinas administrativas;Pacote Office,Vontade de aprender,Organização,Comunicação,Proatividade;Apoio em rotinas do escritório|Digitação e organização de planilhas|Arquivo de documentos|Atendimento telefônico
+Auxiliar de cobrança;rotinas de cobrança e recuperação de crédito;Negociação,Comunicação,Atendimento por telefone,Excel,Persistência;Contato com clientes em atraso|Negociação e acordos|Registro de contatos no sistema|Emissão de boletos
+Analista de crédito;análise de crédito e risco;Análise de crédito,Excel,Atenção a detalhes,Avaliação de risco,Comunicação;Análise de propostas de crédito|Consulta a órgãos de proteção|Elaboração de pareceres|Acompanhamento de carteira
+Vendedor de veículos;vendas e atendimento em concessionárias;Vendas,Negociação,Conhecimento de veículos,Atendimento ao cliente,Cumprimento de metas;Atendimento e test-drive|Negociação e fechamento|Simulação de financiamento|Acompanhamento pós-venda
+Corretor de imóveis;venda e locação de imóveis;Negociação,Atendimento ao cliente,Captação de imóveis,Conhecimento do mercado,Comunicação;Captação e divulgação de imóveis|Visitas e atendimento a clientes|Negociação e fechamento|Acompanhamento da documentação
+Agente de viagens;venda de pacotes e atendimento turístico;Atendimento ao cliente,Vendas,Sistemas de reservas,Conhecimento de destinos,Organização;Planejamento de roteiros|Reservas de passagens e hospedagens|Atendimento e orientação|Acompanhamento até a viagem
+Operador de caixa de loja;fechamento de vendas e atendimento;Operação de caixa,Atendimento,Conferência de valores,Pix e cartão,Agilidade;Registro de vendas e pagamentos|Conferência de caixa|Atendimento ao cliente|Troca e devolução de produtos
+Atendente de loja;atendimento em lojas de varejo;Atendimento ao cliente,Vendas,Organização,Comunicação,Agilidade;Atendimento e orientação de clientes|Organização de vitrines e provadores|Reposição de produtos|Operação do caixa
+Auxiliar de biblioteca;organização de acervo e atendimento;Organização,Atendimento ao público,Catalogação,Atenção a detalhes,Pacote Office;Empréstimo e devolução de livros|Organização do acervo|Atendimento ao público|Cadastro de usuários`;
+PROF_EXTRA.split("\n").forEach(l=>{ const [n,area,sk,ac]=l.split(";"); if(!n||PROF[n]) return;
+  PROF[n]={r:`Profissional dedicado, com experiência em ${area}. Busco uma oportunidade como ${n.toLowerCase()} para contribuir com responsabilidade, qualidade e bom trabalho em equipe.`,s:sk.split(","),a:ac.split("|")}; });
+const PROF_NOMES = Object.keys(PROF).sort((a,b)=>a.localeCompare(b,"pt-BR"));
+const CNH = ["Não tenho","A","B","AB","C","D","E"];
+
+/* ============ utilitários ============ */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const fmtM = v => { if(!v) return ""; const [y,m] = v.split("-"); return m && y ? `${m}/${y}` : v; };
+const per = (a) => { const i = fmtM(a.ini), f = a.atual ? "Atual" : fmtM(a.fim); return [i,f].filter(Boolean).join(" – "); };
+const toast = (msg) => { const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove("on"),2600); };
+const deepGet = (o,p) => p.split(".").reduce((a,k)=>a==null?a:a[k],o);
+const deepSet = (o,p,v) => { const ks=p.split("."); const last=ks.pop(); const t=ks.reduce((a,k)=>a[k],o); t[last]=v; };
+
+/* ============ armazenamento ============ */
+let db = {items:[]}, memOnly=false;
+function load(){
+  try{ const s=localStorage.getItem(KEY); if(s){ const d=JSON.parse(s); if(d && Array.isArray(d.items)) db=d; } }
+  catch(e){ memOnly=true; }
+}
+let saveT=null;
+function persist(){
+  clearTimeout(saveT);
+  saveT=setTimeout(()=>{
+    try{ localStorage.setItem(KEY, JSON.stringify(db)); const el=$("#savedTag"); if(el) el.textContent="Salvo"; }
+    catch(e){ memOnly=true; const el=$("#savedTag"); if(el) el.textContent="Sem espaço"; toast("Não consegui salvar neste aparelho. Baixe um backup."); }
+  },350);
+  const el=$("#savedTag"); if(el) el.textContent="Salvando…";
+}
+function novo(modo, cargo){
+  return { id:uid(), nome: cargo ? `Currículo de ${cargo}` : "Meu currículo", modo, criado:Date.now(), atual:Date.now(), prof:"",
+    data:{ nome:"", cargo:cargo||"", email:"", tel:"", cidade:"", link:"", foto:"", fotoSrc:"", fz:1, fx:0, fy:0, resumo:"",
+      exp:[], edu:[], skills:[], langs:[], cursos:[], cnh:"Não tenho", veiculo:false, disp:"", info:"" },
+    style:{ tpl:"classico", cor:CORES[0], fonte:"arial", fit:false, foto:true, order:ORDEM.slice() },
+    carta:{ empresa:"", vaga:"", resp:"", texto:"" } };
+}
+const get = id => db.items.find(i=>i.id===id);
+
+/* ============ estado de tela ============ */
+let cur=null, step=0, view="home";
+const touch = () => { cur.atual=Date.now(); persist(); refreshThumb(); };
+
+/* ============ montagem do currículo ============ */
+function hasText(v){ return typeof v==="string" && v.trim().length>0; }
+function contatos(d){
+  return [d.email, d.tel, d.cidade, d.link].filter(hasText);
+}
+function secHTML(k, r, first){
+  const d=r.data, t=(h)=>h;
+  const sec=(titulo, corpo)=>`<section class="sec"><h2>${esc(titulo)}</h2><div>${corpo}</div></section>`;
+  if(k==="resumo" && hasText(d.resumo)) return sec(r.modo==="primeiro"?"Objetivo":"Resumo profissional", `<p>${esc(d.resumo)}</p>`);
+  if(k==="exp"){
+    const L=d.exp.filter(x=>hasText(x.cargo)||hasText(x.empresa));
+    if(!L.length) return "";
+    return sec("Experiência profissional", L.map(x=>{
+      const linhas=(x.desc||"").split("\n").map(s=>s.trim().replace(/^[-•*]\s*/,"")).filter(Boolean);
+      const dl = linhas.length>1 ? `<ul class="dl">${linhas.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>` : (linhas.length?`<p>${esc(linhas[0])}</p>`:"");
+      return `<div class="it"><div class="itl"><span><b>${esc(x.cargo)}</b>${hasText(x.empresa)?` · ${esc(x.empresa)}`:""}</span><span class="dt">${esc(per(x))}</span></div>${dl}</div>`;
+    }).join(""));
+  }
+  if(k==="edu"){
+    const L=d.edu.filter(x=>hasText(x.curso)||hasText(x.inst));
+    if(!L.length) return "";
+    return sec("Formação", L.map(x=>`<div class="it"><div class="itl"><span><b>${esc(x.curso)}</b>${hasText(x.inst)?` · ${esc(x.inst)}`:""}</span><span class="dt">${esc(per({ini:x.ini,fim:x.fim,atual:x.sit==="Cursando"}))}</span></div>${x.sit&&x.sit!=="Concluído"?`<p style="color:#5a667c;font-size:.92em">${esc(x.sit)}</p>`:""}</div>`).join(""));
+  }
+  if(k==="hab" && d.skills.length) return sec("Habilidades", `<div class="tags">${d.skills.map(s=>`<span>${esc(s)}</span>`).join("")}</div>`);
+  if(k==="cursos"){
+    const L=d.cursos.filter(x=>hasText(x.nome)); if(!L.length) return "";
+    return sec("Cursos e certificados", L.map(x=>`<div class="it"><div class="itl"><span><b>${esc(x.nome)}</b>${hasText(x.inst)?` · ${esc(x.inst)}`:""}</span><span class="dt">${esc(x.ano||"")}</span></div></div>`).join(""));
+  }
+  if(k==="langs"){
+    const L=d.langs.filter(x=>hasText(x.idioma)); if(!L.length) return "";
+    return sec("Idiomas", L.map(x=>`<div class="it"><b>${esc(x.idioma)}</b>${x.nivel?` · ${esc(x.nivel)}`:""}</div>`).join(""));
+  }
+  if(k==="extras"){
+    const p=[]; if(d.cnh && d.cnh!=="Não tenho") p.push(`CNH categoria ${esc(d.cnh)}`); if(d.veiculo) p.push("Veículo próprio"); if(hasText(d.disp)) p.push(`Disponibilidade: ${esc(d.disp)}`);
+    const body=p.map(x=>`<p>${x}</p>`).join("")+(hasText(d.info)?`<p>${esc(d.info)}</p>`:"");
+    return body?sec("Informações adicionais", body):"";
+  }
+  return "";
+}
+function sheetHTML(r){
+  const d=r.data, s=r.style, tpl=s.tpl, ff=FONTES[s.fonte]?.[1]||FONTES.arial[1];
+  const order=(s.order||ORDEM).filter(k=>ORDEM.includes(k));
+  const foto = (s.foto && d.foto) ? `<img class="ph" alt="" src="${d.foto}">` : "";
+  const nome = hasText(d.nome) ? esc(d.nome) : `<span class="empty-name">Seu nome</span>`;
+  const cargo = hasText(d.cargo) ? `<div class="role">${esc(d.cargo)}</div>` : "";
+  const ct = contatos(d), contactUl = ct.length ? `<ul class="contact">${ct.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>` : "";
+  const style=`--accent:${s.cor};--ff:${ff}`;
+  if(tpl==="duascol"){
+    const rk=["hab","langs","extras"], ok=order.filter(k=>!rk.includes(k)), rr=order.filter(k=>rk.includes(k));
+    return `<div class="sheet t-duascol" style="${style}"><div class="hdw"><div class="hd"><div><h1>${nome}</h1>${cargo}${contactUl}</div>${foto}</div></div><div class="body"><div>${ok.map(k=>secHTML(k,r)).join("")}</div><div class="rcol">${rr.map(k=>secHTML(k,r)).join("")}</div></div></div>`;
+  }
+  if(tpl==="moderno"||tpl==="claro"){
+    const side=["hab","langs","extras"], main=order.filter(k=>!side.includes(k));
+    const sideK=order.filter(k=>side.includes(k));
+    return `<div class="sheet ${tpl==="claro"?"t-claro":"t-moderno"}" style="${style}"><aside class="side">${foto}<section class="sec"><h2>Contato</h2>${contactUl||"<p>—</p>"}</section>${sideK.map(k=>secHTML(k,r)).join("")}</aside><div class="main"><h1>${nome}</h1>${cargo}${main.map(k=>secHTML(k,r)).join("")}</div></div>`;
+  }
+  return `<div class="sheet t-${tpl}" style="${style}"><div class="hdw"><div class="hd"><div><h1>${nome}</h1>${cargo}${contactUl}</div>${foto}</div></div>${order.map(k=>secHTML(k,r)).join("")}</div>`;
+}
+function dataBR(){ return new Date().toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"}); }
+function cartaHTML(r){
+  const d=r.data, s=r.style, c=r.carta, ff=FONTES[s.fonte]?.[1]||FONTES.arial[1];
+  const ct=contatos(d), contactUl = ct.length ? `<ul class="contact">${ct.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  const nome = hasText(d.nome) ? esc(d.nome) : `<span class="empty-name">Seu nome</span>`;
+  const dest = hasText(c.resp) ? `A/C ${esc(c.resp)}` : (hasText(c.empresa) ? esc(c.empresa) : "");
+  return `<div class="sheet carta t-classico" style="--accent:${s.cor};--ff:${ff}"><div class="hdw"><div class="hd"><div><h1>${nome}</h1>${hasText(d.cargo)?`<div class="role">${esc(d.cargo)}</div>`:""}${contactUl}</div></div></div><div class="when">${esc(dataBR())}${dest?`<br>${dest}`:""}${hasText(c.vaga)?`<br>Assunto: vaga de ${esc(c.vaga)}`:""}</div><p>${esc(c.texto||"")}</p></div>`;
+}
+function fitSheet(sheet){
+  let fs=14; sheet.style.setProperty("--fs", fs+"px");
+  while(sheet.scrollHeight>1123 && fs>8.5){ fs-=0.5; sheet.style.setProperty("--fs", fs+"px"); }
+  return fs;
+}
+function mount(wrap, html, fit){
+  wrap.innerHTML=`<div class="pin">${html}</div>`;
+  const pin=wrap.firstChild, sheet=pin.firstChild;
+  if(fit) fitSheet(sheet);
+  const sc=wrap.clientWidth/794;
+  pin.style.transform=`scale(${sc})`;
+  wrap.style.height=(pin.offsetHeight*sc)+"px";
+}
+
+/* ============ telas ============ */
+function show(v){
+  view=v;
+  ["home","edit","view","carta","baixar"].forEach(n=>$("#s-"+n).classList.toggle("hide", n!==v));
+  $("#nav").classList.toggle("hide", v==="home");
+  $$("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
+  ({home:renderHome,edit:renderEdit,view:renderView,carta:renderCarta,baixar:renderBaixar})[v]();
+  window.scrollTo(0,0);
+}
+function renderHome(){
+  const el=$("#s-home");
+  const list=db.items.slice().sort((a,b)=>b.atual-a.atual);
+  el.innerHTML=`
+  <div class="hero"><div class="wordmark">${APP}</div><p class="sub">Monte o currículo no celular, salve e baixe em PDF. Sem marca d'água e sem cadastro.</p></div>
+  <button class="btn pri block" data-act="new">Criar currículo</button>
+  <div class="stack" style="margin-top:18px">
+  ${list.length ? list.map(r=>`
+    <div class="card rcard">
+      <div class="thumb" data-thumb="${r.id}"></div>
+      <div class="grow">
+        <h3>${esc(r.nome)}</h3>
+        <p>${esc(r.data.cargo||"Sem cargo definido")}<br>Editado em ${new Date(r.atual).toLocaleDateString("pt-BR")}</p>
+        <div class="row wrap"><button class="btn sm pri" data-act="open" data-id="${r.id}">Abrir</button><button class="btn sm" data-act="dup" data-id="${r.id}">Duplicar</button><button class="btn sm danger" data-act="del" data-id="${r.id}">Excluir</button></div>
+      </div>
+    </div>`).join("") : `
+    <div class="card empty"><h3>Seu primeiro currículo começa aqui</h3><p class="sub">Responda uma coisa por vez. O currículo se monta sozinho enquanto você preenche.</p></div>`}
+  </div>
+  <div class="card stack" style="margin-top:22px">
+    <h3 style="font-family:var(--serif);font-size:19px">Seus dados</h3>
+    <p class="sub" style="margin:0">Tudo fica só neste aparelho. Esta versão não usa anúncios.${memOnly?" O armazenamento está bloqueado: baixe um backup antes de sair.":""}</p>
+    <div class="row wrap"><button class="btn sm" data-act="backup">Salvar backup</button><button class="btn sm" data-act="import">Importar backup</button><button class="btn sm hide" id="btnInstall" data-act="install">Instalar app</button><button class="btn sm danger" data-act="wipe">Apagar meus dados</button></div>
+  </div>`;
+  $$("[data-thumb]",el).forEach(t=>{ const r=get(t.dataset.thumb); if(r) mount(t, sheetHTML(r), r.style.fit); });
+  if(deferredInstall) $("#btnInstall").classList.remove("hide");
+}
+function stepDone(id){
+  const d=cur.data;
+  return ({dados:hasText(d.nome)&&(hasText(d.email)||hasText(d.tel)), resumo:hasText(d.resumo), exp:d.exp.some(x=>hasText(x.cargo)), edu:d.edu.some(x=>hasText(x.curso)), hab:d.skills.length>0, extra:d.cursos.some(x=>hasText(x.nome))||hasText(d.disp)||hasText(d.info)||d.cnh!=="Não tenho"})[id];
+}
+function renderEdit(){
+  const el=$("#s-edit"), S=STEPS[step];
+  el.innerHTML=`
+  <div class="top"><button class="iconbtn" data-act="go" data-v="home" aria-label="Voltar para a lista">←</button><input class="titlein" data-k="nome" aria-label="Nome do currículo" value="${esc(cur.nome)}"><span class="saved" id="savedTag">Salvo</span></div>
+  <div class="steps" role="tablist">${STEPS.map((s,i)=>`<button class="st ${i===step?"on":""} ${stepDone(s.id)?"done":""}" style="--cc:${s.cor}" data-act="step" data-n="${i}" role="tab" aria-selected="${i===step}"><i data-n="${i+1}"></i>${s.nome}</button>`).join("")}</div>
+  <div class="bar"><div style="width:${((step+1)/STEPS.length)*100}%"></div></div>
+  <div class="paneltitle" style="--cc:${S.cor}"><span class="dot"></span><h2>${stepTitle(S.id)}</h2></div>
+  <div id="panel" style="--cc:${S.cor}">${panel(S.id)}</div>
+  <div class="foot">${step>0?`<button class="btn" data-act="prev">Voltar</button>`:""}<button class="btn pri" data-act="next">${step<STEPS.length-1?"Próximo":"Ver meu currículo"}</button></div>`;
+  const act=$(".st.on",el); if(act) act.scrollIntoView({inline:"center",block:"nearest"});
+  if(S.id==="dados") drawCrop();
+}
+function stepTitle(id){
+  return ({dados:"Seus dados",resumo:cur.modo==="primeiro"?"Seu objetivo":"Resumo profissional",exp:"Experiência",edu:"Formação",hab:"Habilidades e idiomas",extra:"Cursos e informações extras"})[id];
+}
+const fIn=(lab,k,v,o={})=>`<label class="f">${lab}${o.hint?` <span class="hint">${o.hint}</span>`:""}<input class="in" data-k="${k}" type="${o.type||"text"}" value="${esc(v)}" ${o.ph?`placeholder="${esc(o.ph)}"`:""} ${o.list?`list="${o.list}"`:""} ${o.ac?`autocomplete="${o.ac}"`:""} ${o.im?`inputmode="${o.im}"`:""}></label>`;
+function cardTools(lista,i,n,label){
+  return `<div class="tools"><small>${label} ${i+1}</small><div class="row"><button class="mini" data-act="up" data-l="${lista}" data-i="${i}" aria-label="Subir" ${i===0?"disabled":""}>↑</button><button class="mini" data-act="dn" data-l="${lista}" data-i="${i}" aria-label="Descer" ${i===n-1?"disabled":""}>↓</button><button class="mini del" data-act="rm" data-l="${lista}" data-i="${i}" aria-label="Remover">✕</button></div></div>`;
+}
+function profBox(){
+  const opts=PROF_NOMES.map(p=>`<option value="${esc(p)}" ${cur.prof===p?"selected":""}>${esc(p)}</option>`).join("");
+  return `<label class="f">Sugestões por profissão <span class="hint">(opcional)</span><select class="sel" data-prof><option value="">Escolher uma profissão</option>${opts}</select></label>`;
+}
+function panel(id){
+  const d=cur.data;
+  if(id==="dados") return `
+    ${fIn("Nome completo","data.nome",d.nome,{ac:"name",ph:"Como aparece nos seus documentos"})}
+    <label class="f">Cargo ou vaga que você procura<input class="in" data-k="data.cargo" data-cargo list="listaProf" value="${esc(d.cargo)}" placeholder="Ex.: Atendente"><datalist id="listaProf">${PROF_NOMES.map(p=>`<option value="${esc(p)}">`).join("")}</datalist></label>
+    <div class="two">${fIn("Telefone com DDD","data.tel",d.tel,{type:"tel",ac:"tel",im:"tel"})}${fIn("E-mail","data.email",d.email,{type:"email",ac:"email"})}</div>
+    ${fIn("Cidade e estado","data.cidade",d.cidade,{ph:"Ex.: Mogi das Cruzes, SP"})}
+    ${fIn("LinkedIn ou site","data.link",d.link,{hint:"(opcional)"})}
+    <div class="card" style="margin-top:6px"><div class="row"><canvas class="crop" id="cropCv" width="360" height="360" aria-label="Prévia da foto"></canvas><div class="grow"><b>Foto</b> <span class="hint" style="color:var(--muted)">(opcional)</span><div class="row wrap" style="margin-top:8px"><button class="btn sm" data-act="foto">${d.foto?"Trocar foto":"Escolher foto"}</button>${d.foto?`<button class="btn sm danger" data-act="fotoRm">Remover</button>`:""}</div></div></div>
+    ${d.fotoSrc?`<label class="f" style="margin-top:12px">Zoom<input type="range" min="1" max="3" step="0.05" data-k="data.fz" data-crop value="${d.fz}"></label><label class="f">Mover para os lados<input type="range" min="-1" max="1" step="0.05" data-k="data.fx" data-crop value="${d.fx}"></label><label class="f">Mover para cima ou para baixo<input type="range" min="-1" max="1" step="0.05" data-k="data.fy" data-crop value="${d.fy}"></label>`:""}
+    <p class="sub" style="font-size:13px">Foto é opcional. Muitas vagas preferem currículo sem foto.</p></div>`;
+  if(id==="resumo"){
+    const P=PROF[cur.prof];
+    return `${cur.modo==="primeiro"?`<div class="tip" style="margin-bottom:12px">Primeiro emprego? Tudo bem. Diga o que você quer fazer e o que já sabe fazer de bom.</div>`:""}
+    ${profBox()}
+    ${P?`<div class="card" style="margin-bottom:12px"><b style="font-size:14px">Texto sugerido</b><p style="margin:6px 0 10px;font-size:14px;color:var(--muted)">${esc(P.r)}</p><button class="btn sm" data-act="useResumo">Usar este texto</button></div>`:""}
+    <label class="f">${cur.modo==="primeiro"?"Seu objetivo":"Fale de você em 2 ou 3 frases"}<textarea class="ta" data-k="data.resumo" data-count rows="5" placeholder="Quem você é, o que sabe fazer e o que busca.">${esc(d.resumo)}</textarea></label>
+    <div class="sub" id="cnt" style="font-size:13px;margin-top:-6px">${d.resumo.length} caracteres. O ideal fica entre 150 e 400.</div>`;
+  }
+  if(id==="exp"){
+    const P=PROF[cur.prof];
+    return `${cur.modo==="primeiro"&&!d.exp.length?`<div class="tip" style="margin-bottom:12px">Sem experiência? Pode pular esta etapa. Use trabalhos voluntários, estágios, bicos ou projetos da escola, se tiver.</div>`:""}
+    ${d.exp.map((x,i)=>`<div class="item">${cardTools("exp",i,d.exp.length,"Experiência")}
+      ${fIn("Cargo",`data.exp.${i}.cargo`,x.cargo)}${fIn("Empresa",`data.exp.${i}.empresa`,x.empresa)}
+      <div class="two">${fIn("Início",`data.exp.${i}.ini`,x.ini,{type:"month"})}<label class="f">Fim<input class="in" type="month" data-k="data.exp.${i}.fim" value="${esc(x.fim)}" ${x.atual?"disabled":""}></label></div>
+      <label class="chk"><input type="checkbox" data-k="data.exp.${i}.atual" data-rerender ${x.atual?"checked":""}>Trabalho aqui atualmente</label>
+      <label class="f">O que você fazia <span class="hint">(uma linha por atividade)</span><textarea class="ta" data-k="data.exp.${i}.desc" rows="4" style="min-height:96px">${esc(x.desc)}</textarea></label>
+      ${P?`<div class="chips">${P.a.map(a=>`<button class="chip sug" data-act="sugAct" data-i="${i}" data-t="${esc(a)}">+ ${esc(a)}</button>`).join("")}</div>`:""}
+    </div>`).join("")}
+    <button class="btn block" data-act="add" data-l="exp">+ Adicionar experiência</button>
+    ${!P?`<p class="sub" style="font-size:13px;margin-top:10px">Dica: escolha uma profissão na etapa Resumo para ver sugestões de atividades.</p>`:""}`;
+  }
+  if(id==="edu") return `
+    ${d.edu.map((x,i)=>`<div class="item">${cardTools("edu",i,d.edu.length,"Formação")}
+      ${fIn("Curso ou série",`data.edu.${i}.curso`,x.curso,{ph:"Ex.: Ensino médio"})}${fIn("Escola ou instituição",`data.edu.${i}.inst`,x.inst)}
+      <div class="two">${fIn("Início",`data.edu.${i}.ini`,x.ini,{type:"month"})}${fIn("Fim ou previsão",`data.edu.${i}.fim`,x.fim,{type:"month"})}</div>
+      <label class="f">Situação<select class="sel" data-k="data.edu.${i}.sit">${["Concluído","Cursando","Incompleto"].map(o=>`<option ${x.sit===o?"selected":""}>${o}</option>`).join("")}</select></label>
+    </div>`).join("")}
+    <button class="btn block" data-act="add" data-l="edu">+ Adicionar formação</button>`;
+  if(id==="hab"){
+    const P=PROF[cur.prof], faltam=P?P.s.filter(s=>!d.skills.includes(s)):[];
+    return `<label class="f">Adicione suas habilidades<div class="row" style="margin-top:6px"><input class="in" id="skillIn" style="margin:0" placeholder="Ex.: Atendimento ao cliente" enterkeyhint="done"><button class="btn pri" data-act="skillAdd">Adicionar</button></div></label>
+    <div class="chips" id="skillChips">${d.skills.map((s,i)=>`<button class="chip" data-act="skillRm" data-i="${i}" aria-label="Remover ${esc(s)}"><b>${esc(s)}</b><span class="x">✕</span></button>`).join("")||`<span class="sub">Nenhuma habilidade ainda.</span>`}</div>
+    ${faltam.length?`<div class="sec-title">Sugestões para ${esc(cur.prof)}</div><div class="chips">${faltam.map(s=>`<button class="chip sug" data-act="skillSug" data-t="${esc(s)}">+ ${esc(s)}</button>`).join("")}</div>`:""}
+    <div class="sec-title">Idiomas</div>
+    ${d.langs.map((x,i)=>`<div class="item">${cardTools("langs",i,d.langs.length,"Idioma")}<div class="two">${fIn("Idioma",`data.langs.${i}.idioma`,x.idioma,{ph:"Ex.: Inglês"})}<label class="f">Nível<select class="sel" data-k="data.langs.${i}.nivel">${NIVEIS.map(o=>`<option ${x.nivel===o?"selected":""}>${o}</option>`).join("")}</select></label></div></div>`).join("")}
+    <button class="btn block" data-act="add" data-l="langs">+ Adicionar idioma</button>`;
+  }
+  if(id==="extra") return `
+    <div class="sec-title" style="margin-top:0">Cursos e certificados</div>
+    ${d.cursos.map((x,i)=>`<div class="item">${cardTools("cursos",i,d.cursos.length,"Curso")}${fIn("Nome do curso",`data.cursos.${i}.nome`,x.nome)}<div class="two">${fIn("Instituição",`data.cursos.${i}.inst`,x.inst)}${fIn("Ano",`data.cursos.${i}.ano`,x.ano,{im:"numeric"})}</div></div>`).join("")}
+    <button class="btn block" data-act="add" data-l="cursos">+ Adicionar curso</button>
+    <div class="sec-title">Outras informações</div>
+    <label class="f">CNH<select class="sel" data-k="data.cnh">${CNH.map(o=>`<option ${d.cnh===o?"selected":""}>${o}</option>`).join("")}</select></label>
+    <label class="chk"><input type="checkbox" data-k="data.veiculo" ${d.veiculo?"checked":""}>Tenho veículo próprio</label>
+    ${fIn("Disponibilidade","data.disp",d.disp,{ph:"Ex.: Imediata, horário integral",hint:"(opcional)"})}
+    <label class="f">Mais alguma informação <span class="hint">(opcional)</span><textarea class="ta" data-k="data.info" rows="3" style="min-height:80px">${esc(d.info)}</textarea></label>`;
+}
+function renderView(){
+  const s=cur.style, el=$("#s-view");
+  el.innerHTML=`
+  <div class="top"><button class="iconbtn" data-act="go" data-v="edit" aria-label="Voltar para editar">←</button><h2 style="font-family:var(--serif);font-size:22px" class="grow">Visualizar</h2><span class="saved" id="savedTag">Salvo</span></div>
+  <div class="pwrap" id="prev"></div>
+  <p class="sub" style="font-size:13px;margin:8px 0 0">As linhas cinzas mostram onde a página termina. ${s.fit?"Ajuste de página ativo.":""}</p>
+  <div class="sec-title">Modelo</div>
+  <div class="tplrow">${TPL.map(t=>`<button class="tpl ${s.tpl===t.id?"on":""}" data-act="tpl" data-id="${t.id}"><div class="tt" data-tt="${t.id}"></div>${t.nome}<small class="${t.ats?"":"v"}">${t.ats?"Compatível com ATS":"Mais visual"}</small></button>`).join("")}</div>
+  <div class="sec-title">Cor</div>
+  <div class="sw">${CORES.map(c=>`<button style="background:${c}" class="${s.cor===c?"on":""}" data-act="cor" data-c="${c}" aria-label="Cor ${c}"></button>`).join("")}</div>
+  <label class="f" style="margin-top:18px">Fonte<select class="sel" data-sty="fonte">${Object.entries(FONTES).map(([k,v])=>`<option value="${k}" ${s.fonte===k?"selected":""}>${v[0]}</option>`).join("")}</select></label>
+  <label class="chk"><input type="checkbox" data-sty="fit" ${s.fit?"checked":""}>Caber em 1 página (reduz o tamanho do texto)</label>
+  <label class="chk"><input type="checkbox" data-sty="foto" ${s.foto?"checked":""}>Mostrar foto</label>
+  <div class="sec-title">Ordem das seções</div>
+  ${s.order.map((k,i)=>`<div class="ord"><span>${NOMES_SEC[k]}</span><button class="mini" data-act="ordUp" data-i="${i}" ${i===0?"disabled":""} aria-label="Subir ${NOMES_SEC[k]}">↑</button><button class="mini" data-act="ordDn" data-i="${i}" ${i===s.order.length-1?"disabled":""} aria-label="Descer ${NOMES_SEC[k]}">↓</button></div>`).join("")}
+  <p class="sub" style="font-size:13px">Seções vazias não aparecem no currículo.</p>`;
+  paintPrev();
+  $$("[data-tt]",el).forEach(t=>{ const c=JSON.parse(JSON.stringify(cur)); c.style.tpl=t.dataset.tt; mount(t, sheetHTML(c), false); });
+}
+function paintPrev(){ const p=$("#prev"); if(p) mount(p, sheetHTML(cur), cur.style.fit); }
+function cartaBase(){
+  const d=cur.data, c=cur.carta, hab=d.skills.slice(0,4).join(", ");
+  const abre = hasText(c.resp)?`Prezado(a) ${c.resp},`:"Prezados(as),";
+  return `${abre}\n\nTenho interesse na vaga de ${c.vaga||d.cargo||"[vaga]"}${hasText(c.empresa)?` na ${c.empresa}`:""}. ${hasText(d.resumo)?d.resumo+" ":""}\n\n${hab?`Entre minhas principais habilidades estão: ${hab}. `:""}Estou disponível para uma conversa e para apresentar meu trabalho com mais detalhes.\n\nAtenciosamente,\n${d.nome||"[seu nome]"}`;
+}
+function renderCarta(){
+  const c=cur.carta, el=$("#s-carta");
+  el.innerHTML=`
+  <div class="top"><button class="iconbtn" data-act="go" data-v="edit" aria-label="Voltar para editar">←</button><h2 style="font-family:var(--serif);font-size:22px" class="grow">Carta de apresentação</h2><span class="saved" id="savedTag">Salvo</span></div>
+  <div class="card stack">
+    ${fIn("Empresa","carta.empresa",c.empresa)}${fIn("Vaga","carta.vaga",c.vaga,{ph:cur.data.cargo||"Ex.: Atendente"})}${fIn("Nome de quem vai ler","carta.resp",c.resp,{hint:"(opcional)"})}
+    <button class="btn block" data-act="cartaGen">${hasText(c.texto)?"Refazer o texto com estes dados":"Gerar texto inicial"}</button>
+    <label class="f">Texto da carta<textarea class="ta" data-k="carta.texto" rows="10" style="min-height:220px">${esc(c.texto)}</textarea></label>
+  </div>
+  <div class="sec-title">Prévia</div><div class="pwrap" id="prevC"></div>
+  <div class="row wrap" style="margin-top:14px"><button class="btn pri grow" data-act="printCarta">Baixar carta em PDF</button></div>`;
+  paintCarta();
+}
+function paintCarta(){ const p=$("#prevC"); if(p) mount(p, cartaHTML(cur), false); }
+function checks(){
+  const d=cur.data, L=[];
+  const add=(ok,m)=>L.push({ok,m});
+  add(hasText(d.nome),"Nome completo preenchido");
+  add(hasText(d.cargo),"Cargo ou vaga informado");
+  const mail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((d.email||"").trim()); add(mail, hasText(d.email)?(mail?"E-mail válido":"O e-mail parece incompleto"):"Falta o e-mail");
+  const dig=(d.tel||"").replace(/\D/g,"").length; add(dig>=10&&dig<=13, dig?(dig>=10&&dig<=13?"Telefone com DDD":"O telefone parece incompleto. Use DDD + número"):"Falta o telefone");
+  const rl=(d.resumo||"").trim().length; add(rl>=80&&rl<=600, rl===0?"Falta o resumo ou objetivo":(rl<80?"O resumo está curto. Tente 2 ou 3 frases":(rl>600?"O resumo está longo. Deixe até 600 caracteres":"Resumo com bom tamanho")));
+  const exp=d.exp.filter(x=>hasText(x.cargo)).length, edu=d.edu.filter(x=>hasText(x.curso)).length;
+  add(exp>0||edu>0, exp||edu?"Tem experiência ou formação":"Adicione experiência ou formação");
+  const bad=d.exp.some(x=>!x.atual&&x.ini&&x.fim&&x.fim<x.ini)||d.edu.some(x=>x.ini&&x.fim&&x.fim<x.ini);
+  add(!bad, bad?"Há datas de fim antes do início":"Datas em ordem");
+  const txt=[d.nome,d.resumo,d.info,...d.exp.map(x=>x.desc)].join(" ");
+  add(!/ {2,}/.test(txt)&&!(d.resumo&&d.resumo.length>20&&d.resumo===d.resumo.toUpperCase()), "Sem espaços duplos nem texto todo em maiúsculas");
+  add(d.skills.length>=3, d.skills.length>=3?"Tem 3 ou mais habilidades":"Adicione pelo menos 3 habilidades");
+  return L;
+}
+function renderBaixar(){
+  const el=$("#s-baixar"), L=checks(), falta=L.filter(x=>!x.ok).length;
+  el.innerHTML=`
+  <div class="top"><button class="iconbtn" data-act="go" data-v="edit" aria-label="Voltar para editar">←</button><h2 style="font-family:var(--serif);font-size:22px" class="grow">Baixar e enviar</h2><span class="saved" id="savedTag">Salvo</span></div>
+  <div class="${falta?"tip":"okbox"}">${falta?`${falta} ${falta===1?"ponto merece":"pontos merecem"} atenção antes de enviar.`:"Tudo certo. Seu currículo está pronto para enviar."}</div>
+  <div class="card" style="margin:12px 0">${L.map(x=>`<div class="chk-item"><i class="${x.ok?"y":"n"}">${x.ok?"✓":"!"}</i><span>${esc(x.m)}</span></div>`).join("")}</div>
+  <div class="stack">
+    <button class="btn pri block" data-act="printCv">Baixar PDF do currículo</button>
+    <p class="sub" style="font-size:13px;margin:-4px 0 0">Na tela que abrir, escolha “Salvar como PDF”. O arquivo sai sem marca d'água e com texto selecionável, como os sistemas de vagas leem.</p>
+    <button class="btn block" data-act="word">Baixar em Word (.doc)</button>
+    <p class="sub" style="font-size:13px;margin:-4px 0 0">O Word sai em formato simples e sem foto.</p>
+    <button class="btn block" data-act="share">Compartilhar por WhatsApp ou e-mail</button>
+    <button class="btn block" data-act="printCarta" ${hasText(cur.carta.texto)?"":"disabled"}>Baixar carta em PDF</button>
+  </div>`;
+}
+
+/* ============ saída ============ */
+function printHTML(html, fit){
+  const root=$("#printRoot"); root.innerHTML=html;
+  const sh=root.firstChild; if(fit && sh) fitSheet(sh);
+  setTimeout(()=>{ try{ window.print(); }catch(e){ toast("Não consegui abrir a impressão neste navegador."); } },60);
+}
+function textoSimples(r){
+  const d=r.data, o=[]; o.push(d.nome||""); if(d.cargo) o.push(d.cargo); o.push(contatos(d).join(" | ")); o.push("");
+  if(d.resumo) o.push((r.modo==="primeiro"?"OBJETIVO":"RESUMO"),d.resumo,"");
+  const E=d.exp.filter(x=>x.cargo||x.empresa); if(E.length){ o.push("EXPERIÊNCIA"); E.forEach(x=>{o.push(`${x.cargo}${x.empresa?" - "+x.empresa:""} (${per(x)})`); (x.desc||"").split("\n").filter(Boolean).forEach(l=>o.push("- "+l.replace(/^[-•*]\s*/,"")));}); o.push(""); }
+  const F=d.edu.filter(x=>x.curso||x.inst); if(F.length){ o.push("FORMAÇÃO"); F.forEach(x=>o.push(`${x.curso}${x.inst?" - "+x.inst:""} (${per({ini:x.ini,fim:x.fim})})`)); o.push(""); }
+  if(d.skills.length) o.push("HABILIDADES", d.skills.join(", "), "");
+  return o.join("\n").trim();
+}
+function wordDoc(r){
+  const d=r.data, s=r.style, rows=[];
+  const sec=(t,b)=>b?`<h2 style="color:${s.cor};border-bottom:1px solid ${s.cor};font-size:13pt">${esc(t)}</h2>${b}`:"";
+  const ex=d.exp.filter(x=>x.cargo||x.empresa).map(x=>`<p><b>${esc(x.cargo)}</b>${x.empresa?" · "+esc(x.empresa):""}<br><i>${esc(per(x))}</i></p>${(x.desc||"").split("\n").filter(Boolean).map(l=>`<p style="margin:0 0 0 14pt">• ${esc(l.replace(/^[-•*]\s*/,""))}</p>`).join("")}`).join("");
+  const ed=d.edu.filter(x=>x.curso||x.inst).map(x=>`<p><b>${esc(x.curso)}</b>${x.inst?" · "+esc(x.inst):""}<br><i>${esc(per({ini:x.ini,fim:x.fim}))}</i></p>`).join("");
+  const cs=d.cursos.filter(x=>x.nome).map(x=>`<p>${esc(x.nome)}${x.inst?" · "+esc(x.inst):""} ${esc(x.ano||"")}</p>`).join("");
+  const ls=d.langs.filter(x=>x.idioma).map(x=>`<p>${esc(x.idioma)} · ${esc(x.nivel||"")}</p>`).join("");
+  const ext=[d.cnh&&d.cnh!=="Não tenho"?`CNH ${esc(d.cnh)}`:"",d.veiculo?"Veículo próprio":"",d.disp?`Disponibilidade: ${esc(d.disp)}`:"",d.info?esc(d.info):""].filter(Boolean).map(x=>`<p>${x}</p>`).join("");
+  return `<html><head><meta charset="utf-8"><style>body{font-family:${FONTES[s.fonte][1]};font-size:11pt}</style></head><body><h1 style="font-size:22pt;margin:0">${esc(d.nome)}</h1>${d.cargo?`<p style="color:${s.cor};font-size:13pt;margin:0"><b>${esc(d.cargo)}</b></p>`:""}<p>${esc(contatos(d).join("  |  "))}</p>${sec(r.modo==="primeiro"?"Objetivo":"Resumo profissional",d.resumo?`<p>${esc(d.resumo)}</p>`:"")}${sec("Experiência profissional",ex)}${sec("Formação",ed)}${sec("Habilidades",d.skills.length?`<p>${d.skills.map(esc).join(" · ")}</p>`:"")}${sec("Cursos e certificados",cs)}${sec("Idiomas",ls)}${sec("Informações adicionais",ext)}</body></html>`;
+}
+function baixar(nome, tipo, conteudo){
+  const b=new Blob([conteudo],{type:tipo}), a=document.createElement("a");
+  a.href=URL.createObjectURL(b); a.download=nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+const slug = s => (s||"curriculo").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase()||"curriculo";
+
+/* ============ foto ============ */
+const imgCache={};
+function drawCrop(){
+  const cv=$("#cropCv"); if(!cv) return; const g=cv.getContext("2d"); g.clearRect(0,0,360,360);
+  const d=cur.data; if(!d.fotoSrc){ g.fillStyle="#EEF2F8"; g.fillRect(0,0,360,360); g.fillStyle="#9AA7BD"; g.font="bold 120px sans-serif"; g.textAlign="center"; g.fillText("📷",180,215); return; }
+  const go=(img)=>{
+    const z=Math.max(1,+d.fz||1), S=Math.min(img.width,img.height)/z;
+    const mx=(img.width-S)/2, my=(img.height-S)/2;
+    const sx=mx+(+d.fx||0)*mx, sy=my+(+d.fy||0)*my;
+    g.drawImage(img,sx,sy,S,S,0,0,360,360);
+    d.foto=cv.toDataURL("image/jpeg",0.86);
+  };
+  if(imgCache[d.fotoSrc]) go(imgCache[d.fotoSrc]);
+  else { const im=new Image(); im.onload=()=>{imgCache[d.fotoSrc]=im; go(im); touch();}; im.src=d.fotoSrc; }
+}
+function pickFoto(file){
+  if(!file) return;
+  const fr=new FileReader();
+  fr.onload=()=>{ const im=new Image(); im.onload=()=>{
+      const k=Math.min(1,700/Math.max(im.width,im.height)), c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      const d=cur.data; d.fotoSrc=c.toDataURL("image/jpeg",0.82); d.fz=1; d.fx=0; d.fy=0; imgCache[d.fotoSrc]=c;
+      cur.style.foto=true; renderEdit(); touch();
+    }; im.onerror=()=>toast("Não consegui abrir essa imagem."); im.src=fr.result; };
+  fr.readAsDataURL(file);
+}
+
+/* ============ janelas ============ */
+function openModal(html){ $("#modalBody").innerHTML=html; $("#modal").classList.remove("hide"); const f=$("#modalBody button,#modalBody input"); if(f) f.focus(); }
+function closeModal(){ $("#modal").classList.add("hide"); }
+function confirmar(titulo, texto, rotulo, fn){
+  openModal(`<h3>${esc(titulo)}</h3><p class="sub">${esc(texto)}</p><div class="foot"><button class="btn" data-act="mclose">Cancelar</button><button class="btn pri" style="background:var(--err);border-color:var(--err)" data-act="mok">${esc(rotulo)}</button></div>`);
+  confirmar.fn=fn;
+}
+function novoModal(){
+  openModal(`<h3>Vamos começar</h3><p class="sub">Escolha o que combina com você. Dá para mudar depois.</p>
+  <button class="opt" data-act="start" data-m="normal"><b>Já trabalhei antes</b><span>Mostra experiência profissional e sugestões de atividades.</span></button>
+  <button class="opt" data-act="start" data-m="primeiro"><b>Primeiro emprego</b><span>Foca em objetivo, estudos, cursos e habilidades.</span></button>
+  <div class="foot"><button class="btn" data-act="mclose">Cancelar</button></div>`);
+}
+
+/* ============ eventos ============ */
+document.addEventListener("click", e=>{
+  const b=e.target.closest("[data-act]"); if(!b) return;
+  const a=b.dataset.act, L=b.dataset.l, i=+b.dataset.i;
+  const blank={exp:()=>({cargo:"",empresa:"",ini:"",fim:"",atual:false,desc:""}),edu:()=>({curso:"",inst:"",ini:"",fim:"",sit:"Concluído"}),langs:()=>({idioma:"",nivel:"Básico"}),cursos:()=>({nome:"",inst:"",ano:""})};
+  switch(a){
+    case "go": if(b.dataset.v==="home"){ cur=null; } show(b.dataset.v); break;
+    case "new": novoModal(); break;
+    case "start": { closeModal(); cur=novo(b.dataset.m,""); db.items.push(cur); step=0; persist(); show("edit"); break; }
+    case "open": cur=get(b.dataset.id); step=0; show("edit"); break;
+    case "dup": { const o=get(b.dataset.id), c=JSON.parse(JSON.stringify(o)); c.id=uid(); c.nome=o.nome+" (cópia)"; c.criado=c.atual=Date.now(); db.items.push(c); persist(); renderHome(); toast("Cópia criada."); break; }
+    case "del": { const id=b.dataset.id; confirmar("Excluir este currículo?","Ele some deste aparelho e não dá para recuperar. Salve um backup antes, se quiser guardar.","Excluir",()=>{ db.items=db.items.filter(x=>x.id!==id); persist(); renderHome(); }); break; }
+    case "mclose": closeModal(); break;
+    case "mok": closeModal(); if(confirmar.fn) confirmar.fn(); break;
+    case "step": step=+b.dataset.n; renderEdit(); window.scrollTo(0,0); break;
+    case "next": if(step<STEPS.length-1){ step++; renderEdit(); window.scrollTo(0,0); } else show("view"); break;
+    case "prev": step=Math.max(0,step-1); renderEdit(); window.scrollTo(0,0); break;
+    case "add": cur.data[L].push(blank[L]()); touch(); renderEdit(); { const items=$$(".item"); items[items.length-1]?.scrollIntoView({block:"center"}); const f=$$(".item")[items.length-1]?.querySelector("input"); f&&f.focus({preventScroll:true}); } break;
+    case "rm": cur.data[L].splice(i,1); touch(); renderEdit(); break;
+    case "up": { const A=cur.data[L]; [A[i-1],A[i]]=[A[i],A[i-1]]; touch(); renderEdit(); break; }
+    case "dn": { const A=cur.data[L]; [A[i+1],A[i]]=[A[i],A[i+1]]; touch(); renderEdit(); break; }
+    case "skillAdd": addSkill($("#skillIn").value); break;
+    case "skillSug": addSkill(b.dataset.t); break;
+    case "skillRm": cur.data.skills.splice(i,1); touch(); renderEdit(); break;
+    case "useResumo": cur.data.resumo=PROF[cur.prof].r; touch(); renderEdit(); toast("Texto aplicado. Edite do seu jeito."); break;
+    case "sugAct": { const x=cur.data.exp[i]; x.desc=(x.desc?x.desc.replace(/\s+$/,"")+"\n":"")+b.dataset.t; touch(); renderEdit(); break; }
+    case "foto": $("#fileFoto").click(); break;
+    case "fotoRm": Object.assign(cur.data,{foto:"",fotoSrc:"",fz:1,fx:0,fy:0}); touch(); renderEdit(); break;
+    case "tpl": cur.style.tpl=b.dataset.id; touch(); renderView(); break;
+    case "cor": cur.style.cor=b.dataset.c; touch(); renderView(); break;
+    case "ordUp": { const o=cur.style.order; [o[i-1],o[i]]=[o[i],o[i-1]]; touch(); renderView(); break; }
+    case "ordDn": { const o=cur.style.order; [o[i+1],o[i]]=[o[i],o[i+1]]; touch(); renderView(); break; }
+    case "cartaGen": cur.carta.texto=cartaBase(); touch(); renderCarta(); break;
+    case "printCv": printHTML(sheetHTML(cur), cur.style.fit); break;
+    case "printCarta": printHTML(cartaHTML(cur), false); break;
+    case "word": baixar(`curriculo-${slug(cur.data.nome)}.doc`,"application/msword",wordDoc(cur)); toast("Arquivo do Word baixado."); break;
+    case "share": { const t=textoSimples(cur); if(navigator.share){ navigator.share({title:cur.data.nome||"Currículo",text:t}).catch(()=>{}); } else { window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener"); } break; }
+    case "backup": baixar(`curriculo-facil-backup-${new Date().toISOString().slice(0,10)}.json`,"application/json",JSON.stringify(db)); toast("Backup salvo na pasta de downloads."); break;
+    case "import": $("#fileImport").click(); break;
+    case "wipe": confirmar("Apagar todos os seus dados?","Todos os currículos e fotos deste aparelho serão apagados. Isso não tem volta.","Apagar tudo",()=>{ db={items:[]}; try{localStorage.removeItem(KEY);}catch(e){} cur=null; renderHome(); toast("Dados apagados."); }); break;
+    case "install": if(deferredInstall){ deferredInstall.prompt(); deferredInstall=null; $("#btnInstall").classList.add("hide"); } break;
+  }
+});
+function addSkill(v){
+  v=(v||"").trim(); if(!v) return;
+  if(!cur.data.skills.some(s=>s.toLowerCase()===v.toLowerCase())) cur.data.skills.push(v);
+  touch(); renderEdit(); const f=$("#skillIn"); if(f) f.focus({preventScroll:true});
+}
+document.addEventListener("keydown", e=>{
+  if(e.key==="Enter" && e.target.id==="skillIn"){ e.preventDefault(); addSkill(e.target.value); }
+  if(e.key==="Escape") closeModal();
+});
+document.addEventListener("input", e=>{
+  const t=e.target;
+  if(t.dataset.k){
+    if(!cur) return;
+    const v = t.type==="checkbox" ? t.checked : t.value;
+    if(t.dataset.k==="nome") cur.nome=v; else deepSet(cur, t.dataset.k, (t.type==="range")?+v:v);
+    if(t.dataset.crop!==undefined) drawCrop();
+    if(t.dataset.count!==undefined){ const c=$("#cnt"); if(c) c.textContent=`${v.length} caracteres. O ideal fica entre 150 e 400.`; }
+    if(t.dataset.cargo!==undefined){ const m=PROF_NOMES.find(p=>p.toLowerCase()===v.trim().toLowerCase()); if(m && cur.prof!==m){ cur.prof=m; toast(`Sugestões para ${m} liberadas nas próximas etapas.`); } }
+    touch();
+    if(view==="carta") paintCarta();
+    if(t.dataset.rerender!==undefined){ renderEdit(); }
+  } else if(t.dataset.sty){
+    cur.style[t.dataset.sty] = t.type==="checkbox" ? t.checked : t.value; touch(); paintPrev();
+  } else if(t.dataset.prof!==undefined){
+    cur.prof=t.value; touch(); renderEdit();
+  }
+});
+$("#fileFoto").addEventListener("change", e=>{ pickFoto(e.target.files[0]); e.target.value=""; });
+$("#fileImport").addEventListener("change", e=>{
+  const f=e.target.files[0]; e.target.value=""; if(!f) return;
+  const fr=new FileReader(); fr.onload=()=>{
+    try{ const d=JSON.parse(fr.result); if(!d||!Array.isArray(d.items)) throw 0;
+      let n=0; d.items.forEach(it=>{ if(it&&it.data&&it.style){ if(get(it.id)) it.id=uid(); db.items.push(it); n++; } });
+      persist(); renderHome(); toast(n?`${n} currículo(s) importado(s).`:"O arquivo não tem currículos.");
+    }catch(err){ toast("Esse arquivo não é um backup válido."); }
+  }; fr.readAsText(f);
+});
+$("#modal").addEventListener("click", e=>{ if(e.target.id==="modal") closeModal(); });
+function refreshThumb(){ if(view==="view") paintPrev(); if(view==="carta") paintCarta(); }
+let rz; window.addEventListener("resize", ()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(view==="view") paintPrev(); if(view==="carta") paintCarta(); if(view==="home") renderHome(); },150); });
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); deferredInstall=e; const b=$("#btnInstall"); if(b) b.classList.remove("hide"); });
+if("serviceWorker" in navigator) window.addEventListener("load", ()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+
+load(); show("home");
+</script>
+</body>
+</html>
