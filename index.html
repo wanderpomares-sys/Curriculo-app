@@ -403,6 +403,51 @@ body[data-v=baixar]{background:radial-gradient(130% 50% at 50% -10%,#CDEBD3 0,tr
 .chip.sug:active{background:color-mix(in srgb,var(--cc) 30%,#fff)}
 .live{border-color:var(--a-edit)}
 .sugcard .btn.pri{min-height:44px}
+
+/* ===== desktop ===== */
+.side{display:none}
+.sideh{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.sideh b{font-size:17px;font-weight:800;letter-spacing:-.01em}
+@media (min-width:1000px){
+  #app{max-width:1220px;padding:0 44px 150px}
+  .top{margin:0 -44px;padding-left:44px;padding-right:44px}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
+  #s-edit .cols{grid-template-columns:minmax(0,600px) minmax(0,1fr)}
+  .sticky,.side{position:sticky;top:96px}
+  .side{display:block}
+  .side .desk,.sticky .desk{margin-top:0;max-width:calc((100vh - 240px) / 1.414 + 28px);margin-left:auto;margin-right:auto}
+  .live{display:none}
+  .brand{font-size:21px;padding-top:28px}
+  .hero2{display:grid;grid-template-columns:1.05fr 1fr;column-gap:40px;padding:56px 56px 0;border-radius:36px;min-height:460px}
+  .hero2>*:not(.fan){grid-column:1}
+  .hero2 h1{font-size:56px;max-width:9.5em;margin-top:10px}
+  .hero2 p{font-size:18px}
+  .hero2 .btn.pri{justify-self:start}
+  .hero2 .trust{margin-bottom:50px}
+  .fan{grid-column:2;grid-row:1/span 4;height:auto;margin:0;align-self:end;min-height:400px}
+  .fs{width:210px}.fs.c{width:228px;left:calc(50% - 114px)}
+  .fs.l{left:calc(50% - 250px)}.fs.r{left:calc(50% + 40px)}
+  .rgrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+  .tstrip{flex-wrap:wrap;overflow:visible;margin:0;padding:6px 0 16px;gap:18px}
+  .tcard{width:160px}
+  .tplrow{flex-wrap:wrap;overflow:visible;margin:0;padding:6px 0 14px}
+  .tpl{width:128px}
+  .datacard{max-width:760px}
+  .stephead h2{font-size:32px}
+  .sheetmodal{align-items:center}
+  .sheetmodal>div{border-radius:28px;max-width:520px;padding:26px 28px}
+  .sheetmodal>div::before{display:none}
+  .nav{max-width:520px}
+  .toast{bottom:110px}
+}
+@media (hover:hover){
+  .btn,.act,.tcard .tw,.rc,.opt,.tpl,.pill,.chip{transition:transform .15s,box-shadow .15s,filter .15s}
+  .btn:hover,.act:hover{transform:translateY(-1px);filter:brightness(1.03)}
+  .act:hover,.rc:hover{box-shadow:0 2px 4px #0E1A3312,0 22px 40px -20px #0E1A3366}
+  .tcard:hover .tw{transform:translateY(-4px)}
+  .tpl:hover,.opt:hover,.pill:hover,.chip:hover{transform:translateY(-1px)}
+  .nav button:not(.on):hover{background:#F1F4F9}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -803,16 +848,18 @@ function renderEdit(){
   el.innerHTML=`
   <div class="wash"></div>
   <div class="top"><button class="iconbtn" data-act="go" data-v="home" aria-label="Voltar para a lista">${ic("back")}</button><input class="titlein" data-k="nome" aria-label="Nome do currículo" value="${esc(cur.nome)}"><span class="saved" id="savedTag">Salvo</span><button class="live" data-act="livePrev" aria-label="Ver o currículo ao vivo"><span class="livew" id="livew"></span></button></div>
+  <div class="cols"><div class="colA">
   <div class="stepper" role="tablist" aria-label="Etapas">${STEPS.map((s,i)=>`<button class="sb ${i===step?"on":""} ${stepDone(s.id)?"done":""} ${i===justDone?"pop":""}" style="--cc:${s.cor}" data-act="step" data-n="${i}" role="tab" aria-selected="${i===step}" aria-label="${s.nome}${stepDone(s.id)?", preenchida":""}"><i></i></button>`).join("")}</div>
   <div class="stephead" style="--cc:${S.cor}"><span class="sicon">${ic(STEP_ICO[step],26)}</span><div><div class="kick">Etapa ${step+1} de ${STEPS.length}</div><h2>${stepTitle(S.id)}</h2></div>${stepDone(S.id)?`<span class="badge">${ic("check",14)}Pronta</span>`:""}</div>
   <p class="shelp">${STEP_HELP[step]}</p>
   <div id="panel" class="card" style="--cc:${S.cor}">${panel(S.id)}</div>
-  <div class="foot">${step>0?`<button class="btn" data-act="prev">${ic("back",18)}Voltar</button>`:""}<button class="btn pri" data-act="next">${step<STEPS.length-1?"Próximo":"Ver meu currículo"}${ic("arrow",18)}</button></div>`;
+  <div class="foot">${step>0?`<button class="btn" data-act="prev">${ic("back",18)}Voltar</button>`:""}<button class="btn pri" data-act="next">${step<STEPS.length-1?"Próximo":"Ver meu currículo"}${ic("arrow",18)}</button></div>
+  </div><aside class="colB side"><div class="sideh"><b>Seu currículo agora</b><button class="btn sm" data-act="go" data-v="view">${ic("eye",16)}Ajustar visual</button></div><div class="desk"><div class="pwrap" id="sideprev"></div></div></aside></div>`;
   if(S.id==="dados") drawCrop();
   justDone=-1;
   paintLive();
 }
-let liveT; function paintLive(){ const w=$("#livew"); if(w) mount(w, sheetHTML(cur), false); }
+let liveT; function paintLive(){ const w=$("#livew"); if(w&&w.offsetParent) mount(w, sheetHTML(cur), false); const sp=$("#sideprev"); if(sp&&sp.offsetParent) mount(sp, sheetHTML(cur), cur.style.fit); }
 function paintLiveSoon(){ clearTimeout(liveT); liveT=setTimeout(paintLive,220); }
 function stepTitle(id){
   return ({dados:"Seus dados",resumo:cur.modo==="primeiro"?"Seu objetivo":"Resumo profissional",exp:"Experiência",edu:"Formação",hab:"Habilidades e idiomas",extra:"Cursos e extras"})[id];
@@ -898,8 +945,8 @@ function renderView(){
   const s=cur.style, el=$("#s-view");
   el.innerHTML=`
   <div class="top"><button class="iconbtn" data-act="go" data-v="edit" aria-label="Voltar para editar">${ic("back")}</button><h2 class="grow">Visualizar</h2><span class="saved" id="savedTag">Salvo</span></div>
-  <div class="desk"><div class="pwrap" id="prev"></div></div>
-  <p class="hint2">Página A4. As linhas cinzas mostram onde a página termina.</p>
+  <div class="cols"><div class="colA sticky"><div class="desk"><div class="pwrap" id="prev"></div></div>
+  <p class="hint2">Página A4. As linhas cinzas mostram onde a página termina.</p></div><div class="colB">
   <div class="sh"><h2>Modelo</h2><span>${TPL.length} opções</span></div>
   <div class="tplrow">${TPL.map(t=>`<button class="tpl ${s.tpl===t.id?"on":""}" data-act="tpl" data-id="${t.id}" aria-label="Modelo ${t.nome}"><div class="tt" data-tt="${t.id}"></div>${t.nome}<small class="${t.ats?"":"v"}">${t.ats?"Compatível com ATS":"Mais visual"}</small>${s.tpl===t.id?`<span class="ck">${ic("check",14)}</span>`:""}</button>`).join("")}</div>
   <div class="sh"><h2>Aparência</h2></div>
@@ -915,7 +962,7 @@ function renderView(){
   </div>
   <div class="sh"><h2>Ordem das seções</h2></div>
   <div class="card">${s.order.map((k,i)=>`<div class="ord"><span>${NOMES_SEC[k]}</span><button class="mini" data-act="ordUp" data-i="${i}" ${i===0?"disabled":""} aria-label="Subir ${NOMES_SEC[k]}">${ic("up",18)}</button><button class="mini" data-act="ordDn" data-i="${i}" ${i===s.order.length-1?"disabled":""} aria-label="Descer ${NOMES_SEC[k]}">${ic("down",18)}</button></div>`).join("")}</div>
-  <p class="hint2">Seções vazias não aparecem no currículo.</p>`;
+  <p class="hint2">Seções vazias não aparecem no currículo.</p></div></div>`;
   paintPrev();
   $$("[data-tt]",el).forEach(t=>{ const c=JSON.parse(JSON.stringify(cur)); c.style.tpl=t.dataset.tt; mount(t, sheetHTML(c), false); });
 }
@@ -933,14 +980,14 @@ function renderCarta(){
   const c=cur.carta, el=$("#s-carta");
   el.innerHTML=`
   <div class="top"><button class="iconbtn" data-act="go" data-v="edit" aria-label="Voltar para editar">${ic("back")}</button><h2 class="grow">Carta de apresentação</h2><span class="saved" id="savedTag">Salvo</span></div>
-  <div class="card stack">
+  <div class="cols"><div class="colA"><div class="card stack">
     ${fIn("Empresa","carta.empresa",c.empresa)}${fIn("Vaga","carta.vaga",c.vaga,{ph:cur.data.cargo||"Ex.: Atendente"})}${fIn("Nome de quem vai ler","carta.resp",c.resp,{hint:"(opcional)"})}
     <button class="btn block" data-act="cartaGen">${ic("pencil",18)}${hasText(c.texto)?"Refazer o texto com estes dados":"Gerar texto inicial"}</button>
     <label class="f">Texto da carta<textarea class="ta" data-k="carta.texto" rows="10" style="min-height:220px">${esc(c.texto)}</textarea></label>
   </div>
-  <div class="sh"><h2>Prévia</h2><span>${cur.lang==="en"?"English":"Português"}</span></div>
+  </div><div class="colB sticky"><div class="sh" style="margin-top:0"><h2>Prévia</h2><span>${cur.lang==="en"?"English":"Português"}</span></div>
   <div class="desk"><div class="pwrap" id="prevC"></div></div>
-  <button class="act main" data-act="printCarta"><span class="ai">${ic("download",24)}</span><span><b>Baixar carta em PDF</b><span class="s">Na tela que abrir, escolha “Salvar como PDF”</span></span><span class="go">${ic("chev",20)}</span></button>`;
+  <button class="act main" data-act="printCarta"><span class="ai">${ic("download",24)}</span><span><b>Baixar carta em PDF</b><span class="s">Na tela que abrir, escolha “Salvar como PDF”</span></span><span class="go">${ic("chev",20)}</span></button></div></div>`;
   paintCarta();
 }
 function paintCarta(){ const p=$("#prevC"); if(p) mount(p, cartaHTML(cur), false); }
@@ -966,17 +1013,17 @@ function renderBaixar(){
   const ord=L.slice().sort((a,b)=>a.ok-b.ok);
   el.innerHTML=`
   <div class="top"><button class="iconbtn" data-act="go" data-v="edit" aria-label="Voltar para editar">${ic("back")}</button><h2 class="grow">Baixar e enviar</h2><span class="saved" id="savedTag">Salvo</span></div>
-  <div class="card score ${falta?"":"done"}">
+  <div class="cols"><div class="colA"><div class="card score ${falta?"":"done"}">
     <svg width="84" height="84" viewBox="0 0 84 84" role="img" aria-label="${pct}% pronto"><circle cx="42" cy="42" r="34" fill="none" stroke="#E3E8F1" stroke-width="9"/><circle cx="42" cy="42" r="34" fill="none" stroke="${falta?"#2E9E6E":"#1F6E3E"}" stroke-width="9" stroke-linecap="round" class="ring" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="#0E1A33">${pct}%</text></svg>
     <div><h2>${falta?"Quase lá":"Pronto para enviar"}</h2><p>${falta?`${falta} ${falta===1?"ponto para ajustar":"pontos para ajustar"}`:"Nenhum ponto pendente."}</p></div>
   </div>
   <div class="card" style="margin-top:14px">${ord.map(x=>`<div class="chk-item"><i class="${x.ok?"y":"n"}">${x.ok?ic("check",15):"!"}</i><span>${esc(x.m)}</span>${x.ok?"":`<button class="fix" data-act="fix" data-s="${x.s}">Corrigir</button>`}</div>`).join("")}</div>
-  <div class="sh"><h2>Exportar</h2></div>
+  </div><div class="colB"><div class="sh"><h2>Exportar</h2></div>
   <button class="act main" data-act="printCv"><span class="ai">${ic("file",24)}</span><span><b>Baixar PDF</b><span class="s">Sem marca d'água, texto selecionável</span></span><span class="go">${ic("chev",20)}</span></button>
   <button class="act" data-act="word"><span class="ai">${ic("file",24)}</span><span><b>Baixar em Word</b><span class="s">Formato simples, sem foto</span></span><span class="go">${ic("chev",20)}</span></button>
   <button class="act" data-act="share"><span class="ai">${ic("share",24)}</span><span><b>Compartilhar</b><span class="s">WhatsApp ou e-mail, em texto</span></span><span class="go">${ic("chev",20)}</span></button>
   <button class="act" data-act="printCarta" ${hasText(cur.carta.texto)?"":"disabled"}><span class="ai">${ic("mail",24)}</span><span><b>Carta de apresentação em PDF</b><span class="s">${hasText(cur.carta.texto)?"Pronta para baixar":"Escreva a carta na aba Carta"}</span></span><span class="go">${ic("chev",20)}</span></button>
-  <p class="hint2">Na tela que abrir, escolha “Salvar como PDF”.</p>`;
+  <p class="hint2">Na tela que abrir, escolha “Salvar como PDF”.</p></div></div>`;
 }
 /* ============ saída ============ */
 function printHTML(html, fit){
@@ -1050,6 +1097,7 @@ function novoModal(){
 }
 /* ============ eventos ============ */
 document.addEventListener("pointerdown", e=>{ if(e.target.closest(".btn,.act,.opt,.nav button,.tpl,.tcard,.sb")) try{ navigator.vibrate&&navigator.vibrate(8); }catch(_){} }, {passive:true});
+let lastW=innerWidth; addEventListener("resize",()=>{ clearTimeout(lastW.t); setTimeout(()=>{ if(Math.abs(innerWidth-lastW)<40) return; lastW=innerWidth; const y=scrollY; ({home:renderHome,edit:renderEdit,view:renderView,carta:renderCarta,baixar:renderBaixar})[view](); scrollTo(0,y); },200); });
 document.addEventListener("click", e=>{
   const b=e.target.closest("[data-act]"); if(!b) return;
   const a=b.dataset.act, L=b.dataset.l, i=+b.dataset.i;
